@@ -17,7 +17,7 @@ Unofficial fan-project utility for refreshing the playable Marvel Rivals hero ro
 
 ## First-time setup
 1. Merge the feature pull request into main.
-2. In GitHub, open Settings -> Actions -> General -> Workflow permissions and allow read/write permissions. The workflow needs contents and pull-request write permissions to create a review PR.
+2. In GitHub, open Settings -> Actions -> General -> Workflow permissions. Allow read and write permissions, then enable the separate checkbox Allow GitHub Actions to create and approve pull requests. The workflow needs both settings to create/update the review PR.
 3. Open Actions -> Update Marvel Rivals roster -> Run workflow.
 4. Review the generated roster PR and merge it after checking names, roles, and portrait links.
 5. Open the admin page at /PTTG/tools/marvel-rivals/admin/.
