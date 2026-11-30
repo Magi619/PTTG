@@ -1,6 +1,12 @@
 name: Update Marvel Rivals roster
 
 on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/update-marvel-roster.yml"
+      - "tools/marvel-rivals/scripts/**"
+      - "tools/marvel-rivals/requirements.txt"
   workflow_dispatch:
   schedule:
     - cron: "20 4 * * *"
