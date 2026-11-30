@@ -87,3 +87,8 @@ The first Maksoft release brings forward the existing utility implementations fr
 ## Credits
 
 Created by Mahendran.
+
+
+### Marvel Rivals roster updater setup
+
+To allow scheduled scans to open review pull requests, enable read/write workflow permissions and the separate **Allow GitHub Actions to create and approve pull requests** setting under Settings → Actions → General → Workflow permissions.
