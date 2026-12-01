@@ -161,51 +161,14 @@
     </div>
 
     <nav class="quick-nav" aria-label="Page sections">
-      <a href="#apps">01 · Apps</a>
-      <a href="#windows">02 · Windows Tools</a>
+      <a href="#windows">01 · Windows Tools</a>
+      <a href="#apps">02 · Apps</a>
       <a href="#links">03 · Drivers & Links</a>
     </nav>
 
-    <section id="apps">
-      <div class="section-head">
-        <div><div class="section-kicker">01 / Software</div><h2>Apps</h2></div>
-        <div class="section-note">Install using Windows Package Manager (winget)</div>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><div><h3>Microsoft PowerToys</h3><span class="sub">Windows productivity utilities</span></div></div><button class="copy-btn" data-copy="winget install --id Microsoft.PowerToys --source winget">Copy <span>↗</span></button></div>
-          <pre>winget install --id Microsoft.PowerToys --source winget</pre>
-        </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="m5.6 5.6 4.1 4.1M14.3 14.3l4.1 4.1"/></svg></span><div><h3>Steam</h3><span class="sub">PC gaming platform</span></div></div><button class="copy-btn" data-copy="winget install -e --id Valve.Steam">Copy <span>↗</span></button></div>
-          <pre>winget install -e --id Valve.Steam</pre>
-        </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H20v15H8.5A3.5 3.5 0 0 0 5 20.5z"/><path d="M5 5.5v15M9 7h7"/></svg></span><div><h3>Discord</h3><span class="sub">Voice, chat and community</span></div></div><button class="copy-btn" data-copy="winget install -e --id Discord.Discord">Copy <span>↗</span></button></div>
-          <pre>winget install -e --id Discord.Discord</pre>
-        </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M3 9h5M3 15h5M14 9h3M14 13h3"/></svg></span><div><h3>Elgato Stream Deck</h3><span class="sub">Streaming control software</span></div></div><button class="copy-btn" data-copy="winget install -e --id Elgato.StreamDeck">Copy <span>↗</span></button></div>
-          <pre>winget install -e --id Elgato.StreamDeck</pre>
-        </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></span><div><h3>Epic Games Launcher</h3><span class="sub">Games and game library</span></div></div><button class="copy-btn" data-copy="winget install -e --id EpicGames.EpicGamesLauncher">Copy <span>↗</span></button></div>
-          <pre>winget install -e --id EpicGames.EpicGamesLauncher</pre>
-        </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 8 8-5 8 5v8l-8 5-8-5z"/><path d="m4 8 8 5 8-5M12 13v8"/><path d="m9 6 8 5"/></svg></span><div><h3>OBS Studio</h3><span class="sub">Recording and livestreaming</span></div></div><button class="copy-btn" data-copy="winget install -e --id OBSProject.OBSStudio">Copy <span>↗</span></button></div>
-          <pre>winget install -e --id OBSProject.OBSStudio</pre>
-        </article>
-        <article class="card full">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4M8 9h8M8 12h5"/></svg></span><div><h3>Install all listed apps</h3><span class="sub">Run the commands one after another in Terminal or PowerShell</span></div></div><button class="copy-btn" data-copy-group="apps">Copy all <span>↗</span></button></div>
-          <pre id="appsCombined"></pre>
-        </article>
-      </div>
-    </section>
-
     <section id="windows">
       <div class="section-head">
-        <div><div class="section-kicker">02 / System settings</div><h2>Windows Tools</h2></div>
+        <div><div class="section-kicker">01 / System settings</div><h2>Windows Tools</h2></div>
         <div class="section-note">Review each change before running it</div>
       </div>
       <div class="grid">
@@ -240,6 +203,43 @@
             </div>
           </div>
           <p class="hint">Only these three devices are shown. The long PowerShell command stays hidden; use the copy button to copy it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="apps">
+      <div class="section-head">
+        <div><div class="section-kicker">02 / Software</div><h2>Apps</h2></div>
+        <div class="section-note">Install using Windows Package Manager (winget)</div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><div><h3>Microsoft PowerToys</h3><span class="sub">Windows productivity utilities</span></div></div><button class="copy-btn" data-copy="winget install --id Microsoft.PowerToys --source winget">Copy <span>↗</span></button></div>
+          <pre>winget install --id Microsoft.PowerToys --source winget</pre>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="m5.6 5.6 4.1 4.1M14.3 14.3l4.1 4.1"/></svg></span><div><h3>Steam</h3><span class="sub">PC gaming platform</span></div></div><button class="copy-btn" data-copy="winget install -e --id Valve.Steam">Copy <span>↗</span></button></div>
+          <pre>winget install -e --id Valve.Steam</pre>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H20v15H8.5A3.5 3.5 0 0 0 5 20.5z"/><path d="M5 5.5v15M9 7h7"/></svg></span><div><h3>Discord</h3><span class="sub">Voice, chat and community</span></div></div><button class="copy-btn" data-copy="winget install -e --id Discord.Discord">Copy <span>↗</span></button></div>
+          <pre>winget install -e --id Discord.Discord</pre>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v16M3 9h5M3 15h5M14 9h3M14 13h3"/></svg></span><div><h3>Elgato Stream Deck</h3><span class="sub">Streaming control software</span></div></div><button class="copy-btn" data-copy="winget install -e --id Elgato.StreamDeck">Copy <span>↗</span></button></div>
+          <pre>winget install -e --id Elgato.StreamDeck</pre>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></span><div><h3>Epic Games Launcher</h3><span class="sub">Games and game library</span></div></div><button class="copy-btn" data-copy="winget install -e --id EpicGames.EpicGamesLauncher">Copy <span>↗</span></button></div>
+          <pre>winget install -e --id EpicGames.EpicGamesLauncher</pre>
+        </article>
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 8 8-5 8 5v8l-8 5-8-5z"/><path d="m4 8 8 5 8-5M12 13v8"/><path d="m9 6 8 5"/></svg></span><div><h3>OBS Studio</h3><span class="sub">Recording and livestreaming</span></div></div><button class="copy-btn" data-copy="winget install -e --id OBSProject.OBSStudio">Copy <span>↗</span></button></div>
+          <pre>winget install -e --id OBSProject.OBSStudio</pre>
+        </article>
+        <article class="card full">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4M8 9h8M8 12h5"/></svg></span><div><h3>Install all listed apps</h3><span class="sub">Run the commands one after another in Terminal or PowerShell</span></div></div><button class="copy-btn" data-copy-group="apps">Copy all <span>↗</span></button></div>
+          <pre id="appsCombined"></pre>
         </article>
       </div>
     </section>
@@ -330,7 +330,7 @@
         copyText(value, group === 'apps' ? 'All app commands copied' : 'PowerShell commands copied');
       });
     });
-    document.getElementById('copyAll').addEventListener('click', () => copyText(appCommands.join('\n') + '\n\n' + windowsCommands, 'All setup commands copied'));
+    document.getElementById('copyAll').addEventListener('click', () => copyText(windowsCommands + '\n' + appCommands.join('\n'), 'All setup commands copied'));
     document.getElementById('copyApps').addEventListener('click', () => copyText(appCommands.join('\n'), 'All app commands copied'));
     document.getElementById('copyWindows').addEventListener('click', () => copyText(windowsCommands, 'Windows tweaks copied'));
     document.getElementById('copyAudioDevices').addEventListener('click', () => copyText(audioDeviceSetupCommand, 'Audio device setup command copied'));
