@@ -25,7 +25,7 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 .playernum{display:grid;place-items:center;flex:none;height:29px;width:29px;border-radius:9px;background:#24344a;color:#c6dbf5;font-size:11px;font-weight:900}.playerbox input{width:100%;min-width:0;outline:none;border:0;background:transparent;color:var(--text);font-weight:700;font-size:12px}.playerbox input::placeholder{color:#63748b}
 .iconbtn{flex:none;height:29px;width:29px;border:1px solid #38475c;border-radius:9px;background:#1b2636;color:#b5c3d5;font-weight:900}.iconbtn:hover{border-color:#f27e8d;color:#f27e8d}
 .playeractions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px}.savehint{font-size:10px;color:var(--muted);margin-left:auto}.shared-note{margin-top:13px;padding:10px 12px;border:1px solid #3b4960;border-radius:11px;background:#0e1622;color:#aab8ca;font-size:10px;line-height:1.7}.shared-note strong{color:#e4edf8}
-.settingsgrid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.5fr) minmax(200px,1fr);gap:13px;align-items:end}
+.settingsgrid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.5fr);gap:13px;align-items:end}
 .customroles{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.customroles.visible{display:grid}.rolecontrol{padding:9px;border:1px solid #2b394d;background:#0e1622;border-radius:11px}.rolecontrol label{display:block;font-size:10px;font-weight:850;margin-bottom:6px}.rolecontrol input{min-height:34px;text-align:center;padding:0 5px}
 .checkrow{display:flex;gap:9px;align-items:center;padding:11px 12px;background:#0e1622;border:1px solid #2b394d;border-radius:11px;color:#c3cfdf;font-size:11px;font-weight:700;min-height:42px}.checkrow input{accent-color:var(--cyan);width:15px;height:15px}
 .controlbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:17px 0 4px}.spinbtn{min-width:180px;min-height:46px;font-size:12px}.resultmeta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:10px}.rolecount{padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#0e1622;font-weight:850}.rolecount.vanguard{color:var(--vanguard);border-color:#9a5b27;background:#2a1c12}.rolecount.duelist{color:var(--duelist);border-color:#a53648;background:#31151d}.rolecount.strategist{color:var(--strategist);border-color:#287c5b;background:#123025}
@@ -63,6 +63,12 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 .slotnum{color:#8798ad;font-size:9px;font-weight:800;letter-spacing:.06em}
 .lockbtn{border:1px solid #40516a;border-radius:9px;background:#1a2637;color:#c5d2e3;padding:6px 9px;font-size:9px;font-weight:900}
 .lockbtn.active{background:#33254d;border-color:#9c83d7;color:#e1d2ff}
+.slot-spin-overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:16px;background:rgba(9,13,21,.93);backdrop-filter:blur(3px);--spin-color:#65d8e8}
+.slot-spin-ring{width:82px;height:82px;border-radius:50%;border:3px solid #ffffff18;border-top-color:var(--spin-color);border-right-color:var(--spin-color);box-shadow:0 0 20px #65d8e833;position:relative;animation:pttgSpin2s 2s cubic-bezier(.12,.72,.18,1) both}
+.slot-spin-ring:before{content:"";position:absolute;inset:11px;border-radius:50%;border:2px dashed var(--spin-color);opacity:.8}
+.slot-spin-ring:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:var(--spin-color);font-size:27px;text-shadow:0 0 14px var(--spin-color);animation:pttgSpin2s 2s cubic-bezier(.12,.72,.18,1) reverse both}
+.slot-spin-label{font:800 10px/1 "Rajdhani",Arial,sans-serif;letter-spacing:.24em;color:#e8eef8;text-transform:uppercase}
+@keyframes pttgSpin2s{0%{transform:rotate(0deg) scale(.86)}58%{transform:rotate(1080deg) scale(1.08)}82%{transform:rotate(1330deg) scale(.98)}100%{transform:rotate(1440deg) scale(1)}}
 .emptyteam{grid-column:1/-1;padding:44px 15px;text-align:center;border:1px dashed #394b64;border-radius:17px;color:var(--muted);background:#0f1723}.emptyteam strong{display:block;color:#dce6f3;font-size:15px;margin-bottom:5px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:10;padding:10px 15px;border:1px solid #435a75;border-radius:999px;background:#172438;color:#edf5ff;font-size:11px;font-weight:800;box-shadow:0 12px 35px #0008;transition:.2s ease}.toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{margin-top:22px;text-align:center;color:#697991;font-size:10px;line-height:1.8}
@@ -71,6 +77,7 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 @media(max-width:380px){.playergrid{grid-template-columns:1fr}.teamgrid{grid-template-columns:1fr}.sealed,.revealed-art{height:190px}.controlbar{align-items:stretch}.resultmeta{width:100%}}
 
 @media(prefers-reduced-motion:reduce){.slot-flip-inner{transition-duration:.01ms!important}.btn{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.slot-flip-inner{transition-duration:.01ms!important}.slot-spin-ring,.slot-spin-ring:after{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -117,7 +124,7 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 </select>
 <div class="customroles" id="customRoles"><div class="rolecontrol"><label for="customV">Vanguard</label><input id="customV" type="number" min="0" max="6" value="2"></div><div class="rolecontrol"><label for="customD">Duelist</label><input id="customD" type="number" min="0" max="6" value="2"></div><div class="rolecontrol"><label for="customS">Strategist</label><input id="customS" type="number" min="0" max="6" value="2"></div></div></div>
 <div><label class="fieldlabel">Role assignment</label><label class="checkrow"><input type="checkbox" id="shuffleRoles" checked> Randomly shuffle roles between your six players</label></div>
-<div><label class="fieldlabel">Hero selection</label><label class="checkrow"><input type="checkbox" id="avoidDuplicates" checked disabled> No duplicate heroes in one team</label></div>
+
 </div>
 <div class="controlbar"><div class="resultmeta" id="roleSummary"><span class="rolecount vanguard">2 Vanguard</span><span class="rolecount duelist">2 Duelist</span><span class="rolecount strategist">2 Strategist</span></div><button class="btn primary spinbtn" id="spinTeam" disabled>✦ SPIN TEAM</button></div>
 </section>
@@ -173,6 +180,7 @@ function heroRoles(h){return Array.isArray(h.roles)?h.roles.filter(r=>ROLES.incl
 function pickHero(role,used){const pool=heroes.filter(h=>!used.has(h.id)&&(role==="Any"||heroRoles(h).includes(role)));return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;}
 function buildTeam(){if(heroes.length<6)throw new Error("Hero roster is not ready yet.");const c=comp();if(!c.any&&!c.valid)throw new Error("Custom composition must add up to exactly six players.");const used=new Set(),picks=Array(6).fill(null),empty=[];for(let i=0;i<6;i++){if(locked[i]&&team[i]){if(used.has(team[i].hero.id))throw new Error("Duplicate locked hero. Unlock one slot.");if(!c.any&&!heroRoles(team[i].hero).includes(team[i].role))throw new Error(team[i].hero.name+" does not fit the selected composition.");used.add(team[i].hero.id);picks[i]={...team[i]};}else empty.push(i);}if(c.any){for(const i of empty){const h=pickHero("Any",used);if(!h)throw new Error("Not enough unique heroes.");used.add(h.id);const rs=heroRoles(h);picks[i]={hero:h,role:rs[Math.floor(Math.random()*rs.length)]||"Any"};}}else{const left={...c.counts};for(const p of picks){if(p){left[p.role]--;if(left[p.role]<0)throw new Error("Locked heroes exceed the selected role composition.");}}let roles=[];ROLES.forEach(r=>{for(let n=0;n<left[r];n++)roles.push(r);});if(roles.length!==empty.length)throw new Error("Composition does not fit remaining player slots.");if($("shuffleRoles").checked)roles=shuffle(roles);empty.forEach((i,j)=>{const role=roles[j],h=pickHero(role,used);if(!h)throw new Error("No unused "+role+" hero remains. Unlock a hero and reroll.");used.add(h.id);picks[i]={hero:h,role:role};});}return picks;}
 function initials(name){return String(name||"?").split(/\s+/).slice(0,2).map(x=>x.charAt(0)).join("").toUpperCase();}
+function roleSpinColor(role){return role==="Duelist"?"#ff5368":role==="Vanguard"?"#ff9d42":role==="Strategist"?"#55d6a1":"#65d8e8";}
 function roleEmblem(role){if(role==="Duelist")return"⚔";if(role==="Vanguard")return"⬟";if(role==="Strategist")return"✚";return"✦";}
 function renderTeam(){
  const root=$("teamGrid"),ready=team.every(Boolean);
@@ -187,28 +195,31 @@ function renderTeam(){
   const flipped=phase==="flipping"||phase==="revealed"||phase==="flipping-back";
   const playerFace='<div class="card-face front"><div class="player-intro '+esc(role)+'"><div class="intro-name">'+esc(playerLabel(i))+'</div><div class="intro-roleframe"><div class="intro-roleinner"><span class="intro-roleicon">'+roleEmblem(role)+'</span><strong class="intro-rolename">'+esc(ROLE_LABEL[role]||role)+'</strong></div></div></div></div>';
   const heroFace='<div class="card-face back"><div class="hero-face"><img loading="lazy" src="'+esc(hero.image)+'" alt="'+esc(hero.name)+'" onerror="this.style.opacity=\'0\'"><div class="hero-face-name">'+esc(hero.name)+'</div></div></div>';
-  return'<article class="slot '+(locked[i]?"locked ":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner '+(flipped?"is-flipped":"")+'">'+playerFace+heroFace+'</div></div><div class="slotbottom"><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning||phase==="flipping"||phase==="flipping-back"?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
+  const spinOverlay=spinning&&!locked[i]?'<div class="slot-spin-overlay" style="--spin-color:'+roleSpinColor(role)+'"><span class="slot-spin-ring"></span><span class="slot-spin-label">SPINNING</span></div>':"";
+  return'<article class="slot '+(locked[i]?"locked ":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner '+(flipped?"is-flipped":"")+'">'+playerFace+heroFace+'</div></div>'+spinOverlay+'<div class="slotbottom"><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning||phase==="flipping"||phase==="flipping-back"?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
  }).join("");
 }
 function playerLabel(index){const s=activeSquad(),name=s&&s.players[index]?s.players[index].trim():"";return name||"Player "+(index+1);}
 function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
-function spin(){
+async function spin(){
  if(spinning)return;
  let next;
  try{next=buildTeam();}catch(error){toast(error.message||"Could not generate a team.");return;}
  spinning=true;
  $("spinTeam").disabled=true;
  $("rerollTeam").disabled=true;
- $("spinTeam").textContent="⟳ SELECTING…";
+ $("spinTeam").textContent="⟳ SPINNING…";
  const moving=Array.from({length:6},(_,i)=>i).filter(i=>!locked[i]);
  team=next;
  for(const i of moving)cardPhase[i]="front";
+ renderTeam();
+ await delay(2000);
  spinning=false;
  $("spinTeam").disabled=false;
  $("rerollTeam").disabled=false;
  $("spinTeam").textContent="✦ SPIN TEAM";
  renderTeam();
- toast("Team selected. Flip each card to reveal the hero!");
+ toast("Your team is ready! Flip each card to reveal the hero.");
 }
 async function reveal(index){
  if(spinning||!team[index]||cardPhase[index]==="flipping"||cardPhase[index]==="flipping-back")return;
