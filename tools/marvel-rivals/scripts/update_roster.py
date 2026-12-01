@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 
 BASE = "https://rivals.gs"
 INDEX_URL = BASE + "/"
+AVATAR_INDEX_URL = BASE + "/cosmetics/hero-head-icon/"
 ROLE_NAMES = ("Vanguard", "Duelist", "Strategist")
 ROLE_RE = re.compile(r"\b(Vanguard|Duelist|Strategist)\b", re.I)
 ROLE_LABEL_RE = re.compile(r"\bRole\s*:?\s*(Vanguard|Duelist|Strategist)\b", re.I)
@@ -93,35 +94,92 @@ def extract_role(soup: BeautifulSoup, hero_name: str, page_url: str) -> list[str
     raise ValueError(f"Could not read one explicit role for {hero_name!r} at {page_url}")
 
 
-def extract_image(soup: BeautifulSoup, page_url: str) -> str | None:
-    for selector in (
-        'meta[property="og:image"]',
-        'meta[name="twitter:image"]',
-        'meta[property="twitter:image"]',
-    ):
-        tag = soup.select_one(selector)
-        value = tag.get("content") if tag else None
-        if value:
-            url = urljoin(page_url, value.strip())
-            if urlparse(url).scheme in ("http", "https"):
-                return url
+def normalize_name(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", (value or "").casefold())
 
-    h1 = soup.find("h1")
-    node = h1
-    for _ in range(4):
-        node = node.parent if node and node.parent else None
-        if not node:
-            break
-        for img in node.find_all("img"):
-            src = img.get("src") or img.get("data-src")
-            if src:
-                url = urljoin(page_url, src)
-                if urlparse(url).scheme in ("http", "https"):
-                    return url
+
+def image_url_from_tag(img, page_url: str) -> str | None:
+    """Read normal and lazy-loaded image URLs from one image element."""
+    values = []
+    for attr in ("data-src", "data-lazy-src", "data-original", "src"):
+        value = img.get(attr)
+        if value:
+            values.append(str(value).strip())
+
+    srcset = img.get("srcset") or img.get("data-srcset")
+    if srcset:
+        first = str(srcset).split(",")[0].strip().split()
+        if first:
+            values.insert(0, first[0])
+
+    style = img.get("style") or ""
+    style_match = re.search(r"url\(['""]?(.*?)['""]?\)", str(style), flags=re.I)
+    if style_match:
+        values.insert(0, style_match.group(1))
+
+    for raw in values:
+        url = urljoin(page_url, raw)
+        parsed = urlparse(url)
+        if parsed.scheme in ("http", "https") and not parsed.path.lower().endswith(".svg"):
+            if "opengraph-image" not in parsed.path.lower():
+                return url
     return None
 
 
-def extract_hero(session: requests.Session, slug: str, label: str) -> dict:
+def extract_default_avatar(avatar_soup: BeautifulSoup, hero_name: str) -> str | None:
+    """Match the hero's Default Avatar entry on rivals.gs' avatar catalogue.
+
+    The hero page's og:image is a designed social banner with lettering. The
+    avatar catalogue contains the game's square default hero icons, which are
+    appropriate for the randomizer cards.
+    """
+    target = normalize_name(hero_name)
+    matches: list[tuple[int, str]] = []
+
+    for img in avatar_soup.find_all("img"):
+        contexts = [
+            str(img.get("alt", "")),
+            str(img.get("title", "")),
+            str(img.get("aria-label", "")),
+        ]
+        parent = img.parent
+        for _ in range(4):
+            if not parent:
+                break
+            parent_text = parent.get_text(" ", strip=True)
+            if parent_text and len(parent_text) < 500:
+                contexts.append(parent_text)
+            parent = parent.parent
+
+        context = " ".join(contexts)
+        normalized_context = normalize_name(context)
+        if "defaultavatar" not in normalized_context or target not in normalized_context:
+            continue
+
+        url = image_url_from_tag(img, AVATAR_INDEX_URL)
+        if not url:
+            continue
+
+        score = 0
+        alt_text = normalize_name(str(img.get("alt", "")))
+        if target in alt_text:
+            score += 4
+        if "defaultavatar" in alt_text:
+            score += 4
+        if "defaultavatar" in normalized_context:
+            score += 2
+        # Prefer a real CDN asset rather than a framework placeholder URL.
+        if "cdn." in urlparse(url).netloc:
+            score += 1
+        matches.append((score, url))
+
+    if not matches:
+        return None
+    matches.sort(key=lambda item: item[0], reverse=True)
+    return matches[0][1]
+
+
+def extract_hero(session: requests.Session, slug: str, label: str, avatar_soup: BeautifulSoup) -> dict:
     page_url = f"{BASE}/heroes/{slug}/"
     soup = BeautifulSoup(fetch(session, page_url), "html.parser")
     name = clean_name(soup.find("h1").get_text(" ", strip=True) if soup.find("h1") else label)
@@ -129,17 +187,18 @@ def extract_hero(session: requests.Session, slug: str, label: str) -> dict:
         raise ValueError(f"Invalid name on {page_url}: {name!r}")
 
     roles = extract_role(soup, name, page_url)
-    image = extract_image(soup, page_url)
+    image = extract_default_avatar(avatar_soup, name)
     if not image:
-        raise ValueError(f"No portrait image URL found for {name!r} at {page_url}")
+        raise ValueError(f"No matching Default Avatar found for {name!r} in {AVATAR_INDEX_URL}")
 
-    return {"id": slug, "name": name, "roles": roles, "image": image, "source": page_url}
+    return {"id": slug, "name": name, "roles": roles, "image": image, "image_type": "default-avatar", "image_source": AVATAR_INDEX_URL, "source": page_url}
 
 
 def build_roster() -> tuple[list[dict], dict]:
     session = requests.Session()
     session.headers.update({"User-Agent": USER_AGENT})
     index_soup = BeautifulSoup(fetch(session, INDEX_URL), "html.parser")
+    avatar_soup = BeautifulSoup(fetch(session, AVATAR_INDEX_URL), "html.parser")
     links = hero_links(index_soup)
 
     if len(links) < MIN_HEROES:
@@ -152,7 +211,7 @@ def build_roster() -> tuple[list[dict], dict]:
     errors = []
     for slug, label in links:
         try:
-            heroes.append(extract_hero(session, slug, label))
+            heroes.append(extract_hero(session, slug, label, avatar_soup))
         except Exception as exc:
             errors.append(f"{slug}: {exc}")
 
@@ -171,6 +230,7 @@ def build_roster() -> tuple[list[dict], dict]:
     metadata = {
         "source": "rivals.gs",
         "source_url": INDEX_URL,
+        "image_source_url": AVATAR_INDEX_URL,
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "hero_count": len(heroes),
         "role_counts": role_counts,
