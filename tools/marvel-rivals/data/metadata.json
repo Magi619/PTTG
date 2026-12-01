@@ -1,0 +1,12 @@
+{
+  "source": "rivals.gs",
+  "source_url": "https://rivals.gs/",
+  "checked_at": "2026-12-01T05:39:51.429265+00:00",
+  "hero_count": 55,
+  "role_counts": {
+    "Vanguard": 14,
+    "Duelist": 28,
+    "Strategist": 13
+  },
+  "note": "Unofficial fan project. Names and artwork belong to their respective owners."
+}
