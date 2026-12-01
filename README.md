@@ -95,15 +95,12 @@ Created by Mahendran.
 To allow scheduled scans to open review pull requests, enable read/write workflow permissions and the separate **Allow GitHub Actions to create and approve pull requests** setting under Settings → Actions → General → Workflow permissions.
 
 
-### Marvel Rivals Team Randomizer — squads and online storage
+### Marvel Rivals Team Randomizer — local squads
 
 - Open the randomizer at `/tools/marvel-rivals/randomizer/`.
 - The player manager is collapsed by default. Click **Manage players** to choose a squad, edit six names, rename it, add another squad or delete a squad.
-- The public starter list is `tools/marvel-rivals/data/squads.json`.
-- Supabase integration files:
-  - `tools/marvel-rivals/randomizer/supabase-config.js` — Project URL and browser-safe Publishable key.
-  - `tools/marvel-rivals/data/supabase-setup.sql` — database table, Row Level Security policies, seed row and Realtime setup.
-  - `tools/marvel-rivals/SUPABASE_SETUP.md` — step-by-step project and admin setup.
-- Once Supabase is configured, all visitors read the same online squads. Only signed-in users in `pttg_squad_admins` can save changes.
-- Without Supabase credentials, the page remains in browser-local mode and clearly labels those edits as local only.
+- The published starter list is `tools/marvel-rivals/data/squads.json`.
+- Squad edits are saved in browser `localStorage` on the current device and browser only. They are not uploaded or shared automatically with other visitors.
+- Use **Download squads.json** to back up your squads and **Import JSON** to move them to another browser or device.
+- **Reset to defaults** removes the local copy and reloads the published starter list.
 - Player names and squad labels are not sent to Marvel Rivals servers.
