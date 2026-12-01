@@ -29,13 +29,13 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 .customroles{display:none;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.customroles.visible{display:grid}.rolecontrol{padding:9px;border:1px solid #2b394d;background:#0e1622;border-radius:11px}.rolecontrol label{display:block;font-size:10px;font-weight:850;margin-bottom:6px}.rolecontrol input{min-height:34px;text-align:center;padding:0 5px}
 .checkrow{display:flex;gap:9px;align-items:center;padding:11px 12px;background:#0e1622;border:1px solid #2b394d;border-radius:11px;color:#c3cfdf;font-size:11px;font-weight:700;min-height:42px}.checkrow input{accent-color:var(--cyan);width:15px;height:15px}
 .controlbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:17px 0 4px}.spinbtn{min-width:180px;min-height:46px;font-size:12px}.resultmeta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:10px}.rolecount{padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#0e1622;font-weight:850}.rolecount.vanguard{color:var(--vanguard);border-color:#9a5b27;background:#2a1c12}.rolecount.duelist{color:var(--duelist);border-color:#a53648;background:#31151d}.rolecount.strategist{color:var(--strategist);border-color:#287c5b;background:#123025}
-.teamgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.slot{position:relative;min-width:0;border:1px solid #304057;border-radius:17px;background:linear-gradient(180deg,#182436,#111925);transition:border-color .18s ease,transform .18s ease;cursor:pointer;outline:none;perspective:1200px;overflow:visible}
-.slot:hover{transform:translateY(-2px);border-color:#607997}
+.teamgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.slot{position:relative;min-width:0;border:1px solid #304057;border-radius:17px;background:linear-gradient(180deg,#182436,#111925);transition:border-color .18s ease;cursor:pointer;outline:none;overflow:visible}
+.slot:hover{border-color:#607997}
 .slot:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .slot.spinning{border-color:#607997}
 .slot.locked{border-color:#b99bff;box-shadow:0 0 0 1px #b99bff55 inset}
-.slot-flip-stage{height:clamp(220px,23vw,270px);min-height:205px;perspective:1200px;overflow:hidden;border-radius:16px 16px 0 0;background:#111a27}
-.slot-flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.2,.72,.18,1)}
+.slot-flip-stage{height:clamp(220px,23vw,270px);min-height:205px;perspective:1400px;overflow:hidden;border-radius:16px 16px 0 0;background:#111a27}
+.slot-flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.22,.75,.18,1);will-change:transform}
 .slot.is-flipped .slot-flip-inner{transform:rotateY(180deg)}
 .card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:15px 15px 0 0}
 .card-face.front{transform:rotateY(0deg);background:#151f2d}
@@ -66,10 +66,11 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 .emptyteam{grid-column:1/-1;padding:44px 15px;text-align:center;border:1px dashed #394b64;border-radius:17px;color:var(--muted);background:#0f1723}.emptyteam strong{display:block;color:#dce6f3;font-size:15px;margin-bottom:5px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:10;padding:10px 15px;border:1px solid #435a75;border-radius:999px;background:#172438;color:#edf5ff;font-size:11px;font-weight:800;box-shadow:0 12px 35px #0008;transition:.2s ease}.toast.show{opacity:1;transform:translate(-50%,0)}
 .footer{margin-top:22px;text-align:center;color:#697991;font-size:10px;line-height:1.8}
-}50%{transform:scale(1.14);opacity:1}}50%{transform:translateY(-7px) rotate(2deg)}}50%{opacity:1;transform:scale(1.25)}}@keyframes heroPop{0%{opacity:0;transform:scale(.55) rotateY(75deg)}100%{opacity:1;transform:scale(1) rotateY(0)}}55%{opacity:1;transform:scale(1.25) rotate(8deg)}100%{opacity:1;transform:scale(1) rotate(0)}}@keyframes shine{to{transform:translateX(120%)}}45%{box-shadow:0 0 38px #ffd45f88}100%{box-shadow:0 0 18px #ffc94d22}} 
-@media(max-width:850px){.settingsgrid{grid-template-columns:1fr 1fr}.settingsgrid>div:last-child{grid-column:1/-1}.teamgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.squadbar{grid-template-columns:1fr 1fr}.squad-actions{grid-column:1/-1}}
+}50%{transform:scale(1.14);opacity:1}}50%{transform:translateY(-7px) rotate(2deg)}}50%{opacity:1;transform:scale(1.25)}}@media(max-width:850px){.settingsgrid{grid-template-columns:1fr 1fr}.settingsgrid>div:last-child{grid-column:1/-1}.teamgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.squadbar{grid-template-columns:1fr 1fr}.squad-actions{grid-column:1/-1}}
 @media(max-width:600px){.shell{padding:16px 12px 42px}.topbar{align-items:flex-start}.herohead{display:block}.hero-chip{display:inline-block;margin-top:15px}.playergrid{grid-template-columns:repeat(2,minmax(0,1fr))}.settingsgrid{grid-template-columns:1fr}.settingsgrid>div:last-child{grid-column:auto}.teamgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sealed,.revealed-art{height:155px}.heroname{font-size:13px}.panel{padding:13px;border-radius:16px}.savehint{width:100%;margin-left:0}.spinbtn{width:100%}.squadbar{grid-template-columns:1fr}.squad-actions{grid-column:auto}}
 @media(max-width:380px){.playergrid{grid-template-columns:1fr}.teamgrid{grid-template-columns:1fr}.sealed,.revealed-art{height:190px}.controlbar{align-items:stretch}.resultmeta{width:100%}}
+
+@media(prefers-reduced-motion:reduce){.slot-flip-inner{transition-duration:.01ms!important}.btn{transition:none!important}}
 </style>
 </head>
 <body>
@@ -183,24 +184,58 @@ function renderTeam(animating){
  root.innerHTML=team.map((slot,i)=>{
   if(!slot)return'<div class="emptyteam"><strong>Empty slot</strong>Spin the team to choose a hero.</div>';
   const hero=slot.hero,role=slot.role||"Any",phase=cardPhase[i]||"front";
-  const flipped=phase==="flipping"||phase==="revealed";
+  const flipped=phase==="revealed";
   const playerFace='<div class="card-face front"><div class="player-intro '+esc(role)+'"><div class="intro-caption">COMPOSITION PRESET · PLAYER '+String(i+1).padStart(2,"0")+'</div><div class="intro-name">'+esc(playerLabel(i))+'</div><div class="intro-roleframe"><div class="intro-roleinner"><span class="intro-roleicon">'+roleEmblem(role)+'</span><strong class="intro-rolename">'+esc(ROLE_LABEL[role]||role)+'</strong></div></div></div></div>';
   const heroFace='<div class="card-face back"><div class="hero-face"><img loading="lazy" src="'+esc(hero.image)+'" alt="'+esc(hero.name)+'" onerror="this.style.opacity=\'0\'"><div class="hero-face-name">'+esc(hero.name)+'</div></div></div>';
-  return'<article class="slot '+(locked[i]?"locked ":"")+(animating?"spinning ":"")+(flipped?"is-flipped":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner">'+playerFace+heroFace+'</div></div><div class="slotbottom"><span class="slotnum">PLAYER '+(i+1)+(phase==="revealed"?" · REVEALED":" · CLICK TO FLIP")+'</span><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
+  return'<article class="slot '+(locked[i]?"locked ":"")++(flipped?"is-flipped":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner">'+playerFace+heroFace+'</div></div><div class="slotbottom"><span class="slotnum">PLAYER '+(i+1)+(phase==="revealed"?" · REVEALED":" · CLICK TO FLIP")+'</span><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
  }).join("");
 }
 function playerLabel(index){const s=activeSquad(),name=s&&s.players[index]?s.players[index].trim():"";return name||"Player "+(index+1);}
 function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
-async function spin(){if(spinning)return;let next;try{next=buildTeam();}catch(error){toast(error.message||"Could not generate a team.");return;}spinning=true;$("spinTeam").disabled=true;$("rerollTeam").disabled=true;$("spinTeam").textContent="⟳ SPINNING…";const moving=Array.from({length:6},(_,i)=>i).filter(i=>!locked[i]);team=next;for(const i of moving)cardPhase[i]="front";for(let n=0;n<12;n++){renderTeam(true);await delay(65+n*8);}spinning=false;$("spinTeam").disabled=false;$("rerollTeam").disabled=false;$("spinTeam").textContent="✦ SPIN TEAM";renderTeam();toast("Team selected. Reveal the cards one by one!");}
+async function spin(){
+ if(spinning)return;
+ let next;
+ try{next=buildTeam();}catch(error){toast(error.message||"Could not generate a team.");return;}
+ spinning=true;
+ $("spinTeam").disabled=true;
+ $("rerollTeam").disabled=true;
+ $("spinTeam").textContent="⟳ SELECTING…";
+ const moving=Array.from({length:6},(_,i)=>i).filter(i=>!locked[i]);
+ team=next;
+ for(const i of moving)cardPhase[i]="front";
+ renderTeam();
+ await delay(120);
+ spinning=false;
+ $("spinTeam").disabled=false;
+ $("rerollTeam").disabled=false;
+ $("spinTeam").textContent="✦ SPIN TEAM";
+ renderTeam();
+ toast("Team selected. Flip each card to reveal the hero!");
+}
 async function reveal(index){
  if(spinning||!team[index]||cardPhase[index]==="revealed"||cardPhase[index]==="flipping")return;
- const heroId=team[index].hero.id;
+ const card=document.querySelector('[data-reveal="'+index+'"]');
+ const inner=card&&card.querySelector(".slot-flip-inner");
+ if(!card||!inner)return;
+
  cardPhase[index]="flipping";
- renderTeam();
- await delay(780);
- if(!team[index]||team[index].hero.id!==heroId||cardPhase[index]!=="flipping")return;
+ card.setAttribute("aria-label","Revealing "+playerLabel(index)+" hero");
+ card.classList.add("is-flipping");
+
+ // Two animation frames ensure the browser paints the front face before applying rotateY.
+ requestAnimationFrame(()=>{
+  requestAnimationFrame(()=>{
+   if(card.isConnected)inner.classList.add("is-flipped");
+  });
+ });
+
+ await delay(850);
+ if(!card.isConnected||cardPhase[index]!=="flipping")return;
  cardPhase[index]="revealed";
- renderTeam();
+ const label=card.querySelector(".slotnum");
+ if(label)label.textContent="PLAYER "+(index+1)+" · REVEALED";
+ card.setAttribute("aria-label",playerLabel(index)+" revealed "+team[index].hero.name);
+ card.classList.remove("is-flipping");
 }
 function copyResult(){if(!team.every(Boolean))return;const s=activeSquad();const lines=team.map((slot,i)=>(i+1)+". "+playerLabel(i)+" — "+slot.hero.name+" ("+(ROLE_LABEL[slot.role]||slot.role)+")");const text="PTTG · "+(s?s.name:"Squad")+"\n"+lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("Team result copied.")).catch(()=>fallbackCopy(text));}else fallbackCopy(text);}
 function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();toast(ok?"Team result copied.":"Copy was blocked by the browser.");}
@@ -220,7 +255,7 @@ $("importFile").addEventListener("change",e=>{const file=e.target.files&&e.targe
 $("preset").addEventListener("change",updateComposition);
 ["customV","customD","customS"].forEach(id=>$(id).addEventListener("input",updateComposition));
 $("spinTeam").addEventListener("click",spin);$("rerollTeam").addEventListener("click",spin);$("copyTeam").addEventListener("click",copyResult);$("unlockAll").addEventListener("click",unlockAll);
-$("teamGrid").addEventListener("click",e=>{const lock=e.target.closest("[data-lock]");if(lock){e.stopPropagation();if(spinning)return;const i=Number(lock.dataset.lock);locked[i]=!locked[i];renderTeam();toast(locked[i]?"Hero locked.":"Hero unlocked.");return;}const card=e.target.closest("[data-reveal]");if(card)reveal(Number(card.dataset.reveal));});
+$("teamGrid").addEventListener("click",e=>{const lock=e.target.closest("[data-lock]");if(lock){e.stopPropagation();if(spinning||cardPhase[Number(lock.dataset.lock)]==="flipping")return;const i=Number(lock.dataset.lock);locked[i]=!locked[i];renderTeam();toast(locked[i]?"Hero locked.":"Hero unlocked.");return;}const card=e.target.closest("[data-reveal]");if(card)reveal(Number(card.dataset.reveal));});
 $("teamGrid").addEventListener("keydown",e=>{const card=e.target.closest("[data-reveal]");if(card&&e.target===card&&(e.key==="Enter"||e.key===" ")){e.preventDefault();reveal(Number(card.dataset.reveal));}});
 async function loadHeroes(){try{const res=await fetch(HERO_URL+"?v="+Date.now(),{cache:"no-store"});if(!res.ok)throw new Error("Hero roster request failed: "+res.status);const data=await res.json();if(!Array.isArray(data)||data.length<6)throw new Error("Hero roster file is incomplete.");heroes=data.filter(h=>h&&h.id&&h.name&&heroRoles(h).length&&h.image);$("rosterBadge").textContent=heroes.length+" HEROES READY";$("spinTeam").disabled=false;if(heroes.length<6)throw new Error("Not enough heroes to create a team.");}catch(error){$("rosterBadge").textContent="ROSTER UNAVAILABLE";$("spinTeam").disabled=true;toast(error.message||"Could not load hero roster.");console.error(error);}}
 loadSquads();
