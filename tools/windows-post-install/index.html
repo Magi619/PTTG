@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Maksoft Windows post-install setup tool: app installers, Windows tweaks and driver links.">
+  <title>Windows Post-Install Setup | Maksoft</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0d12;--panel:#11151d;--line:rgba(255,255,255,.09);--text:#edf1f7;--muted:#929cad;--accent:#a7e36b;--accent-soft:rgba(167,227,107,.12);--radius:18px;--shadow:0 18px 50px rgba(0,0,0,.25)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 88% -8%,rgba(106,140,209,.13),transparent 60%),radial-gradient(700px 440px at -10% 20%,rgba(167,227,107,.07),transparent 60%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1100px,calc(100% - 36px));margin:0 auto}
+    header{position:sticky;top:0;z-index:5;backdrop-filter:blur(18px);background:rgba(11,13,18,.78);border-bottom:1px solid var(--line)}
+    .topbar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.03em}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;color:#10150b;background:var(--accent);font-weight:900;font-size:16px;box-shadow:0 0 28px rgba(167,227,107,.18)}
+    .brand small{display:block;margin-top:-3px;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
+    .top-actions{display:flex;align-items:center;gap:9px}.icon-link,.icon-button{width:40px;height:40px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:13px;color:#cbd4e1;background:rgba(255,255,255,.035);cursor:pointer;transition:.2s ease}
+    .icon-link:hover,.icon-button:hover{border-color:rgba(167,227,107,.45);color:var(--accent);background:var(--accent-soft);transform:translateY(-1px)}
+    .icon-link svg,.icon-button svg{width:18px;height:18px}
+    main{padding:58px 0 76px}.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+    h1{margin:12px 0 10px;max-width:740px;font-size:clamp(34px,6vw,58px);line-height:1.02;letter-spacing:-.06em}
+    .intro{max-width:680px;color:var(--muted);font-size:16px}.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+    .hero-actions{display:flex;gap:9px;flex-wrap:wrap}
+    .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 15px;border-radius:13px;border:1px solid var(--line);cursor:pointer;font-weight:750;font-size:13px;transition:.2s ease}
+    .primary{color:#11170b;background:var(--accent);border-color:var(--accent)}.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+    .secondary{background:rgba(255,255,255,.04);color:var(--text)}.secondary:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.07)}
+    .primary svg,.secondary svg{width:16px;height:16px}
+    .quick-nav{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 42px}
+    .quick-nav a{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:#bdc6d4;background:rgba(255,255,255,.025);font-size:12px;font-weight:700}
+    .quick-nav a:hover{color:var(--accent);border-color:rgba(167,227,107,.4)}
+    section{scroll-margin-top:92px;margin-top:42px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}
+    .section-kicker{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h2{margin:3px 0 0;font-size:25px;letter-spacing:-.04em}
+    .section-note{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .card{min-width:0;padding:17px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));box-shadow:var(--shadow)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+    .app-info{display:flex;align-items:center;gap:11px;min-width:0}
+    .app-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;color:var(--accent);background:var(--accent-soft);border:1px solid rgba(167,227,107,.14)}
+    .app-icon svg{width:19px;height:19px}h3{margin:0;font-size:14px;letter-spacing:-.02em}.sub{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+    .copy-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.045);color:#d7deea;cursor:pointer;font-size:11px;font-weight:750;white-space:nowrap}
+    .copy-btn:hover{color:var(--accent);border-color:rgba(167,227,107,.4)}.copy-btn svg{width:14px;height:14px}
+    pre{margin:0;padding:12px 13px;overflow:auto;border-radius:12px;border:1px solid rgba(255,255,255,.06);background:#090c11;color:#c9d5e5;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+    .full{grid-column:1/-1}.hint{margin:10px 2px 0;color:var(--muted);font-size:11px}
+    .resource-list{display:grid;gap:10px}.resource{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}
+    .resource strong{display:block;font-size:13px}.resource span{color:var(--muted);font-size:11px}.resource .icon-link{flex:0 0 38px;width:38px;height:38px}
+    .footer{margin-top:55px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,15px);opacity:0;pointer-events:none;padding:10px 14px;border-radius:12px;border:1px solid rgba(167,227,107,.3);background:#172014;color:#e8f6d9;box-shadow:var(--shadow);font-size:12px;font-weight:750;transition:.22s ease;z-index:10}
+    .toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:720px){main{padding-top:38px}.hero-row{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column;gap:5px}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <a class="brand" href="#top" aria-label="Maksoft post-install setup home"><span class="brand-mark">M+</span><span>MAKSOFT<small>Windows setup kit</small></span></a>
+      <div class="top-actions">
+        <a class="icon-link" href="https://magi619.github.io/PTTG/index.html" target="_blank" rel="noopener noreferrer" title="Open Maksoft / PTTG website" aria-label="Open Maksoft / PTTG website">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+        <button class="icon-button" id="copyAll" title="Copy all setup commands" aria-label="Copy all setup commands">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="top">
+    <div class="eyebrow">Fresh install · Essential setup</div>
+    <div class="hero-row">
+      <div><h1>Set up Windows.<br><span style="color:var(--accent)">Your way.</span></h1><p class="intro">A personal post-install checklist for the apps, Windows tweaks and driver links you use. Copy commands individually or copy the complete setup list.</p></div>
+      <div class="hero-actions">
+        <button class="primary" id="copyApps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy app installs</button>
+        <button class="secondary" id="copyWindows"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Copy Windows tweaks</button>
+      </div>
+    </div>
+    <nav class="quick-nav" aria-label="Page sections"><a href="#apps">01 · Apps</a><a href="#windows">02 · Windows Tools</a><a href="#links">03 · Drivers &amp; Links</a></nav>
+    <section id="apps">
+      <div class="section-head"><div><div class="section-kicker">01 / Software</div><h2>Apps</h2></div><div class="section-note">Install using Windows Package Manager (winget)</div></div>
+      <div class="grid">
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">▦</span><div><h3>Microsoft PowerToys</h3><span class="sub">Windows productivity utilities</span></div></div><button class="copy-btn" data-copy="winget install --id Microsoft.PowerToys --source winget">Copy ↗</button></div><pre>winget install --id Microsoft.PowerToys --source winget</pre></article>
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">◉</span><div><h3>Steam</h3><span class="sub">PC gaming platform</span></div></div><button class="copy-btn" data-copy="winget install -e --id Valve.Steam">Copy ↗</button></div><pre>winget install -e --id Valve.Steam</pre></article>
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">▣</span><div><h3>Discord</h3><span class="sub">Voice, chat and community</span></div></div><button class="copy-btn" data-copy="winget install -e --id Discord.Discord">Copy ↗</button></div><pre>winget install -e --id Discord.Discord</pre></article>
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">▤</span><div><h3>Elgato Stream Deck</h3><span class="sub">Streaming control software</span></div></div><button class="copy-btn" data-copy="winget install -e --id Elgato.StreamDeck">Copy ↗</button></div><pre>winget install -e --id Elgato.StreamDeck</pre></article>
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">⬡</span><div><h3>Epic Games Launcher</h3><span class="sub">Games and game library</span></div></div><button class="copy-btn" data-copy="winget install -e --id EpicGames.EpicGamesLauncher">Copy ↗</button></div><pre>winget install -e --id EpicGames.EpicGamesLauncher</pre></article>
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">◈</span><div><h3>OBS Studio</h3><span class="sub">Recording and livestreaming</span></div></div><button class="copy-btn" data-copy="winget install -e --id OBSProject.OBSStudio">Copy ↗</button></div><pre>winget install -e --id OBSProject.OBSStudio</pre></article>
+        <article class="card full"><div class="card-top"><div class="app-info"><span class="app-icon">⌘</span><div><h3>Install all listed apps</h3><span class="sub">Run the commands one after another in Terminal or PowerShell</span></div></div><button class="copy-btn" data-copy-group="apps">Copy all ↗</button></div><pre id="appsCombined"></pre></article>
+      </div>
+    </section>
+    <section id="windows">
+      <div class="section-head"><div><div class="section-kicker">02 / System settings</div><h2>Windows Tools</h2></div><div class="section-note">Review each change before running it</div></div>
+      <div class="grid">
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">◷</span><div><h3>Disable Hibernate</h3><span class="sub">Power configuration</span></div></div><button class="copy-btn" data-copy="powercfg.exe /hibernate off">Copy ↗</button></div><pre>powercfg.exe /hibernate off</pre><p class="hint">Run in an elevated Terminal. This disables Hibernate and removes the hibernation file; Fast Startup, which relies on hibernation, will also be unavailable.</p></article>
+        <article class="card"><div class="card-top"><div class="app-info"><span class="app-icon">⌕</span><div><h3>Disable Windows Search</h3><span class="sub">PowerShell · run as Administrator</span></div></div><button class="copy-btn" data-copy-group="searchPS">Copy ↗</button></div><pre id="searchPS"></pre><p class="hint">The first command stops Windows Search immediately. The second disables automatic startup. These two steps work together; the separate sc.exe command was just another way to perform the second step. File indexing will stop and searches may be slower.</p></article>
+      </div>
+    </section>
+    <section id="links">
+      <div class="section-head"><div><div class="section-kicker">03 / Support &amp; resources</div><h2>Drivers &amp; Links</h2></div><div class="section-note">External links open in a new tab · icon-only link buttons</div></div>
+      <div class="resource-list">
+        <div class="resource"><div><strong>Sony INZONE Hub</strong><span>Official Sony support and software download page</span></div><a class="icon-link" href="https://www.sony.co.in/electronics/support/software/00279252" target="_blank" rel="noopener noreferrer" title="Open Sony INZONE Hub download page" aria-label="Open Sony INZONE Hub download page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a></div>
+        <div class="resource"><div><strong>Maksoft / PTTG</strong><span>Your personal tools and applications page</span></div><a class="icon-link" href="https://magi619.github.io/PTTG/index.html" target="_blank" rel="noopener noreferrer" title="Open Maksoft / PTTG" aria-label="Open Maksoft / PTTG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></a></div>
+      </div>
+    </section>
+    <div class="footer"><span>MAKSOFT · WINDOWS POST-INSTALL SETUP</span><span>Keep this page and reuse it after a clean Windows install.</span></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+  <script>
+    const appCommands = [
+      'winget install --id Microsoft.PowerToys --source winget',
+      'winget install -e --id Valve.Steam',
+      'winget install -e --id Discord.Discord',
+      'winget install -e --id Elgato.StreamDeck',
+      'winget install -e --id EpicGames.EpicGamesLauncher',
+      'winget install -e --id OBSProject.OBSStudio'
+    ];
+    const searchPowerShell = [
+      'Stop-Service -Name "WSearch" -Force',
+      'Set-Service -Name "WSearch" -StartupType Disabled'
+    ].join('\n');
+    const windowsCommands = [
+      '# Disable Hibernate',
+      'powercfg.exe /hibernate off',
+      '',
+      '# Disable Windows Search (PowerShell - Run as Administrator)',
+      searchPowerShell,
+      ''
+    ].join('\n');
+    document.getElementById('appsCombined').textContent = appCommands.join('\n');
+    document.getElementById('searchPS').textContent = searchPowerShell;
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1900);
+    }
+    async function copyText(value, message = 'Copied to clipboard') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const area = document.createElement('textarea');
+          area.value = value;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.focus(); area.select();
+          const ok = document.execCommand('copy');
+          area.remove();
+          if (!ok) throw new Error('Clipboard copy failed');
+        }
+        showToast(message);
+      } catch (error) {
+        showToast('Copy blocked by browser. Select and copy the command.');
+      }
+    }
+    document.querySelectorAll('[data-copy]').forEach(button => {
+      button.addEventListener('click', () => copyText(button.dataset.copy));
+    });
+    document.querySelectorAll('[data-copy-group]').forEach(button => {
+      button.addEventListener('click', () => {
+        const group = button.dataset.copyGroup;
+        const value = group === 'apps' ? appCommands.join('\n') : searchPowerShell;
+        copyText(value, group === 'apps' ? 'All app commands copied' : 'PowerShell commands copied');
+      });
+    });
+    document.getElementById('copyAll').addEventListener('click', () => copyText(appCommands.join('\n') + '\n\n' + windowsCommands, 'All setup commands copied'));
+    document.getElementById('copyApps').addEventListener('click', () => copyText(appCommands.join('\n'), 'All app commands copied'));
+    document.getElementById('copyWindows').addEventListener('click', () => copyText(windowsCommands, 'Windows tweaks copied'));
+  </script>
+</body>
+</html>
