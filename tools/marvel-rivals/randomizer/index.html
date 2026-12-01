@@ -36,7 +36,7 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 .slot.locked{border-color:#b99bff;box-shadow:0 0 0 1px #b99bff55 inset}
 .slot-flip-stage{height:clamp(220px,23vw,270px);min-height:205px;perspective:1400px;overflow:hidden;border-radius:16px 16px 0 0;background:#111a27}
 .slot-flip-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.22,.75,.18,1);will-change:transform}
-.slot.is-flipped .slot-flip-inner{transform:rotateY(180deg)}
+.slot-flip-inner.is-flipped{transform:rotateY(180deg)}
 .card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:15px 15px 0 0}
 .card-face.front{transform:rotateY(0deg);background:#151f2d}
 .card-face.back{transform:rotateY(180deg);background:#111a28}
@@ -174,7 +174,7 @@ function pickHero(role,used){const pool=heroes.filter(h=>!used.has(h.id)&&(role=
 function buildTeam(){if(heroes.length<6)throw new Error("Hero roster is not ready yet.");const c=comp();if(!c.any&&!c.valid)throw new Error("Custom composition must add up to exactly six players.");const used=new Set(),picks=Array(6).fill(null),empty=[];for(let i=0;i<6;i++){if(locked[i]&&team[i]){if(used.has(team[i].hero.id))throw new Error("Duplicate locked hero. Unlock one slot.");if(!c.any&&!heroRoles(team[i].hero).includes(team[i].role))throw new Error(team[i].hero.name+" does not fit the selected composition.");used.add(team[i].hero.id);picks[i]={...team[i]};}else empty.push(i);}if(c.any){for(const i of empty){const h=pickHero("Any",used);if(!h)throw new Error("Not enough unique heroes.");used.add(h.id);const rs=heroRoles(h);picks[i]={hero:h,role:rs[Math.floor(Math.random()*rs.length)]||"Any"};}}else{const left={...c.counts};for(const p of picks){if(p){left[p.role]--;if(left[p.role]<0)throw new Error("Locked heroes exceed the selected role composition.");}}let roles=[];ROLES.forEach(r=>{for(let n=0;n<left[r];n++)roles.push(r);});if(roles.length!==empty.length)throw new Error("Composition does not fit remaining player slots.");if($("shuffleRoles").checked)roles=shuffle(roles);empty.forEach((i,j)=>{const role=roles[j],h=pickHero(role,used);if(!h)throw new Error("No unused "+role+" hero remains. Unlock a hero and reroll.");used.add(h.id);picks[i]={hero:h,role:role};});}return picks;}
 function initials(name){return String(name||"?").split(/\s+/).slice(0,2).map(x=>x.charAt(0)).join("").toUpperCase();}
 function roleEmblem(role){if(role==="Duelist")return"⚔";if(role==="Vanguard")return"⬟";if(role==="Strategist")return"✚";return"✦";}
-function renderTeam(animating){
+function renderTeam(){
  const root=$("teamGrid"),ready=team.every(Boolean);
  $("teamCount").textContent=team.filter(Boolean).length+" / 6 selected";
  const squad=activeSquad();
@@ -184,15 +184,15 @@ function renderTeam(animating){
  root.innerHTML=team.map((slot,i)=>{
   if(!slot)return'<div class="emptyteam"><strong>Empty slot</strong>Spin the team to choose a hero.</div>';
   const hero=slot.hero,role=slot.role||"Any",phase=cardPhase[i]||"front";
-  const flipped=phase==="revealed";
+  const flipped=phase==="flipping"||phase==="revealed";
   const playerFace='<div class="card-face front"><div class="player-intro '+esc(role)+'"><div class="intro-caption">COMPOSITION PRESET · PLAYER '+String(i+1).padStart(2,"0")+'</div><div class="intro-name">'+esc(playerLabel(i))+'</div><div class="intro-roleframe"><div class="intro-roleinner"><span class="intro-roleicon">'+roleEmblem(role)+'</span><strong class="intro-rolename">'+esc(ROLE_LABEL[role]||role)+'</strong></div></div></div></div>';
   const heroFace='<div class="card-face back"><div class="hero-face"><img loading="lazy" src="'+esc(hero.image)+'" alt="'+esc(hero.name)+'" onerror="this.style.opacity=\'0\'"><div class="hero-face-name">'+esc(hero.name)+'</div></div></div>';
-  return'<article class="slot '+(locked[i]?"locked ":"")++(flipped?"is-flipped":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner">'+playerFace+heroFace+'</div></div><div class="slotbottom"><span class="slotnum">PLAYER '+(i+1)+(phase==="revealed"?" · REVEALED":" · CLICK TO FLIP")+'</span><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
+  return'<article class="slot '+(locked[i]?"locked ":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner '+(flipped?"is-flipped":"")+'">'+playerFace+heroFace+'</div></div><div class="slotbottom"><span class="slotnum">PLAYER '+(i+1)+(phase==="revealed"?" · REVEALED":" · CLICK TO FLIP")+'</span><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning||phase==="flipping"?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
  }).join("");
 }
 function playerLabel(index){const s=activeSquad(),name=s&&s.players[index]?s.players[index].trim():"";return name||"Player "+(index+1);}
 function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
-async function spin(){
+function spin(){
  if(spinning)return;
  let next;
  try{next=buildTeam();}catch(error){toast(error.message||"Could not generate a team.");return;}
@@ -203,8 +203,6 @@ async function spin(){
  const moving=Array.from({length:6},(_,i)=>i).filter(i=>!locked[i]);
  team=next;
  for(const i of moving)cardPhase[i]="front";
- renderTeam();
- await delay(120);
  spinning=false;
  $("spinTeam").disabled=false;
  $("rerollTeam").disabled=false;
@@ -217,25 +215,19 @@ async function reveal(index){
  const card=document.querySelector('[data-reveal="'+index+'"]');
  const inner=card&&card.querySelector(".slot-flip-inner");
  if(!card||!inner)return;
-
  cardPhase[index]="flipping";
  card.setAttribute("aria-label","Revealing "+playerLabel(index)+" hero");
- card.classList.add("is-flipping");
-
- // Two animation frames ensure the browser paints the front face before applying rotateY.
  requestAnimationFrame(()=>{
   requestAnimationFrame(()=>{
    if(card.isConnected)inner.classList.add("is-flipped");
   });
  });
-
  await delay(850);
  if(!card.isConnected||cardPhase[index]!=="flipping")return;
  cardPhase[index]="revealed";
  const label=card.querySelector(".slotnum");
  if(label)label.textContent="PLAYER "+(index+1)+" · REVEALED";
  card.setAttribute("aria-label",playerLabel(index)+" revealed "+team[index].hero.name);
- card.classList.remove("is-flipping");
 }
 function copyResult(){if(!team.every(Boolean))return;const s=activeSquad();const lines=team.map((slot,i)=>(i+1)+". "+playerLabel(i)+" — "+slot.hero.name+" ("+(ROLE_LABEL[slot.role]||slot.role)+")");const text="PTTG · "+(s?s.name:"Squad")+"\n"+lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("Team result copied.")).catch(()=>fallbackCopy(text));}else fallbackCopy(text);}
 function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();toast(ok?"Team result copied.":"Copy was blocked by the browser.");}
