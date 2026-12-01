@@ -1,0 +1,497 @@
+[
+  {
+    "id": "adam-warlock",
+    "name": "Adam Warlock",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/adam-warlock/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/adam-warlock/"
+  },
+  {
+    "id": "angela",
+    "name": "Angela",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/angela/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/angela/"
+  },
+  {
+    "id": "black-cat",
+    "name": "Black Cat",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/black-cat/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/black-cat/"
+  },
+  {
+    "id": "black-panther",
+    "name": "Black Panther",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/black-panther/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/black-panther/"
+  },
+  {
+    "id": "black-widow",
+    "name": "Black Widow",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/black-widow/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/black-widow/"
+  },
+  {
+    "id": "blade",
+    "name": "Blade",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/blade/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/blade/"
+  },
+  {
+    "id": "bruce-banner",
+    "name": "Bruce Banner",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/bruce-banner/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/bruce-banner/"
+  },
+  {
+    "id": "captain-america",
+    "name": "Captain America",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/captain-america/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/captain-america/"
+  },
+  {
+    "id": "cloak-dagger",
+    "name": "Cloak & Dagger",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/cloak-dagger/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/cloak-dagger/"
+  },
+  {
+    "id": "cyclops",
+    "name": "Cyclops",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/cyclops/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/cyclops/"
+  },
+  {
+    "id": "daredevil",
+    "name": "Daredevil",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/daredevil/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/daredevil/"
+  },
+  {
+    "id": "deadpool",
+    "name": "Deadpool",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/deadpool/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/deadpool/"
+  },
+  {
+    "id": "devil-dinosaur",
+    "name": "Devil Dinosaur",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/devil-dinosaur/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/devil-dinosaur/"
+  },
+  {
+    "id": "doctor-strange",
+    "name": "Doctor Strange",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/doctor-strange/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/doctor-strange/"
+  },
+  {
+    "id": "elsa-bloodstone",
+    "name": "Elsa Bloodstone",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/elsa-bloodstone/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/elsa-bloodstone/"
+  },
+  {
+    "id": "emma-frost",
+    "name": "Emma Frost",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/emma-frost/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/emma-frost/"
+  },
+  {
+    "id": "gambit",
+    "name": "Gambit",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/gambit/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/gambit/"
+  },
+  {
+    "id": "gorr-the-god-butcher",
+    "name": "Gorr The God Butcher",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/gorr-the-god-butcher/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/gorr-the-god-butcher/"
+  },
+  {
+    "id": "groot",
+    "name": "Groot",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/groot/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/groot/"
+  },
+  {
+    "id": "hawkeye",
+    "name": "Hawkeye",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/hawkeye/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/hawkeye/"
+  },
+  {
+    "id": "hela",
+    "name": "Hela",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/hela/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/hela/"
+  },
+  {
+    "id": "human-torch",
+    "name": "Human Torch",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/human-torch/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/human-torch/"
+  },
+  {
+    "id": "invisible-woman",
+    "name": "Invisible Woman",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/invisible-woman/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/invisible-woman/"
+  },
+  {
+    "id": "iron-fist",
+    "name": "Iron Fist",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/iron-fist/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/iron-fist/"
+  },
+  {
+    "id": "iron-man",
+    "name": "Iron Man",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/iron-man/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/iron-man/"
+  },
+  {
+    "id": "jeff-the-land-shark",
+    "name": "Jeff The Land Shark",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/jeff-the-land-shark/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/jeff-the-land-shark/"
+  },
+  {
+    "id": "jubilee",
+    "name": "Jubilee",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/jubilee/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/jubilee/"
+  },
+  {
+    "id": "loki",
+    "name": "Loki",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/loki/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/loki/"
+  },
+  {
+    "id": "luna-snow",
+    "name": "Luna Snow",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/luna-snow/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/luna-snow/"
+  },
+  {
+    "id": "magik",
+    "name": "Magik",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/magik/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/magik/"
+  },
+  {
+    "id": "magneto",
+    "name": "Magneto",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/magneto/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/magneto/"
+  },
+  {
+    "id": "mantis",
+    "name": "Mantis",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/mantis/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/mantis/"
+  },
+  {
+    "id": "mister-fantastic",
+    "name": "Mister Fantastic",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/mister-fantastic/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/mister-fantastic/"
+  },
+  {
+    "id": "moon-knight",
+    "name": "Moon Knight",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/moon-knight/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/moon-knight/"
+  },
+  {
+    "id": "namor",
+    "name": "Namor",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/namor/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/namor/"
+  },
+  {
+    "id": "nightcrawler",
+    "name": "Nightcrawler",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/nightcrawler/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/nightcrawler/"
+  },
+  {
+    "id": "peni-parker",
+    "name": "Peni Parker",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/peni-parker/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/peni-parker/"
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/phoenix/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/phoenix/"
+  },
+  {
+    "id": "psylocke",
+    "name": "Psylocke",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/psylocke/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/psylocke/"
+  },
+  {
+    "id": "rocket-raccoon",
+    "name": "Rocket Raccoon",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/rocket-raccoon/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/rocket-raccoon/"
+  },
+  {
+    "id": "rogue",
+    "name": "Rogue",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/rogue/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/rogue/"
+  },
+  {
+    "id": "scarlet-witch",
+    "name": "Scarlet Witch",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/scarlet-witch/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/scarlet-witch/"
+  },
+  {
+    "id": "spider-man",
+    "name": "Spider-Man",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/spider-man/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/spider-man/"
+  },
+  {
+    "id": "squirrel-girl",
+    "name": "Squirrel Girl",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/squirrel-girl/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/squirrel-girl/"
+  },
+  {
+    "id": "star-lord",
+    "name": "Star-Lord",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/star-lord/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/star-lord/"
+  },
+  {
+    "id": "storm",
+    "name": "Storm",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/storm/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/storm/"
+  },
+  {
+    "id": "the-hood",
+    "name": "The Hood",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/the-hood/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/the-hood/"
+  },
+  {
+    "id": "the-punisher",
+    "name": "The Punisher",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/the-punisher/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/the-punisher/"
+  },
+  {
+    "id": "the-thing",
+    "name": "The Thing",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/the-thing/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/the-thing/"
+  },
+  {
+    "id": "thor",
+    "name": "Thor",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/thor/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/thor/"
+  },
+  {
+    "id": "ultron",
+    "name": "Ultron",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/ultron/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/ultron/"
+  },
+  {
+    "id": "venom",
+    "name": "Venom",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://rivals.gs/heroes/venom/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/venom/"
+  },
+  {
+    "id": "white-fox",
+    "name": "White Fox",
+    "roles": [
+      "Strategist"
+    ],
+    "image": "https://rivals.gs/heroes/white-fox/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/white-fox/"
+  },
+  {
+    "id": "winter-soldier",
+    "name": "Winter Soldier",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/winter-soldier/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/winter-soldier/"
+  },
+  {
+    "id": "wolverine",
+    "name": "Wolverine",
+    "roles": [
+      "Duelist"
+    ],
+    "image": "https://rivals.gs/heroes/wolverine/opengraph-image?7956883c45ec2a31",
+    "source": "https://rivals.gs/heroes/wolverine/"
+  }
+]
