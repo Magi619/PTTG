@@ -93,3 +93,14 @@ Created by Mahendran.
 ### Marvel Rivals roster updater setup
 
 To allow scheduled scans to open review pull requests, enable read/write workflow permissions and the separate **Allow GitHub Actions to create and approve pull requests** setting under Settings → Actions → General → Workflow permissions.
+
+
+### Marvel Rivals Team Randomizer — squads and reveal cards
+
+- Open the randomizer at `/tools/marvel-rivals/randomizer/`.
+- The player manager is collapsed by default. Click **Manage players** to choose a squad, edit the six names, rename it, add another squad or delete a squad.
+- Public starter squads are read from `tools/marvel-rivals/data/squads.json`. The first shared squad is **Squad 1** with the six names supplied for the PTTG setup.
+- **Save squad** stores edits in the current browser. **Download squads.json** exports all current squads; **Import JSON** loads a previously exported file. **Use shared JSON** removes local edits and reloads the public repository file.
+- To make a new or renamed squad visible to everyone, publish the exported `squads.json` back to this repository. GitHub Pages is a static site and must not contain a repository write token. Direct multi-user editing needs a secure database/backend.
+- After spinning, each card first shows only the player name and role. Click the card to reveal the hero through the gold-stone effect. Lock heroes to preserve them on a reroll.
+- Player and squad changes are not sent to the game or to Marvel Rivals servers.
