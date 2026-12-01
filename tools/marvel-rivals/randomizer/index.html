@@ -166,6 +166,7 @@ const LOCAL_SQUAD_KEY="pttg.marvelRivals.squads.local.v1";
 const ROLES=["Vanguard","Duelist","Strategist"];
 const ROLE_LABEL={Vanguard:"Vanguard",Duelist:"Duelist",Strategist:"Strategist",Any:"Any Role"};
 const $=id=>document.getElementById(id);
+let supabaseClient=null,cloudEnabled=false,cloudDataReady=false,adminUser=null,adminAllowed=false,cloudChannel=null,cloudUpdatedAt=null;
 let heroes=[],squads=[],currentSquadId="",team=Array(6).fill(null),locked=Array(6).fill(false),cardPhase=Array(6).fill("front"),spinning=false,dirty=false,toastTimer=null;
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function toast(message){const node=$("toast");node.textContent=message;node.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2600);}
@@ -173,6 +174,21 @@ function activeSquad(){return squads.find(s=>s.id===currentSquadId)||squads[0]||
 function defaultPlayers(){return Array(6).fill("");}
 function validSquad(s){return s&&typeof s.id==="string"&&typeof s.name==="string"&&Array.isArray(s.players)&&s.players.length===6&&s.players.every(p=>typeof p==="string");}
 function loadLocalSquads(){try{const raw=localStorage.getItem(LOCAL_SQUAD_KEY);if(!raw)return null;const data=JSON.parse(raw);if(data&&Array.isArray(data.squads)&&data.squads.length&&data.squads.every(validSquad))return data.squads;}catch(error){console.warn("Could not read local squad copy.",error);}return null;}
+async function loadSquads(){
+ let shared=[];
+ try{
+  const res=await fetch(SQUAD_URL+"?v="+Date.now(),{cache:"no-store"});
+  if(!res.ok)throw new Error("Could not load published squads.json");
+  const data=await res.json();
+  if(!data||!Array.isArray(data.squads)||!data.squads.every(validSquad))throw new Error("Published squads.json is invalid");
+  shared=data.squads;
+ }catch(error){console.error(error);toast("Published squad list could not load. Check the shared JSON file.");}
+ const local=loadLocalSquads();
+ if(local){const merged={};shared.forEach(s=>{merged[s.id]=s;});local.forEach(s=>{merged[s.id]=s;});squads=Object.values(merged);}
+ else squads=shared;
+ if(!squads.length)squads=[{id:"squad-1",name:"Squad 1",players:defaultPlayers()}];
+ currentSquadId=squads[0].id;dirty=false;renderSquadControls();renderPlayers();updateActiveSummary();
+}
 function setCloudStatus(message,tone){
  const node=$("cloudStatus");node.textContent=message;node.className="cloud-status"+(tone?" "+tone:"");
 }
@@ -225,9 +241,9 @@ function syncDraft(){
 }
 function renderCurrentSquad(){
  const s=activeSquad();if(!s)return;
- renderSquadControls();renderPlayers();
+ dirty=false;renderSquadControls();renderPlayers();
  team=Array(6).fill(null);locked=Array(6).fill(false);cardPhase=Array(6).fill("front");
- dirty=false;updateActiveSummary();renderTeam();
+ updateActiveSummary();renderTeam();
 }
 function saveSquadsLocal(showMessage=true){
  try{
