@@ -5,7 +5,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/adam-warlock/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10460010-avatar-89c71e.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/adam-warlock/"
   },
   {
@@ -14,7 +16,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/angela/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10560010-avatar-1e8947.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/angela/"
   },
   {
@@ -23,7 +27,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/black-cat/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10610010-avatar-4fecab.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/black-cat/"
   },
   {
@@ -32,7 +38,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/black-panther/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10260010-avatar-a8a0bc.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/black-panther/"
   },
   {
@@ -41,7 +49,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/black-widow/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10330010-avatar-59b22a.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/black-widow/"
   },
   {
@@ -50,7 +60,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/blade/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10440010-avatar-690a91.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/blade/"
   },
   {
@@ -59,7 +71,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/bruce-banner/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10110011-avatar-9deaf2.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/bruce-banner/"
   },
   {
@@ -68,7 +82,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/captain-america/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10220010-avatar-5de0fb.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/captain-america/"
   },
   {
@@ -77,7 +93,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/cloak-dagger/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10250010-avatar-73e81a.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/cloak-dagger/"
   },
   {
@@ -86,7 +104,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/cyclops/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10630010-avatar-fe6157.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/cyclops/"
   },
   {
@@ -95,7 +115,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/daredevil/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10550010-avatar-4cff90.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/daredevil/"
   },
   {
@@ -104,7 +126,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/deadpool/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10570010-avatar-b67b1d.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/deadpool/"
   },
   {
@@ -113,7 +137,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/devil-dinosaur/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10620010-avatar-71334b.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/devil-dinosaur/"
   },
   {
@@ -122,7 +148,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/doctor-strange/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10180010-avatar-8e5396.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/doctor-strange/"
   },
   {
@@ -131,7 +159,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/elsa-bloodstone/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10590010-avatar-30c037.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/elsa-bloodstone/"
   },
   {
@@ -140,7 +170,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/emma-frost/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10530010-avatar-75d2f7.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/emma-frost/"
   },
   {
@@ -149,7 +181,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/gambit/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10580010-avatar-46f006.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/gambit/"
   },
   {
@@ -158,7 +192,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/gorr-the-god-butcher/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10670010-avatar-789d44.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/gorr-the-god-butcher/"
   },
   {
@@ -167,7 +203,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/groot/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10270010-avatar-e4b57f.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/groot/"
   },
   {
@@ -176,7 +214,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/hawkeye/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10210010-avatar-2350d7.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/hawkeye/"
   },
   {
@@ -185,7 +225,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/hela/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10470010-avatar-dd5547.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/hela/"
   },
   {
@@ -194,7 +236,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/human-torch/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10170010-avatar-6e3bf5.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/human-torch/"
   },
   {
@@ -203,7 +247,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/invisible-woman/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10500010-avatar-11aeba.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/invisible-woman/"
   },
   {
@@ -212,7 +258,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/iron-fist/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10520010-avatar-1dc45d.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/iron-fist/"
   },
   {
@@ -221,7 +269,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/iron-man/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10340010-avatar-78a624.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/iron-man/"
   },
   {
@@ -230,7 +280,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/jeff-the-land-shark/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10470010-avatar-dd5547.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/jeff-the-land-shark/"
   },
   {
@@ -239,7 +291,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/jubilee/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10640010-avatar-3048cd.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/jubilee/"
   },
   {
@@ -248,7 +302,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/loki/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10160010-avatar-44ce46.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/loki/"
   },
   {
@@ -257,7 +313,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/luna-snow/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10310010-avatar-6bff83.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/luna-snow/"
   },
   {
@@ -266,7 +324,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/magik/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10290010-avatar-52ad81.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/magik/"
   },
   {
@@ -275,7 +335,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/magneto/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10370010-avatar-1c8116.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/magneto/"
   },
   {
@@ -284,7 +346,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/mantis/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10200010-avatar-e37bfe.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/mantis/"
   },
   {
@@ -293,7 +357,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/mister-fantastic/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10400010-avatar-09fd4e.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/mister-fantastic/"
   },
   {
@@ -302,7 +368,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/moon-knight/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10300010-avatar-d6c319.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/moon-knight/"
   },
   {
@@ -311,7 +379,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/namor/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10450010-avatar-9c7289.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/namor/"
   },
   {
@@ -320,7 +390,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/nightcrawler/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10680010-avatar-0dd78d.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/nightcrawler/"
   },
   {
@@ -329,7 +401,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/peni-parker/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10420010-avatar-09715c.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/peni-parker/"
   },
   {
@@ -338,7 +412,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/phoenix/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10540010-avatar-d4fc4f.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/phoenix/"
   },
   {
@@ -347,7 +423,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/psylocke/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10480010-avatar-20212a.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/psylocke/"
   },
   {
@@ -356,7 +434,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/rocket-raccoon/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10230010-avatar-3c9ebd.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/rocket-raccoon/"
   },
   {
@@ -365,7 +445,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/rogue/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10650010-avatar-fee34a.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/rogue/"
   },
   {
@@ -374,7 +456,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/scarlet-witch/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10380010-avatar-ebe172.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/scarlet-witch/"
   },
   {
@@ -383,7 +467,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/spider-man/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10360010-avatar-3d57b9.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/spider-man/"
   },
   {
@@ -392,7 +478,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/squirrel-girl/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10320010-avatar-3e55fa.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/squirrel-girl/"
   },
   {
@@ -401,7 +489,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/star-lord/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10430010-avatar-36f37e.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/star-lord/"
   },
   {
@@ -410,7 +500,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/storm/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10150010-avatar-0aaccf.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/storm/"
   },
   {
@@ -419,7 +511,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/the-hood/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10660010-avatar-cbb31b.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/the-hood/"
   },
   {
@@ -428,7 +522,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/the-punisher/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10140010-avatar-094f12.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/the-punisher/"
   },
   {
@@ -437,7 +533,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/the-thing/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10510010-avatar-d4f14b.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/the-thing/"
   },
   {
@@ -446,7 +544,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/thor/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10390010-avatar-b9eb60.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/thor/"
   },
   {
@@ -455,7 +555,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/ultron/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10280010-avatar-24b20c.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/ultron/"
   },
   {
@@ -464,7 +566,9 @@
     "roles": [
       "Vanguard"
     ],
-    "image": "https://rivals.gs/heroes/venom/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10350010-avatar-d5c604.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/venom/"
   },
   {
@@ -473,7 +577,9 @@
     "roles": [
       "Strategist"
     ],
-    "image": "https://rivals.gs/heroes/white-fox/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10600010-avatar-0dcb08.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/white-fox/"
   },
   {
@@ -482,7 +588,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/winter-soldier/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10410010-avatar-be589c.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/winter-soldier/"
   },
   {
@@ -491,7 +599,9 @@
     "roles": [
       "Duelist"
     ],
-    "image": "https://rivals.gs/heroes/wolverine/opengraph-image?7956883c45ec2a31",
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10490010-avatar-0759ca.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
     "source": "https://rivals.gs/heroes/wolverine/"
   }
 ]
