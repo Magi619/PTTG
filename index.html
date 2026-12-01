@@ -59,37 +59,6 @@
 @media(max-width:850px){.app-slide-body{grid-template-columns:1fr;gap:24px}.app-copy{max-width:680px}.app-shot-wrap{max-width:100%}}
 @media(max-width:650px){.applications-section{padding:70px 16px}.app-slide-head{padding:18px}.app-slide-body{padding:18px}.app-detail{padding:0 18px 20px}.app-detail-grid{grid-template-columns:1fr;gap:18px}.app-slide-brand strong{font-size:14px}.app-version{font-size:8px}.app-shot-caption{font-size:8px}.app-comparison{min-width:520px}.app-detail{overflow-x:auto}}
 
-/* Windows post-install setup */
-.windows-setup-section{background:#f6f7f9;padding:94px max(34px,calc((100vw - 1212px)/2)) 100px}
-.windows-setup-section .section-top{max-width:1212px;margin:0 auto 30px}
-.windows-setup-section .section-top p{max-width:620px;color:#737780;font-size:13px;line-height:1.8;margin:12px 0 0}
-.windows-setup-grid{max-width:1212px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:stretch}
-.setup-panel{min-width:0;background:#fff;border:1px solid #e8e9ed;border-radius:20px;padding:22px;box-shadow:0 14px 40px rgba(25,34,54,.045)}
-.setup-panel-head{display:flex;align-items:center;gap:11px;margin-bottom:18px}
-.setup-panel-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#f0f2f6;color:#34445b;font-size:19px}
-.setup-panel-head small{display:block;color:#9298a2;font-size:8px;font-weight:800;letter-spacing:1.4px;margin-bottom:4px}
-.setup-panel-head h3{margin:0;font:800 17px var(--display);letter-spacing:-.4px;color:#242a34}
-.setup-panel-intro{font-size:10px;line-height:1.7;color:#7c838e;margin:-6px 0 15px}
-.setup-command-list{display:grid;gap:9px}
-.setup-command{padding:11px 12px;border:1px solid #eceef1;border-radius:12px;background:#fff}
-.setup-command-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
-.setup-command-top strong{font-size:10px;color:#313844}
-.setup-command code{display:block;overflow-wrap:anywhere;white-space:pre-wrap;color:#596474;font:10px/1.6 Consolas,"SFMono-Regular",monospace}
-.setup-copy{flex:none;border:1px solid #e5e8ed;border-radius:999px;padding:6px 10px;background:#f7f8fa;color:#505b6b;font:800 8px/1 "DM Sans",Arial,sans-serif;cursor:pointer;transition:.16s}
-.setup-copy:hover{background:#263244;border-color:#263244;color:#fff}
-.setup-copy:focus-visible,.setup-icon-link:focus-visible{outline:2px solid #6da4ed;outline-offset:3px}
-.setup-copy-all{width:100%;margin-top:12px;padding:10px 12px;border:0;border-radius:999px;background:#202733;color:#fff;font:800 9px "DM Sans",Arial,sans-serif;cursor:pointer}
-.setup-copy-all:hover{background:#39475b}
-.setup-admin-note{margin-top:12px;padding:10px 12px;border-radius:10px;background:#f6f8fb;color:#727b88;font-size:9px;line-height:1.7}
-.setup-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.setup-link-item{display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 8px;border:1px solid #eceef1;border-radius:13px;background:#fff;text-align:center}
-.setup-icon-link{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f1f3f7;color:#35445a;text-decoration:none;font-size:20px;transition:.18s}
-.setup-icon-link:hover{transform:translateY(-2px);background:#263244;color:#fff}
-.setup-link-label{font-size:9px;font-weight:800;color:#4e5663;line-height:1.4}
-.setup-link-hint{font-size:8px;color:#9298a2;line-height:1.4}
-@media(max-width:1000px){.windows-setup-grid{grid-template-columns:1fr 1fr}.setup-panel-apps{grid-column:1/-1}.setup-panel-apps .setup-command-list{grid-template-columns:1fr 1fr}}
-@media(max-width:650px){.windows-setup-section{padding:70px 16px}.windows-setup-grid{grid-template-columns:1fr}.setup-panel-apps{grid-column:auto}.setup-panel-apps .setup-command-list{grid-template-columns:1fr}.setup-panel{padding:18px}}
-
 </style>
 </head>
 <body>
@@ -97,7 +66,7 @@
   <div class="nav-wrap">
     <a class="brand" href="#" aria-label="Maksoft home"><span class="brand-mark">m</span><span>maksoft</span></a>
     <nav class="main-nav" aria-label="Main navigation">
-      <a href="#tools">HTML tools</a><a href="tools/marvel-rivals/randomizer/">Marvel Rivals Randomizer</a><a href="tools/marvel-rivals/admin/">Roster Admin</a><a href="#applications">Applications</a><a href="#windows-setup">Windows setup</a><a href="#about">About</a>
+      <a href="#tools">HTML tools</a><a href="tools/marvel-rivals/randomizer/">Marvel Rivals Randomizer</a><a href="tools/marvel-rivals/admin/">Roster Admin</a><a href="#applications">Applications</a><a href="#about">About</a>
     <a id="pttg-applications-link" href="/PTTG/applications/" style="margin-left:14px;text-decoration:none;font-weight:600">Applications ↗</a></nav>
     <div class="nav-actions"><a class="nav-cta" href="#tools">Open workspace <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
   </div>
@@ -143,7 +112,7 @@
   </section>
 
   <section class="tools-section" id="tools">
-    <div class="section-top tools-heading"><div><div class="section-kicker">BROWSER-BASED COLLECTION</div><h2>HTML tools for everyday work.</h2><p>Open a tool in your browser. No desktop installer required for this collection.</p></div><div class="tool-count"><strong id="visibleCount">13</strong><span>TOOLS</span></div></div>
+    <div class="section-top tools-heading"><div><div class="section-kicker">BROWSER-BASED COLLECTION</div><h2>HTML tools for everyday work.</h2><p>Open a tool in your browser. No desktop installer required for this collection.</p></div><div class="tool-count"><strong id="visibleCount">14</strong><span>TOOLS</span></div></div>
     <div class="tool-controls"><label class="search-box"><span>⌕</span><input id="toolSearch" type="search" placeholder="Search tools..." autocomplete="off"><kbd>⌘ K</kbd></label><div class="filter-row" id="filterRow"><button class="filter-chip active" data-filter="all">All tools</button><button class="filter-chip" data-filter="Operations">Operations</button><button class="filter-chip" data-filter="Content">Content</button><button class="filter-chip" data-filter="Creative">Creative</button><button class="filter-chip" data-filter="Utilities">Utilities</button><button class="filter-chip" data-filter="Gaming">Gaming</button><button class="filter-chip" data-filter="Favorites">★ Favorites</button></div></div>
     <div class="recent-tools" id="recentTools" hidden><div class="recent-heading">RECENTLY OPENED</div><div class="recent-list" id="recentList"></div></div>
     <div class="tool-grid" id="toolGrid">
@@ -159,6 +128,7 @@
       <a class="tool-card" href="tools/inzone-buds/index.html" data-name="INZONE Buds Battery Monitor" data-category="Utilities" data-description="Connect a supported USB dongle and inspect earbud and case battery levels."><div class="tool-card-top"><span class="tool-icon icon-red">◉</span><span class="tool-card-arrow">↗</span></div><div class="tool-category">UTILITIES</div><h3>INZONE Buds Battery Monitor</h3><p>Connect a supported USB dongle and inspect earbud and case battery levels.</p><span class="card-link">Open tool <b>→</b></span></a>
       <a class="tool-card" href="tools/Photoshop/index.html" data-name="Frame & Fix Photo Toolkit" data-category="Creative" data-description="Edit images with layers, brushes, selection tools and PNG export."><div class="tool-card-top"><span class="tool-icon icon-blue">✳</span><span class="tool-card-arrow">↗</span></div><div class="tool-category">CREATIVE</div><h3>Frame &amp; Fix Photo Toolkit</h3><p>Edit images with layers, brushes, selection tools and PNG export.</p><span class="card-link">Open tool <b>→</b></span></a>
       <a class="tool-card" href="tools/marvel-rivals/randomizer/" data-name="Marvel Rivals Team Randomizer" data-category="Gaming" data-description="Build six-player Marvel Rivals teams, manage named squads, choose role compositions and reveal random heroes."><div class="tool-card-top"><span class="tool-icon icon-red">🎮</span><span class="tool-card-arrow">↗</span></div><div class="tool-category">GAMING</div><h3>Marvel Rivals Team Randomizer</h3><p>Build six-player teams, manage named squads, choose role compositions and reveal random heroes.</p><span class="card-link">Open randomizer <b>→</b></span></a>
+      <a class="tool-card" href="tools/windows-post-install/index.html" data-name="Windows Post-Install Setup" data-category="Utilities" data-description="Prepare a fresh Windows installation with app install commands, Windows tweaks and driver links."><div class="tool-card-top"><span class="tool-icon icon-blue">⚙</span><span class="tool-card-arrow">↗</span></div><div class="tool-category">UTILITIES</div><h3>Windows Post-Install Setup</h3><p>Install essential apps, copy Windows commands and open your driver links from one checklist.</p><span class="card-link">Open tool <b>→</b></span></a>
       <a class="tool-card tool-card-upcoming" href="#tools" data-name="Excel Tools" data-category="Operations" data-description="A future home for spreadsheet helpers and Excel automation."><div class="tool-card-top"><span class="tool-icon icon-green">▦</span><span class="upcoming-tag">IN THE WORKS</span></div><div class="tool-category">OPERATIONS</div><h3>Excel Tools</h3><p>A dedicated home for spreadsheet helpers and Excel automation.</p><span class="card-link">Coming soon <b>✦</b></span></a>
     </div>
     <div class="no-results" id="noResults" hidden><div>⌕</div><h3>No tools found</h3><p>Try another search or choose a different collection.</p></div>
@@ -236,49 +206,7 @@
   </section>
 
 
-  <section class="windows-setup-section" id="windows-setup">
-    <div class="section-top">
-      <div><div class="section-kicker">WINDOWS POST-INSTALL CHECKLIST</div><h2>Set up your PC, your way.</h2><p>Essential apps, useful Windows commands and driver links — gathered in one place. Copy commands individually or install all listed apps with one click.</p></div>
-      <div class="tool-count"><strong>06</strong><span>APP COMMANDS</span></div>
-    </div>
-    <div class="windows-setup-grid">
-      <article class="setup-panel setup-panel-apps">
-        <div class="setup-panel-head"><span class="setup-panel-icon" aria-hidden="true">▦</span><div><small>01 · SOFTWARE</small><h3>Apps</h3></div></div>
-        <p class="setup-panel-intro">Install these applications using Windows Package Manager (winget).</p>
-        <div class="setup-command-list">
-          <div class="setup-command"><div class="setup-command-top"><strong>Microsoft PowerToys</strong><button class="setup-copy" data-copy="winget install --id Microsoft.PowerToys --source winget">Copy</button></div><code>winget install --id Microsoft.PowerToys --source winget</code></div>
-          <div class="setup-command"><div class="setup-command-top"><strong>Steam</strong><button class="setup-copy" data-copy="winget install -e --id Valve.Steam">Copy</button></div><code>winget install -e --id Valve.Steam</code></div>
-          <div class="setup-command"><div class="setup-command-top"><strong>Discord</strong><button class="setup-copy" data-copy="winget install -e --id Discord.Discord">Copy</button></div><code>winget install -e --id Discord.Discord</code></div>
-          <div class="setup-command"><div class="setup-command-top"><strong>Elgato Stream Deck</strong><button class="setup-copy" data-copy="winget install -e --id Elgato.StreamDeck">Copy</button></div><code>winget install -e --id Elgato.StreamDeck</code></div>
-          <div class="setup-command"><div class="setup-command-top"><strong>Epic Games Launcher</strong><button class="setup-copy" data-copy="winget install -e --id EpicGames.EpicGamesLauncher">Copy</button></div><code>winget install -e --id EpicGames.EpicGamesLauncher</code></div>
-          <div class="setup-command"><div class="setup-command-top"><strong>OBS Studio</strong><button class="setup-copy" data-copy="winget install -e --id OBSProject.OBSStudio">Copy</button></div><code>winget install -e --id OBSProject.OBSStudio</code></div>
-        </div>
-        <button class="setup-copy-all" data-copy="winget install --id Microsoft.PowerToys --source winget&#10;winget install -e --id Valve.Steam&#10;winget install -e --id Discord.Discord&#10;winget install -e --id Elgato.StreamDeck&#10;winget install -e --id EpicGames.EpicGamesLauncher&#10;winget install -e --id OBSProject.OBSStudio">Copy all app commands</button>
-      </article>
-
-      <article class="setup-panel">
-        <div class="setup-panel-head"><span class="setup-panel-icon" aria-hidden="true">⚙</span><div><small>02 · SYSTEM TWEAKS</small><h3>Windows Tools</h3></div></div>
-        <p class="setup-panel-intro">Commands for a fresh Windows installation.</p>
-        <div class="setup-command-list">
-          <div class="setup-command"><div class="setup-command-top"><strong>Disable Hibernate</strong><button class="setup-copy" data-copy="powercfg.exe /hibernate off">Copy</button></div><code>powercfg.exe /hibernate off</code></div>
-          <div class="setup-command"><div class="setup-command-top"><strong>Disable Windows Search</strong><button class="setup-copy" data-copy="Stop-Service -Name &quot;WSearch&quot; -Force&#10;Set-Service -Name &quot;WSearch&quot; -StartupType Disabled">Copy</button></div><code>Stop-Service -Name "WSearch" -Force
-Set-Service -Name "WSearch" -StartupType Disabled</code></div>
-        </div>
-        <div class="setup-admin-note"><strong>Run as Administrator.</strong> Open PowerShell as Administrator for the Windows Search commands. They stop the service now and disable automatic startup. This also affects Windows Search indexing.</div>
-      </article>
-
-      <article class="setup-panel">
-        <div class="setup-panel-head"><span class="setup-panel-icon" aria-hidden="true">↗</span><div><small>03 · DOWNLOADS & RESOURCES</small><h3>Drivers &amp; Links</h3></div></div>
-        <p class="setup-panel-intro">Open the official support page or your Maksoft toolkit. Links use icon-only buttons; hover or focus to see their names.</p>
-        <div class="setup-links">
-          <div class="setup-link-item"><a class="setup-icon-link" href="https://www.sony.co.in/electronics/support/software/00279252" target="_blank" rel="noopener" title="Sony INZONE software support" aria-label="Sony INZONE software support"><span aria-hidden="true">🎧</span></a><span class="setup-link-label">Sony INZONE</span><span class="setup-link-hint">Software support</span></div>
-          <div class="setup-link-item"><a class="setup-icon-link" href="https://magi619.github.io/PTTG/index.html" target="_blank" rel="noopener" title="Maksoft / PTTG homepage" aria-label="Maksoft / PTTG homepage"><span aria-hidden="true">⌂</span></a><span class="setup-link-label">Maksoft / PTTG</span><span class="setup-link-hint">Main toolkit</span></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="closing">
+    <section class="closing">
     <div class="closing-glow"></div><div class="closing-content"><div class="section-kicker">THE WORKSPACE IS YOURS</div><h2>Good tools make<br>good work <em>flow.</em></h2><p>Choose a browser tool or explore a desktop application built for a specific job.</p><a class="button button-light" href="#tools">Find a tool <span>→</span></a></div><div class="closing-mark">m</div>
   </section>
 
@@ -296,34 +224,7 @@ Set-Service -Name "WSearch" -StartupType Disabled</code></div>
 <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">m</span><span>maksoft</span></a><span>Thoughtfully made tools and applications for everyday work.</span><span>© <span id="year"></span> Maksoft · Created by Mahendran</span></footer>
 <nav class="mk-version-footer" aria-label="Choose dashboard version"><span class="mk-version-footer-label">Dashboard</span><a href="https://magi619.github.io/uknowwhoim/">Legacy</a><a href="index.html" class="is-active" aria-current="page">Enhanced</a></nav>
 
-<script id="windows-setup-copy-script">
-(function(){
-  async function copySetupText(value, button){
-    const original = button.textContent;
-    try{
-      if(navigator.clipboard && window.isSecureContext){
-        await navigator.clipboard.writeText(value);
-      }else{
-        const field=document.createElement('textarea');
-        field.value=value;field.style.position='fixed';field.style.opacity='0';
-        document.body.appendChild(field);field.select();
-        const ok=document.execCommand('copy');field.remove();
-        if(!ok) throw new Error('Copy command failed');
-      }
-      button.textContent='Copied ✓';
-      window.setTimeout(()=>button.textContent=original,1400);
-    }catch(error){
-      button.textContent='Copy failed';
-      window.setTimeout(()=>button.textContent=original,1800);
-    }
-  }
-  document.addEventListener('click',function(event){
-    const button=event.target.closest('[data-copy]');
-    if(!button)return;
-    copySetupText(button.getAttribute('data-copy'),button);
-  });
-})();
-</script>
+
 
 <script src="assets/maksoft.js"></script>
 </body>
