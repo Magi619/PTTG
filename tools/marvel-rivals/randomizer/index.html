@@ -67,7 +67,6 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 .slot-spin-ring{width:82px;height:82px;border-radius:50%;border:3px solid transparent;background:linear-gradient(#0b111a,#0b111a) padding-box,conic-gradient(from 0deg,#ff5368 0deg 120deg,#ff9d42 120deg 240deg,#55d6a1 240deg 360deg) border-box;box-shadow:0 0 10px #ff536855,0 0 18px #ff9d4244,0 0 26px #55d6a144;position:relative;animation:pttgSpin2s 2s cubic-bezier(.12,.72,.18,1) both}
 .slot-spin-ring:before{content:"";position:absolute;inset:11px;border-radius:50%;border:2px dashed #ffffffa8;opacity:.85}
 .slot-spin-ring:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:27px;text-shadow:0 0 7px #ff5368,0 0 13px #ff9d42,0 0 19px #55d6a1;animation:pttgSpin2s 2s cubic-bezier(.12,.72,.18,1) reverse both}
-.slot-spin-label{font:800 10px/1 "Rajdhani",Arial,sans-serif;letter-spacing:.24em;color:#e8eef8;text-transform:uppercase}
 @keyframes pttgSpin2s{0%{transform:rotate(0deg) scale(.86)}58%{transform:rotate(1080deg) scale(1.08)}82%{transform:rotate(1330deg) scale(.98)}100%{transform:rotate(1440deg) scale(1)}}
 .emptyteam{grid-column:1/-1;padding:44px 15px;text-align:center;border:1px dashed #394b64;border-radius:17px;color:var(--muted);background:#0f1723}.emptyteam strong{display:block;color:#dce6f3;font-size:15px;margin-bottom:5px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:10;padding:10px 15px;border:1px solid #435a75;border-radius:999px;background:#172438;color:#edf5ff;font-size:11px;font-weight:800;box-shadow:0 12px 35px #0008;transition:.2s ease}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -194,7 +193,7 @@ function renderTeam(){
   const flipped=phase==="flipping"||phase==="revealed"||phase==="flipping-back";
   const playerFace='<div class="card-face front"><div class="player-intro '+esc(role)+'"><div class="intro-name">'+esc(playerLabel(i))+'</div><div class="intro-roleframe"><div class="intro-roleinner"><span class="intro-roleicon">'+roleEmblem(role)+'</span><strong class="intro-rolename">'+esc(ROLE_LABEL[role]||role)+'</strong></div></div></div></div>';
   const heroFace='<div class="card-face back"><div class="hero-face"><img loading="lazy" src="'+esc(hero.image)+'" alt="'+esc(hero.name)+'" onerror="this.style.opacity=\'0\'"><div class="hero-face-name">'+esc(hero.name)+'</div></div></div>';
-  const spinOverlay=spinning&&!locked[i]?'<div class="slot-spin-overlay"><span class="slot-spin-ring"></span><span class="slot-spin-label">SPINNING</span></div>':"";
+  const spinOverlay=spinning&&!locked[i]?'<div class="slot-spin-overlay"><span class="slot-spin-ring"></span></div>':"";
   return'<article class="slot '+(locked[i]?"locked ":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner '+(flipped?"is-flipped":"")+'">'+playerFace+heroFace+'</div></div>'+spinOverlay+'<div class="slotbottom"><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning||phase==="flipping"||phase==="flipping-back"?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
  }).join("");
 }
@@ -207,7 +206,7 @@ async function spin(){
  spinning=true;
  $("spinTeam").disabled=true;
  $("rerollTeam").disabled=true;
- $("spinTeam").textContent="⟳ SPINNING…";
+ $("spinTeam").textContent="✦ SPIN TEAM";
  const moving=Array.from({length:6},(_,i)=>i).filter(i=>!locked[i]);
  team=next;
  for(const i of moving)cardPhase[i]="front";
