@@ -31,6 +31,7 @@ https://magi619.github.io/PTTG/
 ### Utilities
 - INZONE Buds Battery Monitor — inspect supported earbud battery levels through WebHID
 - Marvel Rivals Roster Admin — review and refresh the playable-hero roster through GitHub Actions
+- Marvel Rivals Team Randomizer — save six player names, choose team compositions, spin unique heroes and lock selections
 
 Excel Tools is reserved for a future collection.
 
