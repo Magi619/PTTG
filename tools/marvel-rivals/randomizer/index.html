@@ -77,12 +77,6 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 
 @media(prefers-reduced-motion:reduce){.slot-flip-inner{transition-duration:.01ms!important}.btn{transition:none!important}}
 @media(prefers-reduced-motion:reduce){.slot-flip-inner{transition-duration:.01ms!important}.slot-spin-ring,.slot-spin-ring:after{animation-duration:.01ms!important}}
-.cloud-panel{display:flex;flex-direction:column;gap:10px;padding:12px 13px;margin-bottom:15px;border:1px solid #34445b;border-radius:13px;background:#0d1521}
-.cloud-status-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.cloud-status{font-size:11px;color:#aab8ca;line-height:1.5}.cloud-status.online{color:#70dfa2}.cloud-status.warning{color:#ffd45f}.cloud-auth{display:flex;align-items:end;gap:9px;flex-wrap:wrap;padding-top:9px;border-top:1px solid #29384d}
-.cloud-auth .field{flex:1;min-width:180px}.cloud-auth input{width:100%;min-height:39px;border:1px solid #34445b;border-radius:10px;background:#111b29;color:#eef3fb;padding:0 11px;outline:none}
-.cloud-auth input:focus{border-color:#65d8e8;box-shadow:0 0 0 3px #65d8e822}
-.cloud-note{font-size:10px;color:#8090a6;line-height:1.55}
 </style>
 </head>
 <body>
@@ -98,38 +92,25 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 
 <section class="panel" aria-labelledby="playersHeading">
 <div class="panelhead manager-head">
-<div><h2 id="playersHeading">Player & Squad Manager</h2><div class="subtext" id="activeSquadSummary">Loading shared squads…</div></div>
+<div><h2 id="playersHeading">Player & Squad Manager</h2><div class="subtext" id="activeSquadSummary">Loading squads…</div></div>
 <button class="btn secondary manager-toggle" id="togglePlayerManager" aria-expanded="false" aria-controls="playerManagerBody">Manage players ＋</button>
 </div>
 <div class="manager-body" id="playerManagerBody" hidden>
-<div class="cloud-panel">
-  <div class="cloud-status-row">
-    <div class="cloud-status warning" id="cloudStatus">Cloud setup not connected · browser-only saves</div>
-    <button class="btn secondary" id="toggleAdminLogin" type="button" hidden>Admin sign in</button>
-  </div>
-  <div class="cloud-auth" id="adminLoginPanel" hidden>
-    <div class="field"><label class="fieldlabel" for="adminEmail">Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin email"></div>
-    <div class="field"><label class="fieldlabel" for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Supabase admin password"></div>
-    <button class="btn primary" id="adminSignIn" type="button">Sign in</button>
-    <button class="btn danger" id="adminSignOut" type="button" hidden>Sign out</button>
-  </div>
-  <div class="cloud-note" id="cloudNote">Connect a Supabase project to share squads online. Public visitors can view the shared squads; only authorised admins can save changes.</div>
-  <a class="cloud-note" href="https://github.com/Magi619/PTTG/blob/main/tools/marvel-rivals/SUPABASE_SETUP.md" target="_blank" rel="noopener">Open Supabase connection guide ↗</a>
-</div>
+<div class="shared-note"><strong>Local browser save:</strong> Your squad names and player lists are saved in this browser on this device only. They are not uploaded or shared with other visitors. Use Download squads.json to back up your squads, or Import JSON to move them to another browser or PC.</div>
 <div class="squadbar">
 <div><label class="fieldlabel" for="squadSelect">Choose squad</label><select class="select" id="squadSelect"></select></div>
 <div><label class="fieldlabel" for="squadName">Squad name · rename here</label><input class="textinput" id="squadName" maxlength="32" placeholder="Squad 1"></div>
 <div class="squad-actions"><button class="btn secondary" id="newSquad">＋ New squad</button><button class="btn danger" id="deleteSquad">Delete squad</button></div>
 </div>
-<div class="panelhead"><div><h2 id="playersInSquadHeading">Squad 1 players</h2><div class="subtext">Six player names for this squad.</div></div><span class="subtext" id="saveState">Shared default squad</span></div>
+<div class="panelhead"><div><h2 id="playersInSquadHeading">Squad 1 players</h2><div class="subtext">Six player names for this squad.</div></div><span class="subtext" id="saveState">Starter squad list</span></div>
 <div class="playergrid" id="playerGrid"></div>
 <div class="playeractions">
 <button class="btn primary" id="saveSquad">✓ Save squad</button>
 <button class="btn danger" id="clearNames">Delete all six names</button>
 <button class="btn secondary" id="downloadJson">↓ Download squads.json</button>
-<button class="btn ghost" id="importJson">↑ Import JSON</button><button class="btn ghost" id="resetShared">↺ Use shared JSON</button>
+<button class="btn ghost" id="importJson">↑ Import JSON</button><button class="btn ghost" id="resetDefaults">↺ Reset to defaults</button>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
-<span class="savehint" id="saveHint">Use × to clear one name. Rename a squad using the field above.</span>
+<span class="savehint" id="saveHint">Use × to clear one name. Save squad to keep changes in this browser.</span>
 </div>
 <div class="shared-note"><strong>Online squad storage:</strong> Once Supabase is connected, every visitor reads the same live squad list. Your authorised admin account can add, rename and remove squads and player names. Changes sync online; browser storage is only used as a temporary local fallback before cloud setup.</div>
 </div>
@@ -157,8 +138,6 @@ button,input,select{font:inherit}a{color:inherit;text-decoration:none}button{cur
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./supabase-config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 const HERO_URL="../data/heroes.json";
@@ -167,40 +146,35 @@ const LOCAL_SQUAD_KEY="pttg.marvelRivals.squads.local.v1";
 const ROLES=["Vanguard","Duelist","Strategist"];
 const ROLE_LABEL={Vanguard:"Vanguard",Duelist:"Duelist",Strategist:"Strategist",Any:"Any Role"};
 const $=id=>document.getElementById(id);
-let supabaseClient=null,cloudEnabled=false,cloudDataReady=false,adminUser=null,adminAllowed=false,cloudChannel=null,cloudUpdatedAt=null;
 let heroes=[],squads=[],currentSquadId="",team=Array(6).fill(null),locked=Array(6).fill(false),cardPhase=Array(6).fill("front"),spinning=false,dirty=false,toastTimer=null;
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function toast(message){const node=$("toast");node.textContent=message;node.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.classList.remove("show"),2600);}
 function activeSquad(){return squads.find(s=>s.id===currentSquadId)||squads[0]||null;}
 function defaultPlayers(){return Array(6).fill("");}
 function validSquad(s){return s&&typeof s.id==="string"&&typeof s.name==="string"&&Array.isArray(s.players)&&s.players.length===6&&s.players.every(p=>typeof p==="string");}
-function loadLocalSquads(){try{const raw=localStorage.getItem(LOCAL_SQUAD_KEY);if(!raw)return null;const data=JSON.parse(raw);if(data&&Array.isArray(data.squads)&&data.squads.length&&data.squads.every(validSquad))return data.squads;}catch(error){console.warn("Could not read local squad copy.",error);}return null;}
+function loadLocalSquads(){
+ try{
+  const raw=localStorage.getItem(LOCAL_SQUAD_KEY);
+  if(!raw)return null;
+  const data=JSON.parse(raw);
+  if(data&&Array.isArray(data.squads)&&data.squads.length&&data.squads.every(validSquad))return data.squads;
+ }catch(error){console.warn("Could not read local squads.",error);}
+ return null;
+}
 async function loadSquads(){
- let shared=[];
+ let starter=[];
  try{
   const res=await fetch(SQUAD_URL+"?v="+Date.now(),{cache:"no-store"});
-  if(!res.ok)throw new Error("Could not load published squads.json");
+  if(!res.ok)throw new Error("Could not load the starter squads JSON.");
   const data=await res.json();
-  if(!data||!Array.isArray(data.squads)||!data.squads.every(validSquad))throw new Error("Published squads.json is invalid");
-  shared=data.squads;
- }catch(error){console.error(error);toast("Published squad list could not load. Check the shared JSON file.");}
- const local=loadLocalSquads();
- if(local){const merged={};shared.forEach(s=>{merged[s.id]=s;});local.forEach(s=>{merged[s.id]=s;});squads=Object.values(merged);}
- else squads=shared;
+  if(data&&Array.isArray(data.squads)&&data.squads.every(validSquad))starter=data.squads;
+  else throw new Error("Starter squads JSON has an invalid format.");
+ }catch(error){console.warn(error);toast("Could not load starter squads. You can create a new squad.");}
+ const saved=loadLocalSquads();
+ squads=saved||starter;
  if(!squads.length)squads=[{id:"squad-1",name:"Squad 1",players:defaultPlayers()}];
- currentSquadId=squads[0].id;dirty=false;renderSquadControls();renderPlayers();updateActiveSummary();
-}
-function setCloudStatus(message,tone){
- const node=$("cloudStatus");node.textContent=message;node.className="cloud-status"+(tone?" "+tone:"");
-}
-function canEditSquads(){return !cloudEnabled||adminAllowed;}
-function applyEditPermissions(){
- const editable=canEditSquads();
- ["squadName","newSquad","deleteSquad","saveSquad","clearNames","importJson"].forEach(id=>{const node=$(id);if(node)node.disabled=!editable;});
- document.querySelectorAll("[data-player-input],[data-delete-player]").forEach(node=>{node.disabled=!editable;});
- $("toggleAdminLogin").hidden=!cloudEnabled;
- $("adminSignOut").hidden=!adminUser;
- $("adminSignIn").hidden=!!adminUser;
+ currentSquadId=squads[0].id;dirty=false;
+ renderSquadControls();renderPlayers();updateActiveSummary();
 }
 function setSaveState(message,tone){
  $("saveState").textContent=message;
@@ -208,8 +182,8 @@ function setSaveState(message,tone){
 }
 function updateActiveSummary(){
  const s=activeSquad();if(!s)return;
- const visibility=cloudEnabled?(cloudDataReady?"Shared online":"Cloud connected · data not loaded"):(loadLocalSquads()?"Saved on this browser":"Local browser copy");
- $("activeSquadSummary").textContent=s.name+" · "+s.players.filter(p=>p.trim()).length+" / 6 player names · "+visibility;
+ const saved=!!loadLocalSquads();
+ $("activeSquadSummary").textContent=s.name+" · "+s.players.filter(p=>p.trim()).length+" / 6 player names · "+(saved?"Saved in this browser":"Starter list · not saved yet");
 }
 function renderSquadControls(){
  const select=$("squadSelect");
@@ -219,16 +193,13 @@ function renderSquadControls(){
  $("squadName").value=s?s.name:"";
  $("playersInSquadHeading").textContent=(s?s.name:"Squad")+" players";
  if(dirty)setSaveState("Unsaved changes","#ffd45f");
- else if(cloudEnabled)setSaveState(cloudDataReady?"Shared online":"Waiting for cloud data",cloudDataReady?"#5addac":"#ffd45f");
- else setSaveState(loadLocalSquads()?"Local squad copy":"Shared default squad",loadLocalSquads()?"#65d8e8":"#96a4b8");
- applyEditPermissions();
+ else setSaveState(loadLocalSquads()?"Saved in this browser":"Starter squad list",loadLocalSquads()?"#5addac":"#96a4b8");
 }
 function renderPlayers(){
  const s=activeSquad();if(!s)return;
- $("playerGrid").innerHTML=s.players.map((name,i)=>'<div class="playerbox"><span class="playernum">'+String(i+1).padStart(2,"0")+'</span><input type="text" maxlength="24" autocomplete="off" aria-label="Player '+(i+1)+' name" data-player-input="'+i+'" placeholder="Enter player '+(i+1)+' name" value="'+esc(name)+'" '+(canEditSquads()?"":"disabled")+'><button type="button" class="iconbtn" data-delete-player="'+i+'" aria-label="Clear player '+(i+1)+' name" title="Clear this player name" '+(canEditSquads()?"":"disabled")+'>×</button></div>').join("");
+ $("playerGrid").innerHTML=s.players.map((name,i)=>'<div class="playerbox"><span class="playernum">'+String(i+1).padStart(2,"0")+'</span><input type="text" maxlength="24" autocomplete="off" aria-label="Player '+(i+1)+' name" data-player-input="'+i+'" placeholder="Enter player '+(i+1)+' name" value="'+esc(name)+'"><button type="button" class="iconbtn" data-delete-player="'+i+'" aria-label="Clear player '+(i+1)+' name" title="Clear this player name">×</button></div>').join("");
 }
 function syncDraft(){
- if(cloudEnabled&&!adminAllowed){toast("Sign in with the authorised PTTG admin account to edit shared squads.");return;}
  const s=activeSquad();if(!s)return;
  s.players=Array.from({length:6},(_,i)=>{
   const input=document.querySelector('[data-player-input="'+i+'"]');
@@ -249,196 +220,95 @@ function renderCurrentSquad(){
 function saveSquadsLocal(showMessage=true){
  try{
   localStorage.setItem(LOCAL_SQUAD_KEY,JSON.stringify({version:1,squads:squads}));
-  dirty=false;setSaveState("Saved on this browser","#5addac");renderSquadControls();updateActiveSummary();
-  if(showMessage)toast("Squads saved only in this browser. Connect Supabase to share them online.");
+  dirty=false;setSaveState("✓ Saved in this browser","#5addac");
+  renderSquadControls();updateActiveSummary();
+  if(showMessage)toast("Squads saved in this browser.");
   return true;
- }catch(error){console.error(error);toast("Could not save. Check browser storage settings.");return false;}
-}
-async function persistSquads(showMessage=true){
- if(cloudEnabled){
-  if(!adminAllowed||!adminUser){toast("Sign in with the authorised PTTG admin account before saving online.");return false;}
-  setSaveState("Saving online…","#65d8e8");
-  const {error}=await supabaseClient.from("pttg_shared_squads").upsert({
-   id:"main",squads:squads,updated_at:new Date().toISOString(),updated_by:adminUser.id
-  },{onConflict:"id"});
-  if(error){console.error("Cloud squad save failed:",error);setSaveState("Online save failed","#ff8999");toast("Could not save online: "+error.message);return false;}
-  dirty=false;cloudDataReady=true;setSaveState("✓ Saved online","#5addac");updateActiveSummary();renderSquadControls();
-  if(showMessage)toast("Squads saved online. Everyone will see the update.");
-  return true;
+ }catch(error){
+  console.error(error);setSaveState("Could not save","#ff8999");
+  toast("Could not save. Check your browser storage settings.");return false;
  }
- return saveSquadsLocal(showMessage);
 }
-async function saveCurrentSquad(){syncDraft();if(await persistSquads(false))toast(cloudEnabled?"Squads saved online. Everyone can now see the changes.":"Saved locally only. Connect Supabase to share online.");}
+function saveCurrentSquad(){
+ syncDraft();
+ if(saveSquadsLocal(false))toast("Squads saved locally in this browser.");
+}
 function deletePlayerName(index){
- if(!canEditSquads()){toast("Only the PTTG admin can edit shared names.");return;}
  const input=document.querySelector('[data-player-input="'+index+'"]');if(input)input.value="";
- syncDraft();toast("Player "+(index+1)+" name cleared. Save squad to publish the change.");
+ syncDraft();toast("Player "+(index+1)+" name cleared. Click Save squad to keep it.");
 }
 function deleteAllNames(){
- if(!canEditSquads()){toast("Only the PTTG admin can edit shared names.");return;}
- const yes=window.confirm("Clear all six names in "+(activeSquad()?.name||"this squad")+"?");if(!yes)return;
+ const yes=window.confirm("Clear all six names in "+(activeSquad()?.name||"this squad")+"?");
+ if(!yes)return;
  for(let i=0;i<6;i++){const input=document.querySelector('[data-player-input="'+i+'"]');if(input)input.value="";}
- syncDraft();toast("All six names cleared. Save squad to publish the change.");
+ syncDraft();toast("All six names cleared. Click Save squad to keep the changes.");
 }
 function createSquad(){
- if(!canEditSquads()){toast("Sign in as the PTTG admin to create shared squads.");return;}
- syncDraft();const n=squads.length+1;
+ syncDraft();
+ const n=squads.length+1;
  const s={id:"squad-"+Date.now(),name:"Squad "+n,players:defaultPlayers()};
  squads.push(s);currentSquadId=s.id;renderCurrentSquad();
- $("playerManagerBody").hidden=false;$("togglePlayerManager").setAttribute("aria-expanded","true");$("togglePlayerManager").textContent="Hide players −";
- dirty=true;setSaveState("New squad · not saved yet","#ffd45f");applyEditPermissions();toast("New squad created. Add names and save online.");
+ $("playerManagerBody").hidden=false;
+ $("togglePlayerManager").setAttribute("aria-expanded","true");
+ $("togglePlayerManager").textContent="Hide players −";
+ dirty=true;setSaveState("New squad · not saved yet","#ffd45f");
+ toast("New squad created. Add names and click Save squad.");
 }
-async function removeSquad(){
- if(!canEditSquads()){toast("Only the PTTG admin can delete shared squads.");return;}
+function removeSquad(){
  if(squads.length<=1){toast("Keep at least one squad.");return;}
- const s=activeSquad();if(!window.confirm("Delete "+s.name+" from the shared squad list?"))return;
- squads=squads.filter(x=>x.id!==currentSquadId);currentSquadId=squads[0].id;renderCurrentSquad();dirty=true;
- if(await persistSquads(false))toast("Squad deleted from the online list.");
+ const s=activeSquad();
+ if(!window.confirm("Delete "+s.name+" from this browser?"))return;
+ squads=squads.filter(x=>x.id!==currentSquadId);
+ currentSquadId=squads[0].id;renderCurrentSquad();
+ saveSquadsLocal(false);toast("Squad deleted from this browser.");
 }
-async function changeSquad(){
+function changeSquad(){
  const next=$("squadSelect").value;if(next===currentSquadId)return;
  if(dirty){
-  if(!window.confirm("Save your current squad changes before switching?")){$("squadSelect").value=currentSquadId;return;}
-  syncDraft();if(!await persistSquads(false)){$("squadSelect").value=currentSquadId;return;}
+  if(!window.confirm("Save your current squad changes before switching?")){
+   $("squadSelect").value=currentSquadId;return;
+  }
+  syncDraft();
+  if(!saveSquadsLocal(false)){$("squadSelect").value=currentSquadId;return;}
  }
  currentSquadId=next;renderCurrentSquad();
 }
 function downloadSquads(){
- if(canEditSquads())syncDraft();
- const payload={version:1,updated_at:new Date().toISOString(),source:"PTTG Marvel Rivals Team Randomizer",squads:squads};
+ syncDraft();
+ const payload={version:1,updated_at:new Date().toISOString(),source:"PTTG Marvel Rivals Team Randomizer · local browser backup",squads:squads};
  const blob=new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="squads.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
- toast("squads.json downloaded.");
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="squads.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ toast("Local squads backup downloaded.");
 }
-async function loadCloudSquads(showMessage=false){
- if(!supabaseClient)return false;
- const {data,error}=await supabaseClient.from("pttg_shared_squads").select("squads,updated_at").eq("id","main").maybeSingle();
- if(error||!data){
-  cloudDataReady=false;console.error("Shared squads could not be loaded:",error);
-  setCloudStatus("Supabase connected, but the database table or seed row is not ready. Run the setup SQL.","warning");
-  try{
-   const fallback=await fetch(SQUAD_URL+"?v="+Date.now(),{cache:"no-store"});const json=await fallback.json();
-   if(Array.isArray(json.squads)&&json.squads.every(validSquad))squads=json.squads;
-  }catch(loadError){console.error(loadError);}
-  if(!squads.length)squads=[{id:"squad-1",name:"Squad 1",players:defaultPlayers()}];
- }else{
-  if(!Array.isArray(data.squads)||!data.squads.length||!data.squads.every(validSquad)){
-   cloudDataReady=false;setCloudStatus("Online row exists, but its squads data is invalid.","warning");return false;
-  }
-  squads=data.squads;cloudDataReady=true;cloudUpdatedAt=data.updated_at||null;
-  setCloudStatus("ONLINE · Shared squads synced"+(cloudUpdatedAt?" · Updated "+new Date(cloudUpdatedAt).toLocaleString():""),"online");
- }
- if(!squads.some(s=>s.id===currentSquadId))currentSquadId=squads[0].id;
- renderCurrentSquad();
- if(showMessage)toast(cloudDataReady?"Shared squads refreshed from the online database.":"Could not refresh shared squads.");
- return cloudDataReady;
-}
-async function resetToShared(){
- if(!window.confirm(cloudEnabled?"Discard unsaved edits and reload the online shared squads?":"Discard browser-only edits and reload the published starter squads?"))return;
+function resetToDefaults(){
+ if(!window.confirm("Delete the saved squads from this browser and reload the starter Squad 1?"))return;
+ localStorage.removeItem(LOCAL_SQUAD_KEY);
  dirty=false;
- if(cloudEnabled){await loadCloudSquads(true);return;}
- localStorage.removeItem(LOCAL_SQUAD_KEY);await loadSquads();toast("Published shared squads reloaded.");
+ squads=[];currentSquadId="";
+ loadSquads().then(()=>toast("Starter squads restored. Your previous local edits were cleared."));
 }
 function importSquads(file){
- if(!canEditSquads()){toast("Only the PTTG admin can import shared squads.");return;}
  const reader=new FileReader();
  reader.onload=()=>{
   try{
    const data=JSON.parse(String(reader.result));
    if(!data||!Array.isArray(data.squads)||!data.squads.length||data.squads.length>50||!data.squads.every(validSquad))throw new Error("JSON needs a squads array with six player names per squad.");
-   const ids=new Set();for(const s of data.squads){if(ids.has(s.id))throw new Error("Duplicate squad ID: "+s.id);ids.add(s.id);}
+   const ids=new Set();
+   for(const squad of data.squads){if(ids.has(squad.id))throw new Error("Duplicate squad ID: "+squad.id);ids.add(squad.id);}
    squads=data.squads.map(s=>({id:s.id,name:s.name.slice(0,32),players:s.players.map(p=>p.slice(0,24))}));
-   currentSquadId=squads[0].id;renderCurrentSquad();dirty=true;setSaveState("Imported · not published yet","#ffd45f");
-   if(!cloudEnabled)saveSquadsLocal(false);
-   toast(cloudEnabled?"JSON imported. Click Save squad to publish it online.":"JSON imported to this browser only.");
+   currentSquadId=squads[0].id;renderCurrentSquad();dirty=true;
+   if(saveSquadsLocal(false))toast("Squads imported and saved in this browser.");
   }catch(error){toast(error.message||"Could not import this JSON file.");}
  };
  reader.onerror=()=>toast("Could not read the selected JSON file.");
  reader.readAsText(file);
 }
-function toggleManager(){const body=$("playerManagerBody"),open=body.hidden;body.hidden=!open;$("togglePlayerManager").setAttribute("aria-expanded",String(open));$("togglePlayerManager").textContent=open?"Hide players −":"Manage players ＋";}
-function updateCloudUI(){
- $("resetShared").textContent=cloudEnabled?"↻ Reload online squads":"↺ Use shared JSON";
- if(!cloudEnabled){
-  setCloudStatus("LOCAL ONLY · Changes are stored in this browser until Supabase is connected.","warning");
-  $("cloudNote").textContent="Create a Supabase project and add its Project URL and Publishable key to supabase-config.js to enable shared online squads.";
-  $("toggleAdminLogin").hidden=true;
- }else{
-  $("toggleAdminLogin").hidden=false;
-  if(adminAllowed){setCloudStatus("ONLINE · Admin signed in · Changes can be saved for everyone.","online");$("toggleAdminLogin").textContent="Admin account";}
-  else if(adminUser){setCloudStatus("ONLINE · Signed in, but this account is not authorised to edit squads.","warning");$("toggleAdminLogin").textContent="Account";}
-  else{setCloudStatus("ONLINE · Shared squads are public · Sign in as admin to edit.","online");$("toggleAdminLogin").textContent="Admin sign in";}
-  $("cloudNote").textContent=adminAllowed?"Your saves update the shared online database. All visitors see the same squads.":"Anyone can view the shared squads. Only the authorised PTTG admin can edit them.";
- }
- $("adminSignOut").hidden=!adminUser;$("adminSignIn").hidden=!!adminUser;
- applyEditPermissions();
+function toggleManager(){
+ const body=$("playerManagerBody"),open=body.hidden;
+ body.hidden=!open;$("togglePlayerManager").setAttribute("aria-expanded",String(open));
+ $("togglePlayerManager").textContent=open?"Hide players −":"Manage players ＋";
 }
-async function refreshAdminAccess(user){
- adminUser=user||null;adminAllowed=false;
- if(cloudEnabled&&adminUser){
-  const {data,error}=await supabaseClient.from("pttg_squad_admins").select("user_id").eq("user_id",adminUser.id).maybeSingle();
-  adminAllowed=!!data&&!error;
- }
- updateCloudUI();
- renderSquadControls();renderPlayers();
-}
-async function adminSignIn(){
- if(!cloudEnabled){toast("Supabase is not configured yet.");return;}
- const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
- if(!email||!password){toast("Enter your admin email and password.");return;}
- const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
- if(error){toast("Sign-in failed: "+error.message);return;}
- $("adminPassword").value="";
- await refreshAdminAccess(data.user);
- if(adminAllowed){$("adminLoginPanel").hidden=true;toast("Admin signed in. You can now save shared squads.");}
- else toast("This account is not on the PTTG squad admin allowlist. Add its user ID in Supabase.");
-}
-async function adminSignOut(){
- if(!cloudEnabled)return;
- const {error}=await supabaseClient.auth.signOut();
- if(error){toast("Sign-out failed: "+error.message);return;}
- await refreshAdminAccess(null);$("adminLoginPanel").hidden=true;toast("Admin signed out. Shared squads remain visible.");
-}
-function subscribeToSquadChanges(){
- if(!supabaseClient)return;
- if(cloudChannel){supabaseClient.removeChannel(cloudChannel);cloudChannel=null;}
- cloudChannel=supabaseClient.channel("pttg-shared-squad-live")
-  .on("postgres_changes",{event:"*",schema:"public",table:"pttg_shared_squads",filter:"id=eq.main"},payload=>{
-   if(dirty){setCloudStatus("ONLINE · A newer shared update arrived. Save or reload before overwriting it.","warning");return;}
-   if(payload.new&&Array.isArray(payload.new.squads)&&payload.new.squads.every(validSquad)){
-    const previousSquadId=currentSquadId;
-    squads=payload.new.squads;cloudDataReady=true;cloudUpdatedAt=payload.new.updated_at||null;
-    if(!squads.some(s=>s.id===currentSquadId))currentSquadId=squads[0].id;
-    if(previousSquadId!==currentSquadId){team=Array(6).fill(null);locked=Array(6).fill(false);cardPhase=Array(6).fill("front");}
-    renderSquadControls();renderPlayers();updateActiveSummary();renderTeam();
-    setCloudStatus("ONLINE · Shared squads updated live.","online");
-   }
-  }).subscribe();
-}
-async function initCloud(){
- const config=window.PTTG_SUPABASE_CONFIG||{};
- const url=String(config.url||"").trim(),key=String(config.publishableKey||"").trim();
- if(!url||!key||!window.supabase||typeof window.supabase.createClient!=="function"){
-  cloudEnabled=false;updateCloudUI();await loadSquads();return;
- }
- try{
-  supabaseClient=window.supabase.createClient(url,key);
-  cloudEnabled=true;updateCloudUI();
-  supabaseClient.auth.onAuthStateChange((_event,session)=>{
-   const user=session&&session.user?session.user:null;
-   setTimeout(()=>refreshAdminAccess(user),0);
-  });
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  await refreshAdminAccess(session?session.user:null);
-  await loadCloudSquads(false);
-  subscribeToSquadChanges();
- }catch(error){
-  console.error("Supabase initialization failed:",error);
-  cloudEnabled=false;updateCloudUI();await loadSquads();
-  setCloudStatus("CLOUD ERROR · "+error.message,"warning");
- }
-}
-
 function comp(){const p=$("preset").value;if(p==="6-any")return{any:true,counts:{Vanguard:0,Duelist:0,Strategist:0},valid:true};let c;if(p==="custom")c={Vanguard:Number($("customV").value),Duelist:Number($("customD").value),Strategist:Number($("customS").value)};else{const v=p.split("-").map(Number);c={Vanguard:v[0],Duelist:v[1],Strategist:v[2]};}const total=ROLES.reduce((n,r)=>n+(c[r]||0),0),valid=ROLES.every(r=>Number.isInteger(c[r])&&c[r]>=0&&c[r]<=6)&&total===6;return{any:false,counts:c,total:total,valid:valid};}
 function updateComposition(){const p=$("preset").value;$("customRoles").classList.toggle("visible",p==="custom");const c=comp();if(c.any){$("compositionLabel").textContent="6 Any Role";$("roleSummary").innerHTML='<span class="rolecount">6 Any Role</span>';}else{$("compositionLabel").textContent=c.total+" / 6 slots";$("roleSummary").innerHTML=ROLES.map(r=>'<span class="rolecount '+r.toLowerCase()+'">'+c.counts[r]+' '+r+'</span>').join("");if(!c.valid)$("compositionLabel").textContent=c.total+" / 6 · FIX TOTAL";}if(locked.some(Boolean)&&window.lastPreset!==p){locked=Array(6).fill(false);toast("Composition changed: hero locks cleared.");renderTeam();}window.lastPreset=p;}
 function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
@@ -529,9 +399,6 @@ function copyResult(){if(!team.every(Boolean))return;const s=activeSquad();const
 function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();toast(ok?"Team result copied.":"Copy was blocked by the browser.");}
 function unlockAll(){locked=Array(6).fill(false);renderTeam();toast("All heroes unlocked.");}
 $("togglePlayerManager").addEventListener("click",toggleManager);
-$("toggleAdminLogin").addEventListener("click",()=>{$("adminLoginPanel").hidden=!$("adminLoginPanel").hidden;});
-$("adminSignIn").addEventListener("click",adminSignIn);
-$("adminSignOut").addEventListener("click",adminSignOut);
 $("squadSelect").addEventListener("change",changeSquad);
 $("squadName").addEventListener("input",syncDraft);
 $("playerGrid").addEventListener("input",e=>{if(e.target.matches("[data-player-input]"))syncDraft();});
@@ -541,7 +408,7 @@ $("deleteSquad").addEventListener("click",removeSquad);
 $("saveSquad").addEventListener("click",saveCurrentSquad);
 $("clearNames").addEventListener("click",deleteAllNames);
 $("downloadJson").addEventListener("click",downloadSquads);
-$("importJson").addEventListener("click",()=>$("importFile").click());$("resetShared").addEventListener("click",resetToShared);
+$("importJson").addEventListener("click",()=>$("importFile").click());$("resetDefaults").addEventListener("click",resetToDefaults);
 $("importFile").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(file)importSquads(file);e.target.value="";});
 $("preset").addEventListener("change",updateComposition);
 ["customV","customD","customS"].forEach(id=>$(id).addEventListener("input",updateComposition));
@@ -552,7 +419,7 @@ async function loadHeroes(){try{const res=await fetch(HERO_URL+"?v="+Date.now(),
 updateComposition();
 renderTeam();
 loadHeroes();
-initCloud();
+loadSquads();
 </script>
 </body>
 </html>
