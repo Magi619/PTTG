@@ -184,10 +184,10 @@ function renderTeam(){
  root.innerHTML=team.map((slot,i)=>{
   if(!slot)return'<div class="emptyteam"><strong>Empty slot</strong>Spin the team to choose a hero.</div>';
   const hero=slot.hero,role=slot.role||"Any",phase=cardPhase[i]||"front";
-  const flipped=phase==="flipping"||phase==="revealed";
+  const flipped=phase==="flipping"||phase==="revealed"||phase==="flipping-back";
   const playerFace='<div class="card-face front"><div class="player-intro '+esc(role)+'"><div class="intro-caption">COMPOSITION PRESET · PLAYER '+String(i+1).padStart(2,"0")+'</div><div class="intro-name">'+esc(playerLabel(i))+'</div><div class="intro-roleframe"><div class="intro-roleinner"><span class="intro-roleicon">'+roleEmblem(role)+'</span><strong class="intro-rolename">'+esc(ROLE_LABEL[role]||role)+'</strong></div></div></div></div>';
   const heroFace='<div class="card-face back"><div class="hero-face"><img loading="lazy" src="'+esc(hero.image)+'" alt="'+esc(hero.name)+'" onerror="this.style.opacity=\'0\'"><div class="hero-face-name">'+esc(hero.name)+'</div></div></div>';
-  return'<article class="slot '+(locked[i]?"locked ":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner '+(flipped?"is-flipped":"")+'">'+playerFace+heroFace+'</div></div><div class="slotbottom"><span class="slotnum">PLAYER '+(i+1)+(phase==="revealed"?" · REVEALED":" · CLICK TO FLIP")+'</span><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning||phase==="flipping"?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
+  return'<article class="slot '+(locked[i]?"locked ":"")+'" data-reveal="'+i+'" role="button" tabindex="0" aria-label="Flip card to reveal '+esc(playerLabel(i))+' '+esc(role)+' hero"><div class="slot-flip-stage"><div class="slot-flip-inner '+(flipped?"is-flipped":"")+'">'+playerFace+heroFace+'</div></div><div class="slotbottom"><span class="slotnum">PLAYER '+(i+1)+(phase==="revealed"?" · REVEALED · CLICK TO FLIP BACK":phase==="flipping-back"?" · FLIPPING BACK…":phase==="flipping"?" · REVEALING…":" · CLICK TO FLIP")+'</span><button type="button" class="lockbtn '+(locked[i]?"active":"")+'" data-lock="'+i+'" '+(spinning||phase==="flipping"||phase==="flipping-back"?"disabled":"")+'>'+(locked[i]?"🔒 LOCKED":"◇ LOCK HERO")+'</button></div></article>';
  }).join("");
 }
 function playerLabel(index){const s=activeSquad(),name=s&&s.players[index]?s.players[index].trim():"";return name||"Player "+(index+1);}
@@ -211,10 +211,30 @@ function spin(){
  toast("Team selected. Flip each card to reveal the hero!");
 }
 async function reveal(index){
- if(spinning||!team[index]||cardPhase[index]==="revealed"||cardPhase[index]==="flipping")return;
+ if(spinning||!team[index]||cardPhase[index]==="flipping"||cardPhase[index]==="flipping-back")return;
  const card=document.querySelector('[data-reveal="'+index+'"]');
  const inner=card&&card.querySelector(".slot-flip-inner");
  if(!card||!inner)return;
+
+ // When the hero is showing, flip the same card back to the player/role face.
+ if(cardPhase[index]==="revealed"){
+  cardPhase[index]="flipping-back";
+  card.setAttribute("aria-label","Flipping back to "+playerLabel(index)+" and role");
+  requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>{
+    if(card.isConnected)inner.classList.remove("is-flipped");
+   });
+  });
+  await delay(850);
+  if(!card.isConnected||cardPhase[index]!=="flipping-back")return;
+  cardPhase[index]="front";
+  const label=card.querySelector(".slotnum");
+  if(label)label.textContent="PLAYER "+(index+1)+" · CLICK TO FLIP";
+  card.setAttribute("aria-label","Flip card to reveal "+playerLabel(index)+" "+team[index].role+" hero");
+  return;
+ }
+
+ // First click: flip from the player/role front to the selected hero.
  cardPhase[index]="flipping";
  card.setAttribute("aria-label","Revealing "+playerLabel(index)+" hero");
  requestAnimationFrame(()=>{
@@ -226,8 +246,8 @@ async function reveal(index){
  if(!card.isConnected||cardPhase[index]!=="flipping")return;
  cardPhase[index]="revealed";
  const label=card.querySelector(".slotnum");
- if(label)label.textContent="PLAYER "+(index+1)+" · REVEALED";
- card.setAttribute("aria-label",playerLabel(index)+" revealed "+team[index].hero.name);
+ if(label)label.textContent="PLAYER "+(index+1)+" · REVEALED · CLICK TO FLIP BACK";
+ card.setAttribute("aria-label",playerLabel(index)+" revealed "+team[index].hero.name+". Click again to flip back.");
 }
 function copyResult(){if(!team.every(Boolean))return;const s=activeSquad();const lines=team.map((slot,i)=>(i+1)+". "+playerLabel(i)+" — "+slot.hero.name+" ("+(ROLE_LABEL[slot.role]||slot.role)+")");const text="PTTG · "+(s?s.name:"Squad")+"\n"+lines.join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("Team result copied.")).catch(()=>fallbackCopy(text));}else fallbackCopy(text);}
 function fallbackCopy(text){const t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();toast(ok?"Team result copied.":"Copy was blocked by the browser.");}
