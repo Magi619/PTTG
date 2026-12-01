@@ -406,9 +406,12 @@ function subscribeToSquadChanges(){
   .on("postgres_changes",{event:"*",schema:"public",table:"pttg_shared_squads",filter:"id=eq.main"},payload=>{
    if(dirty){setCloudStatus("ONLINE · A newer shared update arrived. Save or reload before overwriting it.","warning");return;}
    if(payload.new&&Array.isArray(payload.new.squads)&&payload.new.squads.every(validSquad)){
+    const previousSquadId=currentSquadId;
     squads=payload.new.squads;cloudDataReady=true;cloudUpdatedAt=payload.new.updated_at||null;
     if(!squads.some(s=>s.id===currentSquadId))currentSquadId=squads[0].id;
-    renderCurrentSquad();setCloudStatus("ONLINE · Shared squads updated live.","online");
+    if(previousSquadId!==currentSquadId){team=Array(6).fill(null);locked=Array(6).fill(false);cardPhase=Array(6).fill("front");}
+    renderSquadControls();renderPlayers();updateActiveSummary();renderTeam();
+    setCloudStatus("ONLINE · Shared squads updated live.","online");
    }
   }).subscribe();
 }
