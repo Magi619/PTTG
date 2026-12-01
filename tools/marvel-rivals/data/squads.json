@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-01",
+  "description": "Public shared PTTG Marvel Rivals squad presets. Changes made in the browser can be exported and published here for all users.",
+  "squads": [
+    {
+      "id": "squad-1",
+      "name": "Squad 1",
+      "players": [
+        "magi",
+        "startvoid",
+        "agasi",
+        "sathi",
+        "thor",
+        "ss"
+      ]
+    }
+  ]
+}
