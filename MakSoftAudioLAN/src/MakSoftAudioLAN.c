@@ -28,8 +28,8 @@
 #define FRAMES 240                 /* 5 ms at 48 kHz */
 #define SAMPLES (FRAMES * CHANNELS)
 #define MAGIC 0x4D53414C
-#define QUEUE_CAPACITY 16
-#define PREBUFFER_PACKETS 4
+#define QUEUE_CAPACITY 32
+#define PREBUFFER_PACKETS 16
 #define PLAYBACK_BUFFER_HNS 800000LL /* 80 ms */
 #define WM_APP_PEER_FOUND (WM_APP + 10)
 #define WM_APP_TRAY (WM_APP + 11)
@@ -287,6 +287,46 @@ static float pcm16_to_float(int16_t value, LONG volume)
     if (output > 1.0f) output = 1.0f;
     if (output < -1.0f) output = -1.0f;
     return output;
+}
+
+
+static void fill_render_buffer(float *out_samples, UINT32 frame_count,
+                               PacketQueue *queue, AudioPacket *current_packet,
+                               UINT32 *current_offset, BOOL *have_packet,
+                               LONG volume)
+{
+    UINT32 written = 0;
+
+    while (written < frame_count) {
+        if (!*have_packet || *current_offset >= FRAMES) {
+            *have_packet = queue_pop(queue, current_packet);
+            *current_offset = 0;
+            if (!*have_packet)
+                break;
+        }
+
+        {
+            UINT32 remaining_packet = FRAMES - *current_offset;
+            UINT32 remaining_output = frame_count - written;
+            UINT32 count = remaining_packet < remaining_output
+                ? remaining_packet : remaining_output;
+
+            for (UINT32 frame = 0; frame < count; ++frame) {
+                size_t base = (size_t)(*current_offset + frame) * CHANNELS;
+                size_t target = (size_t)(written + frame) * CHANNELS;
+                out_samples[target] = pcm16_to_float(current_packet->samples[base], volume);
+                out_samples[target + 1] = pcm16_to_float(current_packet->samples[base + 1], volume);
+            }
+
+            written += count;
+            *current_offset += count;
+        }
+    }
+
+    if (written < frame_count) {
+        memset(out_samples + (size_t)written * CHANNELS, 0,
+               (size_t)(frame_count - written) * CHANNELS * sizeof(float));
+    }
 }
 
 static void update_wave_from_float(const float *samples, size_t count)
@@ -613,11 +653,31 @@ static DWORD WINAPI playback_thread(LPVOID argument)
     if (FAILED(hr))
         goto cleanup;
 
-    /* Start after a short packet cushion has accumulated. */
+    /*
+       Pre-fill the shared-mode render buffer before starting the WASAPI clock.
+       This avoids starting with an empty render buffer and then playing network
+       packets in bursts. The 16-packet cushion is 80 ms at 5 ms per packet.
+    */
     while (engine_running() && queue_count(queue) < PREBUFFER_PACKETS)
         Sleep(2);
     if (!engine_running())
         goto cleanup;
+
+    {
+        BYTE *initial_output = NULL;
+        LONG volume = stream == 1
+            ? InterlockedCompareExchange(&g_system_volume, 0, 0)
+            : InterlockedCompareExchange(&g_mic_volume, 0, 0);
+
+        hr = IAudioRenderClient_GetBuffer(render, buffer_frames, &initial_output);
+        if (FAILED(hr))
+            goto cleanup;
+        fill_render_buffer((float *)initial_output, buffer_frames, queue,
+                           &current_packet, &current_offset, &have_packet, volume);
+        hr = IAudioRenderClient_ReleaseBuffer(render, buffer_frames, 0);
+        if (FAILED(hr))
+            goto cleanup;
+    }
 
     hr = IAudioClient_Start(client);
     if (FAILED(hr))
@@ -628,8 +688,6 @@ static DWORD WINAPI playback_thread(LPVOID argument)
         UINT32 padding = 0;
         UINT32 available_frames;
         BYTE *output = NULL;
-        float *out_samples;
-        UINT32 written = 0;
         LONG volume = stream == 1
             ? InterlockedCompareExchange(&g_system_volume, 0, 0)
             : InterlockedCompareExchange(&g_mic_volume, 0, 0);
@@ -653,37 +711,8 @@ static DWORD WINAPI playback_thread(LPVOID argument)
         if (FAILED(hr))
             break;
 
-        out_samples = (float *)output;
-        while (written < available_frames) {
-            if (!have_packet || current_offset >= FRAMES) {
-                have_packet = queue_pop(queue, &current_packet);
-                current_offset = 0;
-                if (!have_packet)
-                    break;
-            }
-
-            {
-                UINT32 remaining_packet = FRAMES - current_offset;
-                UINT32 remaining_output = available_frames - written;
-                UINT32 count = remaining_packet < remaining_output
-                    ? remaining_packet : remaining_output;
-
-                for (UINT32 frame = 0; frame < count; ++frame) {
-                    size_t base = (size_t)(current_offset + frame) * CHANNELS;
-                    size_t target = (size_t)(written + frame) * CHANNELS;
-                    out_samples[target] = pcm16_to_float(current_packet.samples[base], volume);
-                    out_samples[target + 1] = pcm16_to_float(current_packet.samples[base + 1], volume);
-                }
-
-                written += count;
-                current_offset += count;
-            }
-        }
-
-        if (written < available_frames) {
-            memset(out_samples + (size_t)written * CHANNELS, 0,
-                   (size_t)(available_frames - written) * CHANNELS * sizeof(float));
-        }
+        fill_render_buffer((float *)output, available_frames, queue,
+                           &current_packet, &current_offset, &have_packet, volume);
 
         hr = IAudioRenderClient_ReleaseBuffer(render, available_frames, 0);
         if (FAILED(hr))
