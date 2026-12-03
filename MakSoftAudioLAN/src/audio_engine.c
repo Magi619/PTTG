@@ -346,6 +346,37 @@ static void packetizer_push(Packetizer *p, float l, float r)
  * timeline; if a short capture discontinuity occurs, we insert timestamped
  * silence rather than concatenating non-contiguous audio.
  */
+/*
+ * Advance the media timeline across a capture discontinuity without emitting
+ * a burst of silence packets. At most the current partial packet is completed;
+ * fully silent packet slots are skipped by advancing the RTP timestamp index.
+ */
+static void packetizer_skip_gap(Packetizer *p, uint64_t gap_frames)
+{
+    if (p->frames > 0 && gap_frames > 0) {
+        uint32_t need = PACKET_FRAMES - p->frames;
+        uint32_t fill = gap_frames < need ? (uint32_t)gap_frames : need;
+        memset(p->samples + (size_t)p->frames * CHANNELS, 0,
+               (size_t)fill * CHANNELS * sizeof(float));
+        p->frames += fill;
+        gap_frames -= fill;
+
+        if (p->frames == PACKET_FRAMES)
+            packetizer_send(p);
+    }
+
+    if (gap_frames >= PACKET_FRAMES) {
+        uint64_t skipped_packets = gap_frames / PACKET_FRAMES;
+        p->packet_count += skipped_packets;
+        gap_frames -= skipped_packets * PACKET_FRAMES;
+    }
+
+    if (gap_frames > 0) {
+        memset(p->samples, 0, (size_t)gap_frames * CHANNELS * sizeof(float));
+        p->frames = (uint32_t)gap_frames;
+    }
+}
+
 static DWORD WINAPI capture_worker(LPVOID arg)
 {
     CaptureContext *ctx = (CaptureContext *)arg;
@@ -461,15 +492,7 @@ static DWORD WINAPI capture_worker(LPVOID arg)
             if (have_position && device_pos > expected_position) {
                 uint64_t gap = device_pos - expected_position;
                 InterlockedIncrement(&g_stream[ctx->stream - 1].source_gaps);
-                if (gap <= GAP_FILL_LIMIT) {
-                    while (gap-- && running())
-                        packetizer_push(&packetizer, 0.0f, 0.0f);
-                } else {
-                    /* A long device restart creates a new media-timestamp epoch. */
-                    packetizer.frames = 0;
-                    packetizer.base_device_position = device_pos;
-                    packetizer.packet_count = 0;
-                }
+                packetizer_skip_gap(&packetizer, gap);
             } else if (have_position && device_pos < expected_position) {
                 uint64_t overlap = expected_position - device_pos;
                 if (overlap >= frames) {
