@@ -1,70 +1,67 @@
 # MakSoft Audio LAN
 
-**Version:** 0.3.0  
+**Version:** 0.4.0  
 **Platform:** Windows 10/11 x64  
 **Implementation:** Native C11, Win32 GUI, WASAPI, UDP
 
-MakSoft Audio LAN is a native Windows LAN audio tool. Run it on two Windows PCs on the same trusted local network. Each PC can independently send system audio and/or microphone audio to its peer and receive either stream.
+## v0.4 improvements
 
-## GUI features in v0.3
+- Independent Send System Audio, Send Microphone, Receive System Audio, and Receive Microphone switches.
+- Receive-system and receive-microphone volume sliders (0–200%).
+- Smaller **5 ms, 48 kHz stereo, 16-bit PCM packets**. Each audio datagram is approximately 980 bytes, avoiding the IP fragmentation caused by the earlier 32-bit-float 10 ms packets.
+- Separate network-receive and WASAPI event-driven playback threads.
+- Bounded receive queues with a short prebuffer to absorb ordinary LAN jitter.
+- Windows MMCSS Pro Audio scheduling for capture and render workers.
+- GUI waveform, LAN auto-discovery, manual peer IP, startup option, and system-tray controls.
+- When all four audio routes are OFF, no audio capture/receive/render workers run. The GUI and peer discovery remain active.
 
-- Native Windows desktop window (no console window).
-- Independent **Send System Audio**, **Send Microphone**, **Receive System Audio**, and **Receive Microphone** switches.
-- Receive System Only, Send System Only, and Full Duplex quick modes.
-- LAN peer auto-discovery by UDP broadcast, with manual IPv4 entry as a fallback.
-- One animated waveform for observed audio activity.
-- Auto-connect when a peer is discovered.
-- Optional Start with Windows (HKCU Run key); starts minimized to tray.
-- Minimize/close to system tray; tray menu contains Open and Exit.
+## Use only Second PC system audio on Main PC
 
-## Example: hear only the Second PC's system audio on the Main PC
-
-On the **Main PC**, use **Receive system only**:
+**Main PC:** click **Receive system only**:
 - Send System Audio: OFF
 - Send Microphone: OFF
 - Receive System Audio: ON
 - Receive Microphone: OFF
 
-On the **Second PC**, use **Send system only**:
+**Second PC:** click **Send system only**:
 - Send System Audio: ON
 - Send Microphone: OFF
 - Receive System Audio: OFF
 - Receive Microphone: OFF
 
-This avoids sending Main PC audio back to the Second PC and avoids microphone transmission.
+Use the **Remote system volume** slider on the Main PC to adjust the incoming YouTube/system audio. The remote-microphone slider controls incoming microphone audio.
 
-## Auto-discovery and firewall
+## Network and firewall
 
-Auto-discovery sends a small LAN broadcast on UDP port **39002**. Audio uses UDP ports **39000** (system) and **39001** (microphone).
+Audio UDP ports:
+- 39000: system audio
+- 39001: microphone
 
-Run this in **PowerShell as Administrator on both PCs** (Private network profile):
+Discovery UDP port:
+- 39002: LAN broadcast discovery
+
+Run PowerShell as Administrator on both PCs (Private network profile):
 
 ```powershell
 New-NetFirewallRule -DisplayName "MakSoft Audio LAN Discovery" -Direction Inbound -Protocol UDP -LocalPort 39002 -Action Allow -Profile Private
 ```
 
-The previous v0.2 firewall rule for UDP 39000 and 39001 can remain. If discovery is blocked by a router or Wi-Fi client isolation, enter the other PC's IPv4 address manually in the Peer PC box and click **Connect**.
+Keep the earlier audio rule for UDP ports 39000 and 39001. If broadcast discovery is blocked by the router or Wi-Fi client isolation, enter the other PC's IPv4 address in the Peer PC box and click Connect.
 
-## Download and run
+## Audio format, quality and latency
 
-Download **MakSoftAudioLAN-windows-x64** from the GitHub Actions artifact for the latest successful run, extract it on both PCs, and run the executable.
+Transport is uncompressed 16-bit PCM at 48 kHz stereo. This is suitable for high-quality general audio playback. 5 ms packetization is used so each UDP payload fits within a typical LAN MTU and avoids fragmentation.
 
-For manual connection, use the other PC's IPv4 address (find it with `ipconfig`). The GUI also searches automatically.
+Playback uses an event-driven WASAPI render clock and a bounded packet queue. A short prebuffer absorbs small variations in LAN packet arrival. This does not implement packet-loss concealment, advanced adaptive jitter control, or clock-drift correction; poor Wi-Fi, congestion, or packet loss can still cause glitches.
 
-## Audio routing
+## CPU and power
 
-Incoming audio is played through the Windows **Default Playback** endpoint. System audio capture uses the same Windows default playback endpoint via WASAPI loopback; microphone capture uses the **Default Communications Recording** endpoint.
+With all audio switches OFF, the app does not run audio capture or playback workers. The discovery listener waits between periodic LAN probes and the waveform only repaints while the window is visible.
 
-For a one-way setup where the Main PC only receives Second PC system audio, use the presets described above. This keeps Main PC capture switched off and helps prevent feedback. For full-duplex use, headphones are recommended; there is no acoustic echo cancellation (AEC).
+CPU usage depends on the Windows audio driver, active audio routes, device sample format, network conditions, and the PC. A fixed 0.5% active-streaming CPU guarantee is not possible; measure it on the target PCs after connecting and playing audio.
 
-## Current limitations
+## Safety and feedback
 
-This is still an early proof of concept:
-- The waveform is an activity visualizer, not a calibrated VU meter.
-- No independent volume sliders or audio device picker yet.
-- UDP packets are sent as 10 ms 48 kHz stereo float PCM. This datagram is larger than a typical Ethernet MTU and can be fragmented.
-- No jitter buffer, packet reordering, packet loss concealment, encryption, or authentication.
-- Auto-discovery depends on LAN broadcast and the inbound UDP 39002 firewall rule. Manual peer IP is available as fallback.
-- Audio endpoint/driver compatibility and continuous two-PC streaming still need testing on the actual PCs.
+Use only on a trusted private LAN. Do not forward UDP ports to the public internet.
 
-Use only on a trusted private LAN. Do not forward these UDP ports to the public internet.
+For two-way audio, use headphones and avoid monitoring the microphone through speakers. The application does not include acoustic echo cancellation (AEC).
