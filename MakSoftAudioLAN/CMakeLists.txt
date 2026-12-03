@@ -13,9 +13,7 @@ set_target_properties(MakSoftAudioLAN PROPERTIES
 )
 
 target_compile_definitions(MakSoftAudioLAN PRIVATE
-    WIN32_LEAN_AND_MEAN
     _WIN32_WINNT=0x0A00
-    _WIN32_WINNT_WIN10=0x0A00
     _CRT_SECURE_NO_WARNINGS
 )
 
