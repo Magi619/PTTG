@@ -37,6 +37,9 @@ typedef struct MakSoftAudioStats {
     double microphone_buffer_ms;
     double system_rate_ppm;
     double microphone_rate_ppm;
+    int wave_level;
+    uint64_t system_underruns;
+    uint64_t microphone_underruns;
 } MakSoftAudioStats;
 
 int maksoft_audio_start(const MakSoftAudioConfig *config);
