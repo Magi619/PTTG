@@ -1,92 +1,70 @@
 # MakSoft Audio LAN
 
-**Version:** 0.2.0  
+**Version:** 0.3.0  
 **Platform:** Windows 10/11 x64  
-**Implementation:** Native C11, WASAPI, UDP
+**Implementation:** Native C11, Win32 GUI, WASAPI, UDP
 
-MakSoft Audio LAN is an early full-duplex LAN audio proof of concept. Run the same executable on both Windows PCs. Each instance captures its local system playback and microphone, sends both streams to the peer, and plays the peer's streams locally.
+MakSoft Audio LAN is a native Windows LAN audio tool. Run it on two Windows PCs on the same trusted local network. Each PC can independently send system audio and/or microphone audio to its peer and receive either stream.
 
-## Current streams
+## GUI features in v0.3
 
-| Stream | Local capture | UDP port |
-|---|---|---:|
-| System audio | Default Playback endpoint using WASAPI loopback | 39000 |
-| Microphone | Default Communications Recording endpoint | 39001 |
+- Native Windows desktop window (no console window).
+- Independent **Send System Audio**, **Send Microphone**, **Receive System Audio**, and **Receive Microphone** switches.
+- Receive System Only, Send System Only, and Full Duplex quick modes.
+- LAN peer auto-discovery by UDP broadcast, with manual IPv4 entry as a fallback.
+- One animated waveform for observed audio activity.
+- Auto-connect when a peer is discovered.
+- Optional Start with Windows (HKCU Run key); starts minimized to tray.
+- Minimize/close to system tray; tray menu contains Open and Exit.
 
-Audio format: 48 kHz, stereo, 32-bit float PCM, 10 ms packets.
+## Example: hear only the Second PC's system audio on the Main PC
 
-## Download the Windows executable
+On the **Main PC**, use **Receive system only**:
+- Send System Audio: OFF
+- Send Microphone: OFF
+- Receive System Audio: ON
+- Receive Microphone: OFF
 
-This repository uses a dedicated GitHub Actions workflow:
+On the **Second PC**, use **Send system only**:
+- Send System Audio: ON
+- Send Microphone: OFF
+- Receive System Audio: OFF
+- Receive Microphone: OFF
 
-1. Open the repository's **Actions** tab.
-2. Select **Build MakSoft Audio LAN (Windows x64)**.
-3. Open the latest successful run.
-4. Under **Artifacts**, download **MakSoftAudioLAN-windows-x64**.
-5. Extract the ZIP to a folder on each Windows PC.
+This avoids sending Main PC audio back to the Second PC and avoids microphone transmission.
 
-The workflow builds only when files under `MakSoftAudioLAN/` change on the `feature/maksoft-audio-lan` branch, or when manually started with **Run workflow**. It does not modify the existing website/Pages workflows.
+## Auto-discovery and firewall
 
-## Build locally (optional)
+Auto-discovery sends a small LAN broadcast on UDP port **39002**. Audio uses UDP ports **39000** (system) and **39001** (microphone).
 
-Requirements: Visual Studio 2022 or Visual Studio Build Tools with the C++ desktop workload, plus CMake.
-
-From the repository root in an x64 Developer PowerShell:
-
-```powershell
-cmake -S MakSoftAudioLAN -B build -A x64
-cmake --build build --config Release
-```
-
-Output:
-
-```text
-build/Release/MakSoftAudioLAN.exe
-```
-
-## Configure both PCs
-
-1. Connect both PCs to the same trusted LAN. Wired Ethernet is recommended.
-2. On each PC, run `ipconfig` and note the IPv4 address of the LAN adapter.
-3. Allow inbound UDP on ports **39000** and **39001** in Windows Defender Firewall on the **Private** network profile on both PCs.
-4. Select the intended microphone as the Windows **Default Communications Recording Device**.
-5. Select the intended incoming-audio output as the Windows **Default Communications Playback Device**.
-6. Run the executable on both PCs, passing the other PC's IPv4 address.
-
-Example if PC A is `192.168.1.20` and PC B is `192.168.1.30`:
-
-PC A:
+Run this in **PowerShell as Administrator on both PCs** (Private network profile):
 
 ```powershell
-.\MakSoftAudioLAN.exe 192.168.1.30
+New-NetFirewallRule -DisplayName "MakSoft Audio LAN Discovery" -Direction Inbound -Protocol UDP -LocalPort 39002 -Action Allow -Profile Private
 ```
 
-PC B:
+The previous v0.2 firewall rule for UDP 39000 and 39001 can remain. If discovery is blocked by a router or Wi-Fi client isolation, enter the other PC's IPv4 address manually in the Peer PC box and click **Connect**.
 
-```powershell
-.\MakSoftAudioLAN.exe 192.168.1.20
-```
+## Download and run
 
-Press **Ctrl+C** to stop the program. Do not port-forward these UDP ports to the internet.
+Download **MakSoftAudioLAN-windows-x64** from the GitHub Actions artifact for the latest successful run, extract it on both PCs, and run the executable.
 
-## Important: prevent digital audio feedback
+For manual connection, use the other PC's IPv4 address (find it with `ipconfig`). The GUI also searches automatically.
 
-System loopback captures everything played through the Windows **Default Playback** endpoint. Received audio is played through the **Default Communications Playback** endpoint.
+## Audio routing
 
-For echo-free operation, configure these roles to use different endpoints on each PC. If both roles point to the same physical or virtual endpoint, received audio can be captured again by loopback and sent back to the other PC. Use headphones as well to avoid acoustic feedback from speakers into the microphone.
+Incoming audio is played through the Windows **Default Playback** endpoint. System audio capture uses the same Windows default playback endpoint via WASAPI loopback; microphone capture uses the **Default Communications Recording** endpoint.
 
-The microphone may already be included in the system playback mix when microphone monitoring is enabled, which can make it audible twice at the remote PC.
+For a one-way setup where the Main PC only receives Second PC system audio, use the presets described above. This keeps Main PC capture switched off and helps prevent feedback. For full-duplex use, headphones are recommended; there is no acoustic echo cancellation (AEC).
 
 ## Current limitations
 
-This is a first native build target, not a production-ready replacement for NDI. The source has not yet been compiled or runtime-tested on Windows in this environment.
+This is still an early proof of concept:
+- The waveform is an activity visualizer, not a calibrated VU meter.
+- No independent volume sliders or audio device picker yet.
+- UDP packets are sent as 10 ms 48 kHz stereo float PCM. This datagram is larger than a typical Ethernet MTU and can be fragmented.
+- No jitter buffer, packet reordering, packet loss concealment, encryption, or authentication.
+- Auto-discovery depends on LAN broadcast and the inbound UDP 39002 firewall rule. Manual peer IP is available as fallback.
+- Audio endpoint/driver compatibility and continuous two-PC streaming still need testing on the actual PCs.
 
-- Console application only. There is no GUI, independent volume/mute control, audio meter, or device picker yet.
-- No automatic peer discovery. Enter the peer's IPv4 address on each PC.
-- Direct UDP receive-to-render is used; there is no proper jitter buffer, packet reordering, loss concealment, or clock-drift correction. Network jitter or packet loss can cause crackles, gaps, or dropped audio.
-- Each 10 ms float PCM datagram is larger than a typical Ethernet MTU and may be IP-fragmented.
-- No encryption or authentication. Use only on a trusted private LAN.
-- No acoustic echo cancellation (AEC).
-- WASAPI requests shared-mode format conversion. Actual audio-driver compatibility must be verified on both target PCs.
-
-Test at low volume first. Stop both instances before changing Windows audio devices.
+Use only on a trusted private LAN. Do not forward these UDP ports to the public internet.
