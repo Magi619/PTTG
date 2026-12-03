@@ -1,12 +1,11 @@
 #define WIN32_LEAN_AND_MEAN
 #define COBJMACROS
-#define UNICODE
-#define _UNICODE
 
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
 #include <shellapi.h>
+#include <commctrl.h>
 #include <mmdeviceapi.h>
 #include <audioclient.h>
 
@@ -1008,6 +1007,10 @@ static LRESULT CALLBACK main_proc(HWND window, UINT message,
             apply_audio_switches();
             return 0;
         case IDC_AUTOCONNECT:
+            if (SendMessageW(GetDlgItem(window, IDC_AUTOCONNECT), BM_GETCHECK, 0, 0) == BST_CHECKED &&
+                g_peer_available &&
+                InterlockedCompareExchange(&g_engine_started, 1, 1) == 0)
+                start_audio_engine();
             return 0;
         case IDC_STARTUP: {
             BOOL enable = (SendMessageW(GetDlgItem(window, IDC_STARTUP), BM_GETCHECK, 0, 0) == BST_CHECKED);
@@ -1058,6 +1061,13 @@ static LRESULT CALLBACK main_proc(HWND window, UINT message,
         if (wparam == TIMER_UI) {
             if (g_wave_window)
                 InvalidateRect(g_wave_window, NULL, FALSE);
+            {
+                LONG level = InterlockedCompareExchange(&g_wave_level, 0, 0);
+                if (level > 10)
+                    InterlockedExchange(&g_wave_level, level - 10);
+                else
+                    InterlockedExchange(&g_wave_level, 0);
+            }
             check_audio_workers();
         }
         return 0;
