@@ -146,7 +146,7 @@ static BOOL engine_running(void)
     return app_running() &&
            InterlockedCompareExchange(&g_engine_running, 1, 1) == 1;
 }
-static BOOL flag_value(LONG *flag)
+static BOOL flag_value(volatile LONG *flag)
 {
     return InterlockedCompareExchange(flag, 1, 1) == 1;
 }
