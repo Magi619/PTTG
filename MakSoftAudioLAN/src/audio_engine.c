@@ -74,6 +74,7 @@ typedef struct StreamState {
     volatile LONG lost_packets;
     volatile LONG source_gaps;
     volatile LONG underruns;
+    volatile LONG reordered_packets;
     volatile LONG peak_milli;
     HANDLE packet_event;
 } StreamState;
@@ -176,6 +177,7 @@ static void reset_stream(StreamState *s)
     InterlockedExchange(&s->lost_packets, 0);
     InterlockedExchange(&s->source_gaps, 0);
     InterlockedExchange(&s->underruns, 0);
+    InterlockedExchange(&s->reordered_packets, 0);
 }
 
 static HRESULT get_default_device(EDataFlow flow, ERole role, IMMDevice **device)
@@ -584,7 +586,7 @@ static DWORD WINAPI receive_worker(LPVOID arg)
     LARGE_INTEGER qpc_freq, qpc_base;
     uint32_t base_ts = 0;
     BOOL have_base = FALSE, have_transit = FALSE, have_sequence = FALSE;
-    uint16_t prev_seq = 0;
+    uint16_t newest_sequence = 0;
     double prev_transit = 0.0, jitter_frames = 0.0;
     int rcvbuf = 1024 * 1024, timeout = 200;
 
@@ -695,13 +697,21 @@ static DWORD WINAPI receive_worker(LPVOID arg)
                 }
             }
 
-            if (have_sequence) {
-                uint16_t d = (uint16_t)(seq - prev_seq);
-                if (d > 1 && d >= 0x8000u)
-                    InterlockedIncrement(&s->late_packets);
+            if (!have_sequence) {
+                newest_sequence = seq;
+                have_sequence = TRUE;
+            } else {
+                uint16_t forward_delta = (uint16_t)(seq - newest_sequence);
+                if (forward_delta != 0 && forward_delta < 0x8000u) {
+                    newest_sequence = seq;
+                } else if (forward_delta >= 0x8000u) {
+                    /*
+                     * Record reordering, but still admit the packet to the
+                     * timestamp-indexed ring if its playout deadline is ahead.
+                     */
+                    InterlockedIncrement(&s->reordered_packets);
+                }
             }
-            prev_seq = seq;
-            have_sequence = TRUE;
 
             (void)buffer_push(s, index, samples);
         }
@@ -1082,6 +1092,8 @@ void maksoft_audio_get_stats(MakSoftAudioStats *stats)
     stats->microphone_source_gap_packets = (uint64_t)InterlockedCompareExchange(&g_stream[1].source_gaps, 0, 0);
     stats->system_underruns = (uint64_t)InterlockedCompareExchange(&g_stream[0].underruns, 0, 0);
     stats->microphone_underruns = (uint64_t)InterlockedCompareExchange(&g_stream[1].underruns, 0, 0);
+    stats->system_reordered_packets = (uint64_t)InterlockedCompareExchange(&g_stream[0].reordered_packets, 0, 0);
+    stats->microphone_reordered_packets = (uint64_t)InterlockedCompareExchange(&g_stream[1].reordered_packets, 0, 0);
 
     stats->system_jitter_ms = (double)InterlockedCompareExchange(&g_stream[0].jitter_us, 0, 0) / 1000.0;
     stats->microphone_jitter_ms = (double)InterlockedCompareExchange(&g_stream[1].jitter_us, 0, 0) / 1000.0;
