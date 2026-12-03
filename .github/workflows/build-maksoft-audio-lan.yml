@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build Windows x64 GUI executable
+    name: Build MakSoft Audio LAN v0.5 (Windows x64)
     runs-on: windows-latest
 
     steps:
@@ -36,10 +36,10 @@ jobs:
           }
           Get-Item $exe | Format-List FullName, Length, LastWriteTime
 
-      - name: Upload Windows x64 GUI executable
+      - name: Upload Windows x64 executable
         uses: actions/upload-artifact@v4
         with:
-          name: MakSoftAudioLAN-GUI-windows-x64
+          name: MakSoftAudioLAN-v0.5-windows-x64
           path: build/Release/MakSoftAudioLAN.exe
           if-no-files-found: error
           retention-days: 14
