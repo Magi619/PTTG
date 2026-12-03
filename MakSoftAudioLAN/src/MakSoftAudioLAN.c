@@ -11,6 +11,7 @@
 #include <mmdeviceapi.h>
 #include <audioclient.h>
 #include <avrt.h>
+#include "audio_engine.h"
 
 #include <stdint.h>
 #include <stdio.h>
@@ -19,7 +20,7 @@
 #include <math.h>
 
 #define APP_TITLE L"MakSoft Audio LAN"
-#define APP_VERSION L"0.4.0"
+#define APP_VERSION L"0.5.0"
 #define PORT_SYSTEM 39000
 #define PORT_MIC 39001
 #define PORT_DISCOVERY 39002
@@ -100,6 +101,7 @@ static HINSTANCE g_instance;
 static HWND g_window;
 static HWND g_wave_window;
 static HWND g_status;
+static HWND g_diag_status;
 static HWND g_peer_edit;
 static HWND g_system_slider;
 static HWND g_mic_slider;
@@ -883,60 +885,53 @@ static BOOL launch_worker(LPTHREAD_START_ROUTINE procedure, int stream)
 static void stop_audio_engine(void)
 {
     InterlockedExchange(&g_engine_running, 0);
-
-    if (g_audio_thread_count > 0) {
-        WaitForMultipleObjects(g_audio_thread_count, g_audio_threads, TRUE, 5000);
-        for (DWORD index = 0; index < g_audio_thread_count; ++index) {
-            if (g_audio_threads[index])
-                CloseHandle(g_audio_threads[index]);
-            g_audio_threads[index] = NULL;
-        }
-    }
-    g_audio_thread_count = 0;
+    maksoft_audio_stop();
     InterlockedExchange(&g_engine_started, 0);
-    queue_clear(&g_queues[0]);
-    queue_clear(&g_queues[1]);
 }
 
 static BOOL start_audio_engine(void)
 {
     char peer[64];
+    MakSoftAudioConfig config;
+    MakSoftAudioStats stats;
 
     if (!get_peer_copy(peer, sizeof(peer))) {
         set_status(L"No peer found. Waiting for discovery or enter an IPv4 address.");
         return FALSE;
     }
 
+    ZeroMemory(&config, sizeof(config));
+    strncpy_s(config.peer_ip, sizeof(config.peer_ip), peer, _TRUNCATE);
+    config.send_system = flag_value(&g_send_system);
+    config.send_microphone = flag_value(&g_send_mic);
+    config.receive_system = flag_value(&g_recv_system);
+    config.receive_microphone = flag_value(&g_recv_mic);
+    config.system_volume_percent = (int)InterlockedCompareExchange(&g_system_volume, 0, 0);
+    config.microphone_volume_percent = (int)InterlockedCompareExchange(&g_mic_volume, 0, 0);
+
     stop_audio_engine();
+
+    if (!maksoft_audio_start(&config)) {
+        maksoft_audio_get_stats(&stats);
+        if (stats.error[0]) {
+            wchar_t message[200];
+            MultiByteToWideChar(CP_UTF8, 0, stats.error, -1, message, ARRAYSIZE(message));
+            set_status(message);
+        } else {
+            set_status(L"Audio engine could not start. Check Windows audio devices and firewall rules.");
+        }
+        return FALSE;
+    }
+
     InterlockedExchange(&g_engine_running, 1);
-
-    if (flag_value(&g_send_system) && !launch_worker(capture_thread, 1))
-        goto thread_error;
-    if (flag_value(&g_send_mic) && !launch_worker(capture_thread, 2))
-        goto thread_error;
-
-    if (flag_value(&g_recv_system)) {
-        if (!launch_worker(receive_thread, 1) ||
-            !launch_worker(playback_thread, 1))
-            goto thread_error;
-    }
-    if (flag_value(&g_recv_mic)) {
-        if (!launch_worker(receive_thread, 2) ||
-            !launch_worker(playback_thread, 2))
-            goto thread_error;
-    }
-
     InterlockedExchange(&g_engine_started, 1);
-    if (g_audio_thread_count == 0)
-        set_status_peer(peer, L"Connected (all audio routes OFF):");
-    else
-        set_status_peer(peer, L"Connected to:");
-    return TRUE;
 
-thread_error:
-    stop_audio_engine();
-    set_status(L"Could not start an audio worker. Check the audio device and try again.");
-    return FALSE;
+    if (!config.send_system && !config.send_microphone &&
+        !config.receive_system && !config.receive_microphone)
+        set_status_peer(peer, L"Connected (audio routes are OFF):");
+    else
+        set_status_peer(peer, L"Audio engine connected to:");
+    return TRUE;
 }
 
 static void update_volume_labels(void)
@@ -1142,10 +1137,17 @@ static void create_ui(HWND window)
     if (g_status && g_font)
         SendMessageW(g_status, WM_SETFONT, (WPARAM)g_font, TRUE);
 
+    g_diag_status = CreateWindowExW(0, L"STATIC",
+        L"Audio diagnostics: waiting for packets",
+        WS_CHILD | WS_VISIBLE | SS_LEFT,
+        30, 190, 710, 20, window, NULL, g_instance, NULL);
+    if (g_diag_status && g_font)
+        SendMessageW(g_diag_status, WM_SETFONT, (WPARAM)g_font, TRUE);
+
     create_control(window, L"STATIC", L"TRANSMIT TO PEER", SS_LEFT,
-                   30, 210, 280, 24, 0);
+                   30, 216, 280, 24, 0);
     create_control(window, L"STATIC", L"RECEIVE FROM PEER", SS_LEFT,
-                   370, 210, 300, 24, 0);
+                   370, 216, 300, 24, 0);
 
     create_control(window, L"BUTTON", L"System audio", BS_AUTOCHECKBOX | WS_TABSTOP,
                    32, 246, 250, 28, IDC_SEND_SYSTEM);
@@ -1202,7 +1204,7 @@ static void create_ui(HWND window)
         30, 558, 680, 78, window, NULL, g_instance, NULL);
 
     create_control(window, L"STATIC",
-        L"48 kHz  |  Stereo  |  5 ms packets  |  16-bit PCM  |  UDP LAN",
+        L"48 kHz  |  Stereo  |  4 ms packets  |  24-bit PCM  |  RTP-style UDP LAN",
         SS_LEFT, 30, 650, 530, 20, 0);
     create_control(window, L"BUTTON", L"Minimize to tray", BS_PUSHBUTTON,
                    570, 644, 140, 30, IDC_HIDE);
@@ -1219,6 +1221,8 @@ static void update_volume_from_slider(HWND slider)
         InterlockedExchange(&g_mic_volume, value);
     }
     update_volume_labels();
+    maksoft_audio_set_volumes((int)InterlockedCompareExchange(&g_system_volume, 0, 0),
+                              (int)InterlockedCompareExchange(&g_mic_volume, 0, 0));
 }
 
 static LRESULT CALLBACK wave_proc(HWND window, UINT message,
@@ -1297,17 +1301,43 @@ static void minimize_to_tray(void)
 
 static void check_audio_workers(void)
 {
-    if (InterlockedCompareExchange(&g_engine_started, 1, 1) == 0 ||
-        g_audio_thread_count == 0)
-        return;
+    static DWORD last_refresh = 0;
+    DWORD now = GetTickCount();
+    MakSoftAudioStats stats;
 
-    for (DWORD index = 0; index < g_audio_thread_count; ++index) {
-        if (g_audio_threads[index] &&
-            WaitForSingleObject(g_audio_threads[index], 0) == WAIT_OBJECT_0) {
-            stop_audio_engine();
-            set_status(L"An audio worker stopped. Check audio devices and firewall rules.");
-            break;
+    if (now - last_refresh < 400)
+        return;
+    last_refresh = now;
+
+    maksoft_audio_get_stats(&stats);
+    InterlockedExchange(&g_wave_level, stats.wave_level);
+
+    if (stats.failed) {
+        if (stats.error[0]) {
+            wchar_t message[200];
+            MultiByteToWideChar(CP_UTF8, 0, stats.error, -1, message, ARRAYSIZE(message));
+            set_status(message);
+        } else {
+            set_status(L"Audio engine reported an error. Review the Windows audio device and firewall.");
         }
+        if (InterlockedCompareExchange(&g_engine_started, 1, 1) == 1) {
+            maksoft_audio_stop();
+            InterlockedExchange(&g_engine_running, 0);
+            InterlockedExchange(&g_engine_started, 0);
+        }
+    }
+
+    if (g_diag_status) {
+        wchar_t diagnostics[256];
+        swprintf_s(diagnostics, ARRAYSIZE(diagnostics),
+            L"SYS: %.1f ms jitter / %.0f ms buffer / %llu loss / %llu late    MIC: %.1f ms jitter / %.0f ms buffer / %llu loss / %llu late",
+            stats.system_jitter_ms, stats.system_buffer_ms,
+            (unsigned long long)stats.system_lost_packets,
+            (unsigned long long)stats.system_late_packets,
+            stats.microphone_jitter_ms, stats.microphone_buffer_ms,
+            (unsigned long long)stats.microphone_lost_packets,
+            (unsigned long long)stats.microphone_late_packets);
+        SetWindowTextW(g_diag_status, diagnostics);
     }
 }
 
@@ -1317,7 +1347,7 @@ static LRESULT CALLBACK main_proc(HWND window, UINT message,
     switch (message) {
     case WM_CREATE:
         create_ui(window);
-        SetTimer(window, TIMER_UI, 60, NULL);
+        SetTimer(window, TIMER_UI, 100, NULL);
         g_discovery_thread = CreateThread(NULL, 0, discovery_thread, NULL, 0, NULL);
         return 0;
 
@@ -1419,8 +1449,8 @@ static LRESULT CALLBACK main_proc(HWND window, UINT message,
                 InvalidateRect(g_wave_window, NULL, FALSE);
 
             level = InterlockedCompareExchange(&g_wave_level, 0, 0);
-            if (level > 18)
-                InterlockedExchange(&g_wave_level, level - 18);
+            if (level > 28)
+                InterlockedExchange(&g_wave_level, level - 28);
             else
                 InterlockedExchange(&g_wave_level, 0);
 
