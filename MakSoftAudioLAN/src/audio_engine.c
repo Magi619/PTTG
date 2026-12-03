@@ -567,6 +567,9 @@ static BOOL buffer_push(StreamState *s, uint64_t index, const float *samples)
         return FALSE;
     }
 
+    /* Invalidate the old generation before replacing the sample block. */
+    InterlockedExchange64(&slot->tag, 0);
+    MemoryBarrier();
     memcpy(slot->samples, samples, sizeof(slot->samples));
     MemoryBarrier();
     InterlockedExchange64(&slot->tag, (LONG64)index + 1);
