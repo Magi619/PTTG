@@ -5,6 +5,9 @@
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <windows.h>
+
+/* Define the MMDevice/WASAPI GUID constants in this C translation unit. */
+#include <initguid.h>
 #include <mmdeviceapi.h>
 #include <audioclient.h>
 
