@@ -1,9 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(MakSoftAudioLAN VERSION 0.4.0 LANGUAGES C)
+project(MakSoftAudioLAN VERSION 0.5.0 LANGUAGES C)
 
 add_executable(MakSoftAudioLAN WIN32
     src/MakSoftAudioLAN.c
+    src/audio_engine.c
 )
 
 set_target_properties(MakSoftAudioLAN PROPERTIES
