@@ -74,6 +74,7 @@ typedef struct StreamState {
     volatile LONG lost_packets;
     volatile LONG source_gaps;
     volatile LONG underruns;
+    volatile LONG peak_milli;
     HANDLE packet_event;
 } StreamState;
 
