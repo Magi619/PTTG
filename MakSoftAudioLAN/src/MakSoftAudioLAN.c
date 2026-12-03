@@ -109,6 +109,7 @@ static HWND g_system_volume_label;
 static HWND g_mic_volume_label;
 static HFONT g_font;
 static HFONT g_font_bold;
+static HFONT g_diag_font;
 static HBRUSH g_background;
 static HBRUSH g_control_background;
 static NOTIFYICONDATAW g_tray;
@@ -1141,8 +1142,8 @@ static void create_ui(HWND window)
         L"Audio diagnostics: waiting for packets",
         WS_CHILD | WS_VISIBLE | SS_LEFT,
         30, 190, 710, 20, window, NULL, g_instance, NULL);
-    if (g_diag_status && g_font)
-        SendMessageW(g_diag_status, WM_SETFONT, (WPARAM)g_font, TRUE);
+    if (g_diag_status && g_diag_font)
+        SendMessageW(g_diag_status, WM_SETFONT, (WPARAM)g_diag_font, TRUE);
 
     create_control(window, L"STATIC", L"TRANSMIT TO PEER", SS_LEFT,
                    30, 216, 280, 24, 0);
@@ -1330,13 +1331,15 @@ static void check_audio_workers(void)
     if (g_diag_status) {
         wchar_t diagnostics[256];
         swprintf_s(diagnostics, ARRAYSIZE(diagnostics),
-            L"SYS: %.1f ms jitter / %.0f ms buffer / %llu loss / %llu late    MIC: %.1f ms jitter / %.0f ms buffer / %llu loss / %llu late",
+            L"SYS J%.1f/B%.0f L%llu D%llu R%llu   |   MIC J%.1f/B%.0f L%llu D%llu R%llu",
             stats.system_jitter_ms, stats.system_buffer_ms,
             (unsigned long long)stats.system_lost_packets,
             (unsigned long long)stats.system_late_packets,
+            (unsigned long long)stats.system_reordered_packets,
             stats.microphone_jitter_ms, stats.microphone_buffer_ms,
             (unsigned long long)stats.microphone_lost_packets,
-            (unsigned long long)stats.microphone_late_packets);
+            (unsigned long long)stats.microphone_late_packets,
+            (unsigned long long)stats.microphone_reordered_packets);
         SetWindowTextW(g_diag_status, diagnostics);
     }
 }
@@ -1558,6 +1561,9 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous,
     g_font_bold = CreateFontW(24, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
                               DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
                               CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"Segoe UI Semibold");
+    g_diag_font = CreateFontW(14, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE,
+                              DEFAULT_CHARSET, OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS,
+                              CLEARTYPE_QUALITY, DEFAULT_PITCH | FF_DONTCARE, L"Segoe UI");
 
     controls.dwSize = sizeof(controls);
     controls.dwICC = ICC_STANDARD_CLASSES | ICC_BAR_CLASSES;
@@ -1615,6 +1621,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous,
 
     if (g_font) DeleteObject(g_font);
     if (g_font_bold) DeleteObject(g_font_bold);
+    if (g_diag_font) DeleteObject(g_diag_font);
     if (g_background) DeleteObject(g_background);
     if (g_control_background) DeleteObject(g_control_background);
     queue_destroy(&g_queues[0]);
