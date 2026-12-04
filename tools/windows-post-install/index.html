@@ -110,6 +110,9 @@
     .footer { margin-top:55px; padding-top:18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:16px; color:var(--muted); font-size:11px; }
     .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%, 15px); opacity:0; pointer-events:none; padding:10px 14px; border-radius:12px; border:1px solid rgba(167,227,107,.3); background:#172014; color:#e8f6d9; box-shadow:var(--shadow); font-size:12px; font-weight:750; transition:.22s ease; z-index:10; }
     .toast.show { transform:translate(-50%,0); opacity:1; }
+    .risk-note { margin:10px 0 0; padding:10px 12px; border:1px solid rgba(238,184,93,.22); border-left:3px solid #eeb85d; border-radius:10px; background:rgba(238,184,93,.07); color:#d9c7a8; font-size:11px; }
+    .project-link { display:inline-flex; margin-top:9px; color:var(--blue); font-size:11px; font-weight:750; }
+    .project-link:hover { text-decoration:underline; }
     @media (max-width:720px) {
       main { padding-top:38px; }
       .hero-row { align-items:flex-start; flex-direction:column; }
@@ -172,6 +175,18 @@
         <div class="section-note">Review each change before running it</div>
       </div>
       <div class="grid">
+        <article class="card full">
+          <div class="card-top">
+            <div class="app-info">
+              <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div><h3>Windows Activation (MAS)</h3><span class="sub">Microsoft Activation Scripts · PowerShell</span></div>
+            </div>
+            <button class="copy-btn" data-copy="irm https://get.activated.win | iex">Copy command <span>↗</span></button>
+          </div>
+          <pre>irm https://get.activated.win | iex</pre>
+          <p class="risk-note"><strong>Security & licensing notice:</strong> MAS is a third-party project, not a Microsoft activation tool. This command downloads PowerShell code from the internet and executes it immediately. Review the upstream documentation and verify the source before running it. Use only in accordance with the applicable Windows licence.</p>
+          <a class="project-link" href="https://massgrave.dev/" target="_blank" rel="noopener noreferrer">Open MAS project documentation ↗</a>
+        </article>
         <article class="card">
           <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v9l6 3"/><circle cx="12" cy="12" r="9"/></svg></span><div><h3>Disable Hibernate</h3><span class="sub">Power configuration</span></div></div><button class="copy-btn" data-copy="powercfg.exe /hibernate off">Copy <span>↗</span></button></div>
           <pre>powercfg.exe /hibernate off</pre>
