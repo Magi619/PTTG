@@ -15,3 +15,5 @@
 .tool-card-upcoming .tool-card-thumb{opacity:.86}
 @media(max-width:760px){.tool-card-thumb{width:72px;height:54px}}
 @media(prefers-reduced-motion:reduce){.tool-card-thumb{transition:none}}
+
+.mk-illustration-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
