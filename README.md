@@ -1,106 +1,109 @@
-# Maksoft
+# LAN Audio Monitor (MakSoft Audio LAN)
 
-**Less busywork. More brilliant work.**
+**Version:** 0.5.0  
+**Platform:** Windows 10/11 x64  
+**Language:** Native C11  
+**Audio API:** WASAPI  
+**Transport:** Peer-to-peer UDP over a trusted local network
 
-Maksoft is a unified home for practical browser-based tools for business operations, content production, creative work and everyday utilities.
+LAN Audio Monitor links two Windows PCs so either PC can independently send or receive Windows system playback and microphone audio.
 
-## Live preview
+## Features
 
-One-time setup: open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow in `.github/workflows/deploy-pages.yml` will publish every new commit to `main`. The site will then be available at:
+- Capture Windows system playback using WASAPI loopback.
+- Capture the default communications microphone.
+- Independently enable/disable system-audio and microphone send/receive routes.
+- Automatic peer discovery on the local network, with manual IPv4 entry as a fallback.
+- Separate remote system and microphone volume controls.
+- Live waveform, connection status and audio diagnostics.
+- Windows notification-area/tray operation and optional start-with-Windows setting.
+- Full-duplex operation when both PCs enable the required routes.
 
-https://magi619.github.io/PTTG/
+## Audio transport
 
-## Tool catalogue
+The v0.5 audio engine uses:
 
-### Operations
-- Batch Stock Lookup — batch stock checks, vintage search and Excel export
-- Monthly AHD — Excel/CSV summaries with configurable field mapping
-- Gift Page SOP Generator — create and manage gift product page SOPs
-- Order Code Extractor — extract and verify codes from PDFs
-- Akamai Image Link Generator — build market-specific image URLs
+- 48 kHz, stereo, signed packed 24-bit little-endian PCM.
+- 192 sample frames per packet (4 ms).
+- A 12-byte RTP-style header and 1,152-byte audio payload (1,164 bytes per UDP datagram).
+- Media timestamps and a bounded timestamp-indexed ring buffer to handle arrival jitter and out-of-order packets.
+- A variable pre-roll target and a small playback-clock correction bounded to ±500 ppm.
+- WASAPI event-driven capture and playback with Windows Pro Audio MMCSS scheduling.
 
-### Content
-- Event Ticket Builder — create event ticket HTML with live preview
-- Landing Page HTML Builder — generate split-content page markup
-- Mini HTML Editor — format, preview and copy HTML snippets
+This is a private RTP-style wire format for this application; it is not a general-purpose RTP endpoint.
 
-### Creative
-- Frame & Fix Photo Toolkit — browser image editor with layers and selection tools
-- Frame Tool — add solid or gradient image frames
+## Quick setup
 
-### Utilities
-- INZONE Buds Battery Monitor — inspect supported earbud battery levels through WebHID
-- Marvel Rivals Roster Admin — review and refresh the playable-hero roster through GitHub Actions
-- Marvel Rivals Team Randomizer — save six player names, choose team compositions, spin unique heroes and lock selections
+1. Build the same project version for both Windows PCs.
+2. Put both PCs on the same trusted private LAN.
+3. Allow the application through Windows Firewall, or add the UDP rules below.
+4. Launch the application on both PCs.
+5. Let peer discovery find the other PC, or enter its IPv4 address manually.
+6. Select the send/receive routes required on each PC.
 
-Excel Tools is reserved for a future collection.
+### Hear only the Second PC's system audio on the Main PC
 
-## Project structure
+| Setting | Main PC | Second PC |
+| --- | --- | --- |
+| Send System Audio | Off | On |
+| Send Microphone | Off | Off |
+| Receive System Audio | On | Off |
+| Receive Microphone | Off | Off |
 
+Use the remote system-volume slider on the Main PC to control the incoming audio.
+
+## Firewall
+
+Run PowerShell as Administrator on both PCs. Set the network profile to **Private** and add these inbound rules if they do not already exist:
+
+```powershell
+New-NetFirewallRule -DisplayName "LAN Audio Monitor Audio" -Direction Inbound -Protocol UDP -LocalPort 39000,39001 -Action Allow -Profile Private
+New-NetFirewallRule -DisplayName "LAN Audio Monitor Discovery" -Direction Inbound -Protocol UDP -LocalPort 39002 -Action Allow -Profile Private
 ```
-.
-├── index.html
-├── assets/
-│   ├── maksoft.css
-│   ├── maksoft.js
-│   ├── maksoft-tool.css
-│   └── maksoft-tool.js
-└── tools/
-    ├── Akamai/
-    ├── Event/
-    ├── Gift PDP page/
-    ├── Mini HTML/
-    ├── Pageturner/
-    ├── Photoshop/
-    ├── VandingPage/
-    ├── batch-stock/
-    ├── frametool/
-    ├── inzone-buds/
-    └── monthly_ahd/
+
+| UDP port | Purpose |
+| --- | --- |
+| 39000 | System audio |
+| 39001 | Microphone audio |
+| 39002 | Peer discovery |
+
+If discovery is blocked by the router or Wi-Fi client isolation, enter the other PC's IPv4 address manually. Do not expose these ports to the public internet.
+
+## Build from source
+
+Requirements:
+
+- Windows 10/11 x64
+- Visual Studio 2022 Build Tools or Visual Studio with the C/C++ workload
+- CMake 3.20 or newer
+
+From the project root in PowerShell:
+
+```powershell
+cmake -S . -B build -A x64
+cmake --build build --config Release --parallel
 ```
 
+The executable is created at:
 
-## Desktop applications
+```text
+build\Release\MakSoftAudioLAN.exe
+```
 
-Native desktop software is showcased separately from the browser-based tools on the Maksoft home page:
+A Windows x64 build is also produced by the GitHub Actions workflow under **Actions → Build LAN Audio Monitor → Artifacts**.
 
-- **Thermalright Mini Display v3.0.8** — a native C++ / Win32 Windows utility for selecting, previewing and sending still images or animated GIFs to the supported Thermalright Burst Assassin 120 Vision (BA120 Vision) USB LCD. The page includes a product screenshot, project purpose, key capabilities, measured performance observations and a comparison with broader all-in-one cooler suites.
-- Source and Windows release downloads: https://github.com/Magi619/Thermalright-Mini-Display
+## Idle behaviour
 
-Application showcase section: https://magi619.github.io/PTTG/#applications
+When all four audio routes are disabled, the audio capture, receive and playback worker threads are not started. The peer-discovery listener remains active and sends periodic LAN discovery probes. The GUI refresh timer runs only while the main window is visible. Actual CPU use depends on the PC, Windows audio/network drivers and other running software; no fixed CPU percentage is guaranteed.
 
-The application is hardware-specific and is not an official Thermalright utility. Performance figures shown on the page are observations from one test machine, not guarantees. The native app does not provide CPU, RAM, GPU or fan monitoring; its purpose is intentionally limited to LCD media playback.
+## Experimental status and limitations
 
-## Run locally
+This project is experimental. Successful compilation verifies that the source compiles and links; it does **not** establish sound quality, latency or glitch-free operation on a particular pair of PCs. Test the actual audio devices and network before relying on it.
 
-Open `index.html` in a modern browser. The tools are standalone pages in the `tools/` directory and share a common Maksoft navigation bar and visual baseline.
+- No Opus or other lossy codec.
+- No forward-error correction, retransmission or reconstruction of lost source audio.
+- No encryption or peer authentication. Use only on a trusted private LAN.
+- No acoustic echo cancellation. Use headphones for microphone/full-duplex tests.
+- Jitter estimation and clock correction are first implementations, not equivalent in maturity to established audio-over-IP systems.
 
-## Browser notes
-
-- INZONE Buds Battery Monitor requires a compatible browser with WebHID support (Chrome or Edge on a supported desktop).
-- PDF extraction and spreadsheet export use the libraries loaded by the individual tool pages.
-- Some tools connect to existing public product APIs or external services. Browser permissions, network access and the target service may affect their availability.
-
-## Origin and preservation
-
-The first Maksoft release brings forward the existing utility implementations from `Magi619/uknowwhoim` and gives them a shared Maksoft interface. The original repository has not been modified. Individual tools can be redesigned and improved independently in future updates.
-
-## Credits
-
-Created by Mahendran.
-
-
-### Marvel Rivals roster updater setup
-
-To allow scheduled scans to open review pull requests, enable read/write workflow permissions and the separate **Allow GitHub Actions to create and approve pull requests** setting under Settings → Actions → General → Workflow permissions.
-
-
-### Marvel Rivals Team Randomizer — local squads
-
-- Open the randomizer at `/tools/marvel-rivals/randomizer/`.
-- The player manager is collapsed by default. Click **Manage players** to choose a squad, edit six names, rename it, add another squad or delete a squad.
-- The published starter list is `tools/marvel-rivals/data/squads.json`.
-- Squad edits are saved in browser `localStorage` on the current device and browser only. They are not uploaded or shared automatically with other visitors.
-- Use **Download squads.json** to back up your squads and **Import JSON** to move them to another browser or device.
-- **Reset to defaults** removes the local copy and reloads the published starter list.
-- Player names and squad labels are not sent to Marvel Rivals servers.
+For troubleshooting, inspect the live jitter, buffer, lost, late, reordered and underrun diagnostics while audio is running.

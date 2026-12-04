@@ -1,20 +1,21 @@
-name: Build MakSoft Audio LAN (Windows x64)
+name: Build LAN Audio Monitor (Windows x64)
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - feature/maksoft-audio-lan
+      - standalone/lan-audio-monitor
     paths:
-      - "MakSoftAudioLAN/**"
-      - ".github/workflows/build-maksoft-audio-lan.yml"
+      - "CMakeLists.txt"
+      - "src/**"
+      - ".github/workflows/build-windows.yml"
 
 permissions:
   contents: read
 
 jobs:
   build-windows:
-    name: Build MakSoft Audio LAN v0.5 (Windows x64)
+    name: Build Release (Windows x64)
     runs-on: windows-latest
 
     steps:
@@ -22,7 +23,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configure CMake
-        run: cmake -S MakSoftAudioLAN -B build -A x64
+        run: cmake -S . -B build -A x64
 
       - name: Build Release
         run: cmake --build build --config Release --parallel
@@ -39,7 +40,7 @@ jobs:
       - name: Upload Windows x64 executable
         uses: actions/upload-artifact@v4
         with:
-          name: MakSoftAudioLAN-v0.5-windows-x64
+          name: LAN-Audio-Monitor-v0.5-windows-x64
           path: build/Release/MakSoftAudioLAN.exe
           if-no-files-found: error
           retention-days: 14
