@@ -6,3 +6,12 @@
 .tool-grid > .tool-card.is-filtered-out {
   display: none !important;
 }
+
+
+/* Distinct Maksoft tool artwork thumbnails */
+.tool-card-thumb{width:78px;height:58px;flex:0 0 auto;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#f7f8fb;border:1px solid rgba(224,229,237,.75);box-shadow:0 2px 7px rgba(23,35,55,.045)}
+.tool-card-thumb svg{display:block;width:100%;height:100%;overflow:visible}
+.tool-card:hover .tool-card-thumb{box-shadow:0 4px 12px rgba(23,35,55,.08)}
+.tool-card-upcoming .tool-card-thumb{opacity:.86}
+@media(max-width:760px){.tool-card-thumb{width:72px;height:54px}}
+@media(prefers-reduced-motion:reduce){.tool-card-thumb{transition:none}}
