@@ -829,7 +829,7 @@ static DWORD WINAPI discovery_thread(LPVOID unused)
 
         FD_ZERO(&read_set);
         FD_SET(g_discovery_socket, &read_set);
-        timeout.tv_sec = 2;
+        timeout.tv_sec = 10;
         timeout.tv_usec = 0;
         ready = select(0, &read_set, NULL, NULL, &timeout);
         if (ready <= 0)
@@ -1052,6 +1052,7 @@ static void show_from_tray(void)
 {
     ShowWindow(g_window, SW_SHOW);
     ShowWindow(g_window, SW_RESTORE);
+    SetTimer(g_window, TIMER_UI, 250, NULL);
     SetForegroundWindow(g_window);
 }
 
@@ -1296,6 +1297,11 @@ static void connect_to_peer_from_edit(void)
 
 static void minimize_to_tray(void)
 {
+    /*
+     * The UI animation, meter decay and diagnostics timer do no useful work
+     * while the main window is hidden in the notification area.
+     */
+    KillTimer(g_window, TIMER_UI);
     add_tray_icon();
     ShowWindow(g_window, SW_HIDE);
 }
@@ -1350,7 +1356,6 @@ static LRESULT CALLBACK main_proc(HWND window, UINT message,
     switch (message) {
     case WM_CREATE:
         create_ui(window);
-        SetTimer(window, TIMER_UI, 100, NULL);
         g_discovery_thread = CreateThread(NULL, 0, discovery_thread, NULL, 0, NULL);
         return 0;
 
@@ -1448,7 +1453,12 @@ static LRESULT CALLBACK main_proc(HWND window, UINT message,
     case WM_TIMER:
         if (wparam == TIMER_UI) {
             LONG level;
-            if (g_wave_window && IsWindowVisible(window))
+
+            /* Ignore any timer message already queued before the window was hidden. */
+            if (!IsWindowVisible(window))
+                return 0;
+
+            if (g_wave_window)
                 InvalidateRect(g_wave_window, NULL, FALSE);
 
             level = InterlockedCompareExchange(&g_wave_level, 0, 0);
@@ -1611,6 +1621,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous,
         minimize_to_tray();
     else {
         ShowWindow(g_window, show_command);
+        SetTimer(g_window, TIMER_UI, 250, NULL);
         UpdateWindow(g_window);
     }
 
