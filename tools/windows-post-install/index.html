@@ -271,6 +271,10 @@
           <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 8 8-5 8 5v8l-8 5-8-5z"/><path d="m4 8 8 5 8-5M12 13v8"/><path d="m9 6 8 5"/></svg></span><div><h3>OBS Studio</h3><span class="sub">Recording and livestreaming</span></div></div><button class="copy-btn" data-copy="winget install -e --id OBSProject.OBSStudio">Copy <span>↗</span></button></div>
           <pre>winget install -e --id OBSProject.OBSStudio</pre>
         </article>
+        <article class="card">
+          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M3 9h18M8 19v2m8-2v2M10 14l2-2 2 2m-2-2v4"/></svg></span><div><h3>Microsoft Edge WebView2 Runtime</h3><span class="sub">Web content runtime used by Windows apps</span></div></div><button class="copy-btn" data-copy="winget install -e --id Microsoft.EdgeWebView2Runtime">Copy <span>↗</span></button></div>
+          <pre>winget install -e --id Microsoft.EdgeWebView2Runtime</pre>
+        </article>
         <article class="card full">
           <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4M8 9h8M8 12h5"/></svg></span><div><h3>Install all listed apps</h3><span class="sub">Run the commands one after another in Terminal or PowerShell</span></div></div><button class="copy-btn" data-copy-group="apps">Copy all <span>↗</span></button></div>
           <pre id="appsCombined"></pre>
@@ -290,7 +294,8 @@
       'winget install -e --id Discord.Discord',
       'winget install -e --id Elgato.StreamDeck',
       'winget install -e --id EpicGames.EpicGamesLauncher',
-      'winget install -e --id OBSProject.OBSStudio'
+      'winget install -e --id OBSProject.OBSStudio',
+      'winget install -e --id Microsoft.EdgeWebView2Runtime'
     ];
     const searchPowerShell = [
       'Stop-Service -Name "WSearch" -Force',
