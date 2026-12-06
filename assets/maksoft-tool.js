@@ -7,6 +7,7 @@
   const has = id => !!document.getElementById(id);
 
   if (has("productList")) tool = "stock";
+  else if (has("input") && has("result") && has("status") && document.querySelector(".table-wrap")) tool = "stock21";
   else if (has("inp-title") && document.querySelector(".wrap")) tool = "event";
   else if (has("excelTable")) tool = "akamai";
   else if (has("resultTable")) tool = "monthly";

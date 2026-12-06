@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Store 21 Stock Movement — Legacy</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fa;color:#222}
+.wrap{max-width:1200px;margin:28px auto;padding:20px}
+h1{margin:0 0 6px}
+p{color:#555}
+textarea{width:100%;min-height:360px;padding:14px;border:1px solid #cfd5dd;border-radius:8px;font:14px/1.5 Consolas,monospace;resize:vertical}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:7px;padding:10px 16px;cursor:pointer;font-weight:600}
+.primary{background:#2563eb;color:#fff}
+.secondary{background:#e5e7eb;color:#111}
+.translate{background:#16a34a;color:#fff}
+.status{margin:10px 0;font-size:14px;color:#555}
+.table-wrap{overflow:auto;background:#fff;border:1px solid #ddd;border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{border:1px solid #d9dde3;padding:9px 12px;text-align:left}
+th{background:#eef2f7;font-weight:700}
+td[contenteditable="true"]{background:#fff}
+.note{font-size:13px;color:#666;margin-top:8px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/maksoft-tool.css?v=7">
+<style id="mk-stock21-common">
+.mk-stock21-back{position:fixed!important;left:16px;top:14px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 13px;border:1px solid #dce2eb;border-radius:999px;background:rgba(255,255,255,.96);color:#263243!important;text-decoration:none!important;font:700 12px/1 Inter,"Segoe UI",Arial,sans-serif;box-shadow:0 5px 18px rgba(27,39,58,.12)}
+.mk-stock21-back:hover{background:#eaf2fd;color:#155fb5!important}
+.mk-stock21-footer{max-width:1200px;margin:25px auto 16px;padding:15px 10px 4px;border-top:1px solid #e5e8ee;text-align:center;color:#8b95a4;font:11px/1.6 "DM Sans",Arial,sans-serif}
+.mk-stock21-credit{font-weight:750;color:#475569}
+.mk-stock21-footer-actions{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap}
+.mk-stock21-footer button{appearance:none;border:0;background:transparent;color:#2874b9;padding:0;margin:0;font:700 11px/1.5 Inter,Arial,sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mk-stock21-version{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px auto 0}
+.mk-stock21-version-label{font-size:9px;font-weight:800;letter-spacing:.12em;color:#9aa3b2;margin-right:2px}
+.mk-stock21-version a,.mk-stock21-version a:visited{display:inline-flex;align-items:center;justify-content:center;min-height:23px;padding:4px 10px;border:1px solid #e5e9ef;border-radius:999px;background:#fff;color:#667085!important;text-decoration:none!important;font:700 10px/1 Inter,Arial,sans-serif}
+.mk-stock21-version a:hover{background:#f1f4f8;color:#253247!important}
+.mk-stock21-version a.is-active{background:#263244;border-color:#263244;color:#fff!important}
+.mk-stock21-modal{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.64)}
+.mk-stock21-modal[hidden]{display:none!important}
+.mk-stock21-modal-card{width:min(100%,620px);max-height:min(82vh,740px);overflow:auto;border:1px solid #dce2eb;border-radius:16px;padding:22px;background:#fff;color:#263243;box-shadow:0 24px 70px rgba(24,36,54,.22);font:13px/1.65 "DM Sans",Arial,sans-serif;text-align:left}
+.mk-stock21-modal-card h2{margin:0;color:#202c3b;font:800 20px/1.3 Manrope,"DM Sans",Arial,sans-serif}
+.mk-stock21-modal-card h3{margin:16px 0 5px;color:#344257;font-size:14px}
+.mk-stock21-modal-card p,.mk-stock21-modal-card li{color:#5c6879}
+.mk-stock21-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mk-stock21-close{border:1px solid #d8dfe8!important;border-radius:9px!important;background:#f0f3f7!important;color:#263243!important;padding:5px 10px!important;font-size:19px!important}
+@media(max-width:650px){.mk-stock21-back{left:10px;top:10px}.mk-stock21-footer{margin-top:18px}}
+</style>
+</head>
+<body>
+<a class="html-tools-hub-link mk-stock21-back" href="../../index.html" title="Back to Maksoft" aria-label="Back to Maksoft"><span aria-hidden="true">←</span><span>Maksoft</span></a>
+
+<div class="wrap">
+<h1>Store 21 Stock Movement</h1>
+<p>Paste the WhatsApp message. The tool finds every transfer involving <b>21</b>. First number = <b>Out</b>, second number = <b>In</b>.</p>
+
+<textarea id="input" placeholder="Paste WhatsApp message here..."></textarea>
+
+<div class="controls">
+<button class="primary" onclick="processText()">Generate Table</button>
+<button class="translate" onclick="toggleChinese()">中文 / Chinese</button>
+<button class="secondary" onclick="copyTable()">Copy Table (No Header)</button>
+<button class="secondary" onclick="clearAll()">Clear</button>
+</div>
+
+<div id="status" class="status"></div>
+
+<div class="table-wrap">
+<table id="result">
+<thead>
+<tr><th>Date</th><th>Out</th><th>Item</th><th>Qty</th><th>In</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="note">
+Out/In are shown as STORE (example: 76 STORE). Copying excludes the header row.
+Chinese translation is built in for the common stock items in your WhatsApp list.
+</div>
+</div>
+
+<script>
+const DATE_RE=/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/;
+const TRANSFER_RE=/^(\d+)\s*-\s*(\d+)$/;
+const units="bottle|btl|botol|ctn|carton|cartons|pack|packs|packet|packets|pcs|piece|pieces|pkt|tub|ton|g|kg|litre|litres|ltr|l";
+
+/* Common item translations from the supplied stock list. */
+const zhMap = {
+  "bbq sauce":"烧烤酱",
+  "single cup ta plastic bag":"单杯外带塑料袋",
+  "single cup t/a bag":"单杯外带袋",
+  "medium cup":"中杯",
+  "tropicana twister":"Tropicana Twister",
+  "shrimps fillet":"虾柳",
+  "chicken popiah":"鸡肉薄饼",
+  "16a cup":"16A杯",
+  "lettuce":"生菜",
+  "oit":"食用油",
+  "cooking oil":"食用油",
+  "wedges":"薯角",
+  "nugget":"鸡块",
+  "lemon tea":"柠檬茶",
+  "pepsi":"百事可乐",
+  "m.dew":"激浪",
+  "mountain dew":"激浪",
+  "l.tea":"柠檬茶",
+  "spicy marinade":"辣味腌料",
+  "chili sauce":"辣椒酱",
+  "big pouch chili sauce":"大袋辣椒酱",
+  "single cup bag":"单杯袋",
+  "no 12 take away paper bag":"12号外带纸袋",
+  "chili powder":"辣椒粉",
+  "whole chicken":"整鸡",
+  "shoestring fries":"细薯条",
+  "onion ring":"洋葱圈",
+  "hash brown":"薯饼",
+  "pepsi bib":"百事可乐BIB",
+  "no. 4 ta paper bag":"4号外带纸袋",
+  "no 4 ta paper bag":"4号外带纸袋",
+  "beef burger":"牛肉汉堡"
+};
+
+let rows=[];
+let chineseMode=false;
+
+function stripWhatsAppFormatting(s){
+  return s.replace(/[*_~`]/g,"").trim();
+}
+
+function formatDate(line){
+  line=stripWhatsAppFormatting(line);
+  const m=line.match(DATE_RE);
+  if(!m)return null;
+  let d=+m[1],mo=+m[2],y=+m[3];
+  if(y<100)y+=2000;
+  if(mo<1||mo>12||d<1||d>31)return null;
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  return String(d).padStart(2,"0")+"-"+months[mo-1];
+}
+
+function parseItemQty(line){
+  line=stripWhatsAppFormatting(line).replace(/^[-•]\s*/,"");
+  if(!line)return null;
+
+  const p1=new RegExp("\\s*-\\s*(\\d+(?:\\.\\d+)?\\s*(?:"+units+"))\\s*$","i");
+  const p2=new RegExp("\\s+(\\d+(?:\\.\\d+)?\\s*(?:"+units+"))\\s*$","i");
+
+  for(const re of [p1,p2]){
+    const m=line.match(re);
+    if(m){
+      return {
+        item:line.slice(0,m.index).replace(/\s*-\s*$/,"").trim(),
+        qty:m[1].trim()
+      };
+    }
+  }
+  return null;
+}
+
+function addRow(date,out,item,qty,incoming){
+  if(!date)return;
+  rows.push({
+    date,
+    out:out+" STORE",
+    item,
+    qty,
+    incoming:incoming+" STORE"
+  });
+}
+
+function processText(){
+  rows=[];
+  const input=stripWhatsAppFormatting(document.getElementById("input").value);
+  const lines=input.split(/\r?\n/);
+  let currentDate=null;
+  let currentTransfer=null;
+
+  for(let rawLine of lines){
+    let line=stripWhatsAppFormatting(rawLine);
+    if(!line)continue;
+
+    const dateAtStart=line.match(/^(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})(?:\s+|$)/);
+    if(dateAtStart){
+      currentDate=formatDate(dateAtStart[1]);
+      currentTransfer=null;
+      line=line.slice(dateAtStart[0].length).trim();
+      if(!line)continue;
+    }else{
+      const wholeDate=formatDate(line);
+      if(wholeDate){
+        currentDate=wholeDate;
+        currentTransfer=null;
+        continue;
+      }
+    }
+
+    const matches=[...line.matchAll(/(\d+)\s*-\s*(\d+)/g)];
+
+    if(matches.length){
+      for(let mi=0;mi<matches.length;mi++){
+        const m=matches[mi];
+        const out=m[1], incoming=m[2];
+        const start=m.index+m[0].length;
+        const end=(mi+1<matches.length)?matches[mi+1].index:line.length;
+        const itemText=line.slice(start,end).trim();
+
+        currentTransfer=(out==="21"||incoming==="21")?{out,incoming}:null;
+
+        if(currentTransfer && currentDate && itemText){
+          const itemMatches=[];
+          const qre=new RegExp("(.+?)(?:\\s*-\\s*|\\s+)(\\d+(?:\\.\\d+)?\\s*(?:"+units+"))(?=\\s+.+?(?:\\s*-\\s*|\\s+)\\d+(?:\\.\\d+)?\\s*(?:"+units+")\\s*$|$)","ig");
+          let qm;
+          while((qm=qre.exec(itemText))!==null){
+            itemMatches.push({
+              item:qm[1].trim().replace(/[-\s]+$/,""),
+              qty:qm[2].trim()
+            });
+          }
+
+          if(itemMatches.length){
+            itemMatches.forEach(x=>addRow(currentDate,out,x.item,x.qty,incoming));
+          }else{
+            const parsed=parseItemQty(itemText);
+            if(parsed)addRow(currentDate,out,parsed.item,parsed.qty,incoming);
+          }
+        }
+      }
+      continue;
+    }
+
+    if(currentTransfer && currentDate){
+      const parsed=parseItemQty(line);
+      if(parsed)addRow(currentDate,currentTransfer.out,parsed.item,parsed.qty,currentTransfer.incoming);
+    }
+  }
+
+  render();
+  document.getElementById("status").textContent=rows.length
+    ? `Found ${rows.length} item row(s) involving store 21.`
+    : "No transfers involving 21 found.";
+}
+
+function translateItem(item){
+  const clean=stripWhatsAppFormatting(item).toLowerCase().replace(/\s+/g," ");
+  return zhMap[clean] || item;
+}
+
+function render(){
+  const tbody=document.querySelector("#result tbody");
+  tbody.innerHTML="";
+  rows.forEach((r,i)=>{
+    const tr=document.createElement("tr");
+
+    const values=[
+      r.date,
+      r.out,
+      chineseMode?translateItem(r.item):r.item,
+      r.qty,
+      r.incoming
+    ];
+
+    values.forEach((v),j=>{
+      const td=document.createElement("td");
+      td.textContent=v;
+      if(j===2)td.contentEditable="true";
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function toggleChinese(){
+  if(!rows.length){
+    document.getElementById("status").textContent="Generate the table first.";
+    return;
+  }
+  chineseMode=!chineseMode;
+  render();
+  document.getElementById("status").textContent=chineseMode
+    ? "Item names switched to Chinese where available."
+    : "Item names switched back to English.";
+}
+
+async function copyTable(){
+  const bodyRows=[...document.querySelectorAll("#result tbody tr")];
+  if(!bodyRows.length){
+    document.getElementById("status").textContent="Nothing to copy.";
+    return;
+  }
+
+  // Deliberately excludes the header row.
+  const text=bodyRows.map(tr=>
+    [...tr.children].map(td=>td.innerText.trim()).join("\t")
+  ).join("\n");
+
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+
+  document.getElementById("status").textContent="Copied without headers. Paste directly into Excel.";
+}
+
+function clearAll(){
+  document.getElementById("input").value="";
+  rows=[];
+  chineseMode=false;
+  document.querySelector("#result tbody").innerHTML="";
+  document.getElementById("status").textContent="";
+}
+</script>
+<script src="../../assets/maksoft-tool.js?v=4"></script>
+<footer class="mk-stock21-footer">
+  <div class="mk-stock21-credit">Created by Mahendran Selvaraj</div>
+  <div class="mk-stock21-footer-actions">
+    <button type="button" id="mkStock21OpenInfo">Info</button>
+    <span aria-hidden="true">·</span>
+    <span>Version 1.0</span>
+    <span aria-hidden="true">·</span>
+    <button type="button" id="mkStock21OpenPatch">Patch Notes</button>
+  </div>
+  <nav class="mk-stock21-version" aria-label="Choose Store 21 Stock Movement version">
+    <span class="mk-stock21-version-label">VERSION</span>
+    <a href="legacy.html" data-version="legacy" class="is-active" aria-current="page">Legacy</a>
+    <a href="index.html" data-version="enhanced">Enhanced</a>
+  </nav>
+</footer>
+<div class="mk-stock21-modal" id="mkStock21Info" hidden>
+  <section class="mk-stock21-modal-card" role="dialog" aria-modal="true" aria-labelledby="mkStock21InfoTitle">
+    <div class="mk-stock21-modal-head"><h2 id="mkStock21InfoTitle">Store 21 Stock Movement — How to Use</h2><button class="mk-stock21-close" type="button" data-close aria-label="Close">×</button></div>
+    <h3>Generate the movement table</h3>
+    <ul>
+      <li>Paste the WhatsApp stock movement message into the text area.</li>
+      <li>The tool keeps transfers where either the Out store or In store is 21.</li>
+      <li>The first store number is shown as Out and the second as In.</li>
+      <li>Dates can be written with slash or hyphen separators.</li>
+    </ul>
+    <h3>Review and copy</h3>
+    <ul>
+      <li>Select Generate Table to parse the message.</li>
+      <li>Use 中文 / Chinese to translate recognised common item names.</li>
+      <li>Item cells can be edited directly in the results table.</li>
+      <li>Copy Table (No Header) copies the result rows as tab-separated text for Excel.</li>
+      <li>Select Clear to reset the input and results.</li>
+    </ul>
+  </section>
+</div>
+<div class="mk-stock21-modal" id="mkStock21Patch" hidden>
+  <section class="mk-stock21-modal-card" role="dialog" aria-modal="true" aria-labelledby="mkStock21PatchTitle">
+    <div class="mk-stock21-modal-head"><h2 id="mkStock21PatchTitle">Patch Notes</h2><button class="mk-stock21-close" type="button" data-close aria-label="Close">×</button></div>
+    <h3>Version 1.0 — Maksoft release</h3>
+    <p>Added the supplied Store 21 Stock Movement HTML tool to Maksoft. The WhatsApp parsing, Store 21 transfer filter, item translation map, editable item cells and header-free copy behaviour are retained.</p>
+  </section>
+</div>
+<script id="mk-stock21-modal-script">
+(function(){
+  const info=document.getElementById("mkStock21Info"),patch=document.getElementById("mkStock21Patch");
+  const infoButton=document.getElementById("mkStock21OpenInfo"),patchButton=document.getElementById("mkStock21OpenPatch");
+  if(!info||!patch||!infoButton||!patchButton)return;
+  const open=m=>{m.hidden=false;document.body.classList.add("mk-stock21-modal-open");};
+  const close=m=>{m.hidden=true;document.body.classList.remove("mk-stock21-modal-open");};
+  infoButton.addEventListener("click",()=>open(info));
+  patchButton.addEventListener("click",()=>open(patch));
+  [info,patch].forEach(m=>m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-close]"))close(m);}));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!info.hidden)close(info);if(!patch.hidden)close(patch);}});
+})();
+</script>
+
+</body>
+</html>
