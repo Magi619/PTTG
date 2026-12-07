@@ -358,7 +358,7 @@
       const base = appCards.filter(card => card.querySelector('.app-select input')?.checked).map(card => card.dataset.appCommand);
       const custom = customAppCommands.filter(item => item.selected).map(item => item.command);
       const commands = base.concat(custom);
-      document.getElementById('appsCombined').textContent = commands.join('\\n') || '# No apps selected';
+      document.getElementById('appsCombined').textContent = commands.join('\n') || '# No apps selected';
       document.getElementById('appSelectionCount').textContent = commands.length + ' app' + (commands.length === 1 ? '' : 's') + ' selected';
       return commands;
     }
@@ -429,12 +429,12 @@
     document.querySelectorAll('[data-copy-group]').forEach(button => {
       button.addEventListener('click', () => {
         const group = button.dataset.copyGroup;
-        const value = group === 'apps' ? appCommands.join('\n') : searchPowerShell;
+        const value = group === 'apps' ? updateSelectedApps().join('\n') : searchPowerShell;
         copyText(value, group === 'apps' ? 'All app commands copied' : 'PowerShell commands copied');
       });
     });
-    document.getElementById('copyAll').addEventListener('click', () => copyText(windowsCommands + '\n' + appCommands.join('\n'), 'All setup commands copied'));
-    document.getElementById('copyApps').addEventListener('click', () => copyText(appCommands.join('\n'), 'All app commands copied'));
+    document.getElementById('copyAll').addEventListener('click', () => copyText(windowsCommands + '\n' + updateSelectedApps().join('\n'), 'All setup commands copied'));
+    document.getElementById('copyApps').addEventListener('click', () => copyText(updateSelectedApps().join('\n'), 'Selected app commands copied'));
     document.getElementById('copyWindows').addEventListener('click', () => copyText(windowsCommands, 'Windows tweaks copied'));
     document.getElementById('copyAudioDevices').addEventListener('click', () => copyText(audioDeviceSetupCommand, 'Audio device setup command copied'));
   </script>
