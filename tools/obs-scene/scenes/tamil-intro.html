@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10131a"><title>Tamil Gaming Intro — PTTG OBS Scene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800;900&family=Manrope:wght@500;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#ffd36a;--red:#ff4c45;--ink:#10131a;--white:#fff}
+*{box-sizing:border-box}html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0;overflow:hidden}
+body{font-family:'DM Sans',sans-serif;background:transparent;color:#fff}
+body.fullscreen{background:radial-gradient(ellipse at 50% 45%,#293448 0,#111722 55%,#090c12 100%)}
+.stage{position:relative;width:100%;height:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,64px);overflow:hidden;text-align:center}
+.content{position:relative;z-index:2;width:min(100%,1100px);margin:auto}
+.kicker{font-size:clamp(9px,1.3vw,15px);font-weight:900;letter-spacing:.28em;color:#d5deeb;text-transform:uppercase}
+h1{margin:clamp(12px,2.5vh,28px) 0;font:900 clamp(42px,10vw,130px)/.98 Manrope,sans-serif;letter-spacing:-.065em;text-transform:uppercase;text-wrap:balance}
+.sub{font-size:clamp(12px,2.1vw,24px);font-weight:800;letter-spacing:.12em;color:#f1f4f8;text-wrap:balance}
+.note{margin-top:clamp(18px,4vh,40px);font-size:clamp(9px,1.3vw,14px);font-weight:800;letter-spacing:.18em;color:#b9c3d2}
+.brand{font:clamp(25px,6vw,66px) Pacifico,cursive;letter-spacing:0;background:linear-gradient(100deg,#ff443e,#ff9a45,#ffe17a);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 10px 35px #ff703b25}
+.glow{filter:drop-shadow(0 0 22px #ffb74a66)}
+.orb{position:absolute;width:36vw;aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.17;animation:drift 8s ease-in-out infinite alternate}
+.orb.one{background:#ff3e43;top:-15%;left:-10%}.orb.two{background:#ffb52e;bottom:-25%;right:-10%;animation-delay:-4s}
+@keyframes drift{to{transform:translate(9vw,6vh) scale(1.2)}}
+@keyframes pulse{50%{opacity:.55;transform:scale(.98)}}
+@keyframes bounce{50%{transform:translateY(-16px) rotate(-2deg)}}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.25}}
+@keyframes shine{to{background-position:220% center}}
+@keyframes rise{from{transform:translateY(30px) scale(.7);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes confetti{0%{transform:translateY(-12vh) rotate(0);opacity:0}12%{opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes wave{50%{transform:rotate(8deg) translateY(-8px)}}
+@keyframes scan{to{background-position:0 100%}}
+body.intro .stage:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#ffcc5a14 50%,transparent 80%);background-size:220% 100%;animation:shine 5s linear infinite}
+body.intro h1{font-size:clamp(30px,7.4vw,90px);line-height:1.2}
+body.intro .sub{color:var(--gold);animation:pulse 1.7s ease-in-out infinite}
+body.rage .stage{background:radial-gradient(circle,#481d25aa,transparent 65%)}
+body.rage h1{color:#ff594f;text-shadow:0 5px 0 #7b1c27,0 0 35px #ff413f88;animation:shake .65s linear infinite}
+body.rage .kicker{color:#ffcf62}
+body.rage .note{padding:12px 18px;border:1px solid #ff665766;border-radius:999px;display:inline-block;background:#5b172b66}
+body.victory .stage{background:radial-gradient(circle at 50% 50%,#68501e88,transparent 65%)}
+body.victory h1{color:#ffe17a;text-shadow:0 0 35px #ffc64c88;animation:rise .9s ease-out both}
+body.victory .sub{color:#c9f5a0}
+body.defeat .stage{background:radial-gradient(circle,#571c2a77,transparent 65%)}
+body.defeat h1{color:#ff535d;text-shadow:0 0 30px #ff1e3d77;animation:flicker 3s steps(1) infinite}
+body.defeat .sub{color:#cbd2dc}
+body.afk .stage{background:radial-gradient(ellipse at center,#27334b99,transparent 70%)}
+body.afk .character{font-size:clamp(65px,14vw,150px);display:block;margin-bottom:14px;animation:bounce 2.2s ease-in-out infinite}
+body.afk h1{color:#c6e2ff}
+body.afk .sub{color:#a7e36b}
+body.chatting .stage{padding:clamp(12px,3vw,40px);text-align:left}
+.chat-layout{width:min(1200px,100%);height:min(86vh,760px);display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.8fr);gap:clamp(12px,2vw,24px);margin:auto}
+.chat-main,.chat-panel{border:1px solid #ffffff28;border-radius:22px;background:#101722d9;backdrop-filter:blur(12px);padding:clamp(18px,3vw,38px);min-width:0}
+.chat-main{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.chat-main h1{font-size:clamp(34px,6vw,78px)}
+.chat-panel{display:flex;flex-direction:column;justify-content:center;text-align:center;border-color:#ffb84b55}
+.chat-panel strong{font-size:clamp(14px,2vw,21px);color:#ffcf70}
+.chat-panel p{font-size:clamp(11px,1.3vw,14px);line-height:1.7;color:#c3ccda}
+.chat-icon{font-size:clamp(40px,6vw,70px);margin-bottom:20px}
+body.highlights .stage{background:radial-gradient(circle at 50% 50%,#273d56aa,transparent 70%)}
+body.highlights h1{background:linear-gradient(90deg,#fff,#ffcf66,#fff);background-size:200%;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 4s linear infinite}
+.highlight-cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:clamp(18px,3vh,32px)}
+.highlight-cards span{padding:11px 15px;border:1px solid #ffffff32;border-radius:12px;background:#ffffff0c;font-size:clamp(9px,1.2vw,13px);font-weight:800}
+body.raid .stage{background:radial-gradient(circle at center,#513c1e99,transparent 68%)}
+body.raid h1{color:#ffcf68;text-shadow:0 0 35px #ffb52e88;animation:bounce 1.8s ease-in-out infinite}
+body.raid .sub{color:#bff28b}
+.raid-burst{font-size:clamp(45px,9vw,100px);animation:spin 12s linear infinite}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-15%;width:8px;height:15px;border-radius:2px;background:var(--c);left:var(--x);animation:confetti var(--d) linear var(--delay) infinite}
+.progress{height:4px;width:min(400px,65vw);margin:28px auto 0;border-radius:99px;background:#ffffff25;overflow:hidden}
+.progress:after{content:"";display:block;height:100%;width:35%;border-radius:inherit;background:linear-gradient(90deg,#ff5548,#ffda70);animation:shine 3s linear infinite}
+@media(max-width:650px){.chat-layout{height:92vh;grid-template-columns:1fr;grid-template-rows:1fr auto}.chat-main,.chat-panel{border-radius:16px;padding:18px}.chat-panel{min-height:125px}.chat-panel p{margin:8px 0 0}}
+@media(orientation:portrait){.content{width:100%}.kicker{letter-spacing:.18em}body.intro h1{font-size:clamp(28px,8vw,64px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="intro ">
+<div class="stage"><div class="orb one"></div><div class="orb two"></div>
+<div class="confetti" id="confetti"></div>
+<main class="content">
+
+
+<div class="kicker">WELCOME TO</div>
+
+<h1>PART TIME TAMIL GAMING</h1><div class="sub">STREAM STARTING SOON</div>
+
+<div class="note">GET READY • GAME ON</div>
+
+</main>
+</div>
+<script>
+(()=>{const host=document.getElementById('confetti');if(!host)return;const colors=['#ff5b4d','#ffd36a','#a7e36b','#ffffff','#73b9ff'];for(let i=0;i<34;i++){const p=document.createElement('i');p.style.setProperty('--x',(Math.random()*100)+'%');p.style.setProperty('--d',(4+Math.random()*5)+'s');p.style.setProperty('--delay',(-Math.random()*8)+'s');p.style.setProperty('--c',colors[i%colors.length]);host.appendChild(p)}})();
+</script></body></html>
