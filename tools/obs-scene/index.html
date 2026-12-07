@@ -53,6 +53,31 @@
     .footer{display:flex;justify-content:space-between;gap:15px;margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:#748092;font-size:10px}
     @media(max-width:980px){.scene-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:620px){.shell{width:min(100% - 30px,520px);padding-top:83px}.hero{align-items:flex-start;flex-direction:column;margin-bottom:25px}.scene-count{align-self:flex-start;display:flex;align-items:center;gap:10px;text-align:left;padding:8px 12px}.scene-count strong{font-size:19px}.scene-grid{grid-template-columns:1fr;gap:13px}.scene-info p{min-height:0}.footer{flex-direction:column}.hub-link{left:12px;top:12px}}
+
+    .resolution-panel{margin:0 0 30px;padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#171e29,#11161e);box-shadow:0 14px 38px #0002}
+    .resolution-panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+    .resolution-panel-head h2{margin:8px 0 5px;font:800 19px Manrope,sans-serif;letter-spacing:-.03em}
+    .resolution-panel-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+    .resolution-hint{flex:0 0 auto;padding:7px 10px;border:1px solid #a7e36b35;border-radius:999px;background:#a7e36b10;color:#c7ef9f;font-size:9px;font-weight:800;letter-spacing:.08em}
+    .resolution-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .resolution-group{min-width:0;padding:13px;border:1px solid #293443;border-radius:13px;background:#0d1219}
+    .resolution-group-title{margin-bottom:10px;color:#aab6c6;font-size:9px;font-weight:800;letter-spacing:.14em}
+    .resolution-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .resolution-option{min-width:0;padding:11px;border:1px solid #303b4a;border-radius:11px;background:#ffffff04}
+    .resolution-option strong{display:block;font-size:11px;font-weight:800}
+    .resolution-size{display:block;margin-top:4px;color:#d6deea;font:700 14px Manrope,sans-serif;letter-spacing:-.02em}
+    .resolution-copy-actions{display:flex;gap:6px;margin-top:10px}
+    .copy-value,.copy-scene-link{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:0 9px;border:1px solid #394657;border-radius:8px;background:#202936;color:#dce5f0;font:700 10px "DM Sans",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+    .copy-value{flex:1 1 0;white-space:nowrap}
+    .copy-value:hover,.copy-scene-link:hover{border-color:#71839a;background:#2a3748}
+    .copy-scene-link{padding:0 12px}
+    .copy-toast{position:fixed;z-index:50;left:50%;bottom:22px;max-width:calc(100% - 30px);padding:11px 15px;border:1px solid #526444;border-radius:11px;background:#18221a;color:#d8f6bd;font-size:11px;font-weight:700;box-shadow:0 12px 34px #0008;opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .18s,transform .18s}
+    .copy-toast.show{opacity:1;transform:translate(-50%,0)}
+    .copy-toast.error{border-color:#794c4c;background:#281818;color:#ffc4c4}
+    .scene-actions{flex-wrap:wrap}
+    @media(max-width:760px){.resolution-panel{padding:15px}.resolution-panel-head{align-items:flex-start;flex-direction:column}.resolution-groups{grid-template-columns:1fr}.resolution-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:380px){.resolution-options{grid-template-columns:1fr}.resolution-copy-actions{gap:8px}}
+
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -68,6 +93,57 @@
       <div class="scene-count"><strong id="sceneCount">1</strong><span>SCENES</span></div>
     </header>
 
+    <section class="resolution-panel" aria-labelledby="resolutionHeading">
+      <div class="resolution-panel-head">
+        <div>
+          <div class="eyebrow">OBS BROWSER SOURCE SETUP</div>
+          <h2 id="resolutionHeading">Resolution presets</h2>
+          <p>Copy the width and height separately, then paste them into the OBS Browser Source properties.</p>
+        </div>
+        <span class="resolution-hint">4 QUICK PRESETS</span>
+      </div>
+      <div class="resolution-groups">
+        <div class="resolution-group">
+          <div class="resolution-group-title">LANDSCAPE</div>
+          <div class="resolution-options">
+            <div class="resolution-option">
+              <strong>2K · QHD</strong><span class="resolution-size">2560 × 1440</span>
+              <div class="resolution-copy-actions">
+                <button class="copy-value" type="button" data-copy-value="2560" data-copy-label="Width 2560">Copy width</button>
+                <button class="copy-value" type="button" data-copy-value="1440" data-copy-label="Height 1440">Copy height</button>
+              </div>
+            </div>
+            <div class="resolution-option">
+              <strong>1080p · FHD</strong><span class="resolution-size">1920 × 1080</span>
+              <div class="resolution-copy-actions">
+                <button class="copy-value" type="button" data-copy-value="1920" data-copy-label="Width 1920">Copy width</button>
+                <button class="copy-value" type="button" data-copy-value="1080" data-copy-label="Height 1080">Copy height</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="resolution-group">
+          <div class="resolution-group-title">PORTRAIT / VERTICAL</div>
+          <div class="resolution-options">
+            <div class="resolution-option">
+              <strong>2K · QHD</strong><span class="resolution-size">1440 × 2560</span>
+              <div class="resolution-copy-actions">
+                <button class="copy-value" type="button" data-copy-value="1440" data-copy-label="Width 1440">Copy width</button>
+                <button class="copy-value" type="button" data-copy-value="2560" data-copy-label="Height 2560">Copy height</button>
+              </div>
+            </div>
+            <div class="resolution-option">
+              <strong>1080p · FHD</strong><span class="resolution-size">1080 × 1920</span>
+              <div class="resolution-copy-actions">
+                <button class="copy-value" type="button" data-copy-value="1080" data-copy-label="Width 1080">Copy width</button>
+                <button class="copy-value" type="button" data-copy-value="1920" data-copy-label="Height 1920">Copy height</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="section-head">
       <div><h2>Available scenes</h2><p>Select a scene to open its standalone transparent page.</p></div>
     </div>
@@ -80,6 +156,8 @@
 
     <footer class="footer"><span>MAKSOFT · OBS SCENE LIBRARY</span><span>Transparent browser-source overlays · Responsive layout</span></footer>
   </main>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
 
   <script>
     // Add future scenes here. Keep each scene HTML file inside the scenes/ folder.
@@ -95,6 +173,47 @@
 
     const grid = document.getElementById('obsSceneGrid');
     document.getElementById('sceneCount').textContent = SCENES.length;
+    const copyToast = document.getElementById('copyToast');
+    let copyToastTimer;
+
+    function showCopyToast(message, isError = false) {
+      copyToast.textContent = message;
+      copyToast.classList.toggle('error', isError);
+      copyToast.classList.add('show');
+      window.clearTimeout(copyToastTimer);
+      copyToastTimer = window.setTimeout(() => copyToast.classList.remove('show'), 2400);
+    }
+
+    async function copyText(value) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+        return;
+      }
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      field.style.pointerEvents = 'none';
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Clipboard copy is not available');
+    }
+
+    document.addEventListener('click', async event => {
+      const button = event.target.closest('[data-copy-value], [data-copy-url]');
+      if (!button) return;
+      const value = button.dataset.copyValue || button.dataset.copyUrl;
+      const label = button.dataset.copyLabel || 'OBS scene link';
+      try {
+        await copyText(value);
+        showCopyToast(label + ' copied. Paste it into OBS.');
+      } catch (error) {
+        showCopyToast('Could not copy. Please copy it manually.', true);
+      }
+    });
 
     SCENES.forEach(scene => {
       const card = document.createElement('article');
@@ -157,7 +276,13 @@
       const format = document.createElement('span');
       format.className = 'scene-format';
       format.textContent = scene.format;
-      actions.append(open, format);
+      const copyLink = document.createElement('button');
+      copyLink.className = 'copy-scene-link';
+      copyLink.type = 'button';
+      copyLink.dataset.copyUrl = new URL(scene.file, window.location.href).href;
+      copyLink.dataset.copyLabel = 'OBS scene link';
+      copyLink.textContent = 'Copy OBS link';
+      actions.append(open, copyLink, format);
       info.append(meta, title, description, actions);
       card.append(preview, info);
       grid.appendChild(card);
