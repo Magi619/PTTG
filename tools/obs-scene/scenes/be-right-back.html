@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="transparent">
+<title>Be Right Back — OBS Browser Source</title>
+<style>
+  html,body{width:100%;height:100%;min-width:0;min-height:0;margin:0;padding:0;overflow:hidden;background:transparent}
+  body{position:relative}
+  canvas{display:block;width:100vw;height:100vh;background:transparent}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Animated Be Right Back overlay"></canvas>
+<script>
+(() => {
+  'use strict';
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  let W = 1, H = 1, dpr = 1;
+  let logoW = 0, logoH = 0;
+  let x = 0, y = 0;
+  let vx = 72, vy = 72;
+  let color = '#ff0';
+  let lastTime = 0;
+  let initialized = false;
+  const backOffset = 4;
+
+  function randBrightColor() {
+    const hue = Math.floor(Math.random() * 360);
+    return 'hsl(' + hue + ',100%,50%)';
+  }
+
+  function updateLogoSize() {
+    // Keep the original 2:1 logo proportion while fitting narrow/portrait screens.
+    logoH = Math.min(H * 0.2, W * 0.45);
+    logoW = logoH * 2;
+  }
+
+  function resizeCanvas() {
+    const oldW = W, oldH = H;
+    W = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
+    H = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(W * dpr));
+    canvas.height = Math.max(1, Math.round(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    updateLogoSize();
+
+    if (!initialized) {
+      x = Math.random() * Math.max(0, W - logoW);
+      y = Math.random() * Math.max(0, H - logoH);
+      initialized = true;
+    } else {
+      x = Math.max(0, Math.min(x * (W / Math.max(1, oldW)), W - logoW));
+      y = Math.max(0, Math.min(y * (H / Math.max(1, oldH)), H - logoH));
+    }
+  }
+
+  function drawSpacedText(text, centerX, centerY, spacing) {
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    let totalWidth = 0;
+    for (let i = 0; i < text.length; i++) {
+      totalWidth += ctx.measureText(text[i]).width;
+      if (i < text.length - 1) totalWidth += spacing;
+    }
+    let startX = centerX - totalWidth / 2;
+    for (let i = 0; i < text.length; i++) {
+      ctx.fillText(text[i], startX, centerY);
+      startX += ctx.measureText(text[i]).width + spacing;
+    }
+  }
+
+  function drawLogo(centerX, topY, fill, width, height) {
+    ctx.save();
+    ctx.fillStyle = fill;
+    const fontSize = Math.max(10, Math.floor(height * 0.4));
+    ctx.font = 'bold ' + fontSize + 'px Arial Black, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText('Be Right', centerX, topY);
+
+    const textHeight = fontSize;
+    const ovalY = topY + textHeight + height * 0.05;
+    const ovalW = width * 0.8;
+    const ovalH = height * 0.25;
+    ctx.beginPath();
+    ctx.ellipse(centerX, ovalY + ovalH / 2, ovalW / 2, ovalH / 2, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#000';
+    ctx.font = 'bold ' + Math.max(8, Math.floor(height * 0.18)) + 'px Arial Black, sans-serif';
+    drawSpacedText('BACK', centerX, ovalY + ovalH / 2 + backOffset, Math.max(1, Math.floor(height * 0.05)));
+    ctx.restore();
+  }
+
+  function update(deltaSeconds) {
+    x += vx * deltaSeconds;
+    y += vy * deltaSeconds;
+    let bounced = false;
+    const maxX = Math.max(0, W - logoW);
+    const maxY = Math.max(0, H - logoH);
+
+    if (x <= 0) { x = 0; vx = Math.abs(vx); bounced = true; }
+    if (x >= maxX) { x = maxX; vx = -Math.abs(vx); bounced = true; }
+    if (y <= 0) { y = 0; vy = Math.abs(vy); bounced = true; }
+    if (y >= maxY) { y = maxY; vy = -Math.abs(vy); bounced = true; }
+    if (bounced) color = randBrightColor();
+  }
+
+  function loop(now) {
+    const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.04) : 1 / 60;
+    lastTime = now;
+    ctx.clearRect(0, 0, W, H);
+    drawLogo(x + logoW / 2, y, color, logoW, logoH);
+    update(delta);
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+  resizeCanvas();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
