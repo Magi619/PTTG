@@ -96,6 +96,17 @@
     .copy-btn { display:inline-flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; background:rgba(255,255,255,.045); color:#d7deea; cursor:pointer; font-size:11px; font-weight:750; white-space:nowrap; }
     .copy-btn:hover { color:var(--accent); border-color:rgba(167,227,107,.4); }
     .copy-btn svg { width:14px; height:14px; }
+    .app-select{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap;cursor:pointer}
+    .app-select input{width:15px;height:15px;accent-color:var(--accent);cursor:pointer}
+    .app-card-skipped{opacity:.46}
+    .app-builder{margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.025)}
+    .app-builder-head{margin-bottom:11px}
+    .app-builder-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:9px}
+    .app-builder input{min-width:0;width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;outline:none;background:#090c11;color:var(--text);font:12px ui-monospace,monospace}
+    .app-builder input:focus{border-color:rgba(167,227,107,.55)}
+    .selection-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+    .selection-count{color:var(--muted);font-size:11px;margin-right:auto}
+    @media(max-width:720px){.app-builder-fields{grid-template-columns:1fr}}
     pre { margin:0; padding:12px 13px; overflow:auto; border-radius:12px; border:1px solid rgba(255,255,255,.06); background:#090c11; color:#c9d5e5; font:12px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space:pre-wrap; overflow-wrap:anywhere; }
     .full { grid-column:1/-1; }
     .command-group { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -246,6 +257,7 @@
         <div><div class="section-kicker">03 / Software</div><h2>Apps</h2></div>
         <div class="section-note">Install using Windows Package Manager (winget)</div>
       </div>
+      <div class="selection-actions"><span class="selection-count" id="appSelectionCount">8 apps selected</span><button class="secondary" type="button" id="selectAllApps">Select all</button><button class="secondary" type="button" id="clearAllApps">Clear all</button></div>
       <div class="grid">
         <article class="card">
           <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><div><h3>Microsoft PowerToys</h3><span class="sub">Windows productivity utilities</span></div></div><button class="copy-btn" data-copy="winget install --id Microsoft.PowerToys --source winget">Copy <span>↗</span></button></div>
@@ -284,6 +296,17 @@
           <pre id="appsCombined"></pre>
         </article>
       </div>
+      <div class="app-builder">
+        <div class="app-builder-head"><h3>Add your own app</h3><span class="sub">Enter a winget install command to add it to the combined list</span></div>
+        <div class="app-builder-fields">
+          <input id="customAppName" type="text" placeholder="App name (e.g. 7-Zip)" aria-label="App name">
+          <input id="customAppCommand" type="text" placeholder="winget install -e --id ..." aria-label="Winget install command">
+          <button class="primary" type="button" id="addCustomApp">＋ Add app</button>
+        </div>
+        <p class="hint">Uncheck any app to skip it. Added apps can also be unchecked or removed.</p>
+        <div class="resource-list" id="customAppList" style="margin-top:12px"></div>
+      </div>
+
     </section>
 
     <div class="footer"><span>MAKSOFT · WINDOWS POST-INSTALL SETUP</span><span>Keep this page and reuse it after a clean Windows install.</span></div>
@@ -314,7 +337,62 @@
       searchPowerShell,
       ''
     ].join('\n');
-    document.getElementById('appsCombined').textContent = appCommands.join('\n');
+    const appGrid = document.querySelector('#apps .grid');
+    const appCards = Array.from(appGrid.querySelectorAll(':scope > article.card:not(.full)'));
+    const customAppCommands = [];
+    appCards.forEach(card => {
+      const copyButton = card.querySelector('[data-copy]');
+      card.dataset.appCommand = copyButton?.dataset.copy || '';
+      const label = document.createElement('label');
+      label.className = 'app-select';
+      label.innerHTML = '<input type="checkbox" checked><span>Include</span>';
+      const checkbox = label.querySelector('input');
+      checkbox.setAttribute('aria-label', 'Include ' + (card.querySelector('h3')?.textContent || 'app'));
+      checkbox.addEventListener('change', () => {
+        card.classList.toggle('app-card-skipped', !checkbox.checked);
+        updateSelectedApps();
+      });
+      copyButton?.parentElement.insertBefore(label, copyButton);
+    });
+    function updateSelectedApps() {
+      const base = appCards.filter(card => card.querySelector('.app-select input')?.checked).map(card => card.dataset.appCommand);
+      const custom = customAppCommands.filter(item => item.selected).map(item => item.command);
+      const commands = base.concat(custom);
+      document.getElementById('appsCombined').textContent = commands.join('\\n') || '# No apps selected';
+      document.getElementById('appSelectionCount').textContent = commands.length + ' app' + (commands.length === 1 ? '' : 's') + ' selected';
+      return commands;
+    }
+    document.getElementById('selectAllApps').addEventListener('click', () => {
+      appCards.forEach(card => { card.querySelector('.app-select input').checked = true; card.classList.remove('app-card-skipped'); });
+      customAppCommands.forEach(item => item.selected = true);
+      document.querySelectorAll('[data-custom-app-index]').forEach(row => { const item=customAppCommands[Number(row.dataset.customAppIndex)]; if(item) row.querySelector('input').checked=true; });
+      updateSelectedApps();
+    });
+    document.getElementById('clearAllApps').addEventListener('click', () => {
+      appCards.forEach(card => { card.querySelector('.app-select input').checked = false; card.classList.add('app-card-skipped'); });
+      customAppCommands.forEach(item => item.selected = false);
+      document.querySelectorAll('[data-custom-app-index] input').forEach(input => input.checked=false);
+      updateSelectedApps();
+    });
+    document.getElementById('addCustomApp').addEventListener('click', () => {
+      const nameInput=document.getElementById('customAppName'), commandInput=document.getElementById('customAppCommand');
+      const name=nameInput.value.trim() || 'Custom app', command=commandInput.value.trim();
+      if (!command || /[\\r\\n]/.test(command) || !/^winget\\s+install\\s+/i.test(command)) { showToast('Enter one valid winget install command'); commandInput.focus(); return; }
+      const item={name,command,selected:true}, index=customAppCommands.push(item)-1;
+      const row=document.createElement('div'); row.className='resource'; row.dataset.customAppIndex=String(index);
+      const info=document.createElement('div'), title=document.createElement('strong'), detail=document.createElement('span');
+      title.textContent=name; detail.textContent=command; info.append(title,detail);
+      const include=document.createElement('label'); include.className='app-select';
+      const check=document.createElement('input'); check.type='checkbox'; check.checked=true; check.setAttribute('aria-label','Include '+name);
+      check.addEventListener('change',()=>{item.selected=check.checked;updateSelectedApps();});
+      include.append(check,document.createTextNode(' Include'));
+      const remove=document.createElement('button'); remove.className='copy-btn'; remove.type='button'; remove.textContent='Remove';
+      remove.addEventListener('click',()=>{item.selected=false;row.remove();updateSelectedApps();});
+      const actions=document.createElement('div'); actions.style.display='flex'; actions.style.alignItems='center'; actions.style.gap='12px'; actions.append(include,remove);
+      row.append(info,actions); document.getElementById('customAppList').appendChild(row);
+      nameInput.value=''; commandInput.value=''; updateSelectedApps(); showToast(name+' added');
+    });
+    updateSelectedApps();
     document.getElementById('searchPS').textContent = searchPowerShell;
 
     const toast = document.getElementById('toast');
