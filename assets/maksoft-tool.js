@@ -17,6 +17,7 @@
   else if (has("editor")) tool = "mini";
   else if (has("inputsPanel")) tool = "landing";
   else if (has("colorPicker") && has("canvas")) tool = "frame";
+  else if (has("obsSceneGrid")) tool = "obsscene";
   else if (document.querySelector(".connection-state")) tool = "inzone";
 
   body.setAttribute("data-maksoft-tool", tool);
