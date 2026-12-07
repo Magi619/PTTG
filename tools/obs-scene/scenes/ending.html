@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5c94fc">
+  <title>Stream Ending — NES Theme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #5c94fc;
+    }
+    body {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="endingCanvas" aria-label="Retro NES-style stream ending screen"></canvas>
+  <script>
+    (() => {
+      "use strict";
+
+      const canvas = document.getElementById("endingCanvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const FONT = '"Press Start 2P", monospace';
+
+      let viewWidth = 0;
+      let viewHeight = 0;
+      let flash = true;
+      let resizeFrame = 0;
+
+      function fitFont(text, preferredSize, maxWidth) {
+        ctx.font = "100px " + FONT;
+        const measuredWidth = ctx.measureText(text).width || 1;
+        const fittedSize = Math.min(preferredSize, preferredSize * (maxWidth / measuredWidth));
+        return Math.max(8, fittedSize);
+      }
+
+      function drawText(text, color, yRatio, preferredSize, maxWidthRatio = 0.92) {
+        const size = fitFont(text, preferredSize, viewWidth * maxWidthRatio);
+        ctx.font = size + "px " + FONT;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = color;
+        ctx.fillText(text, viewWidth / 2, viewHeight * yRatio, viewWidth * maxWidthRatio);
+      }
+
+      function drawScene() {
+        if (!viewWidth || !viewHeight) return;
+
+        const portrait = viewWidth / viewHeight < 0.85;
+        const groundHeight = Math.max(12, Math.min(48, viewHeight * 0.055));
+
+        ctx.fillStyle = "#5c94fc";
+        ctx.fillRect(0, 0, viewWidth, viewHeight);
+
+        // Ground scales with the output height instead of staying fixed at 40px.
+        ctx.fillStyle = "#b86932";
+        ctx.fillRect(0, viewHeight - groundHeight, viewWidth, groundHeight);
+
+        if (portrait) {
+          drawText("THANKS FOR WATCHING", "#ffffff", 0.25, viewHeight * 0.043);
+          drawText("STREAM ENDING", "#ffeb3b", 0.43, viewHeight * 0.048);
+          drawText("SEE YOU NEXT TIME!", "#ff5722", 0.58, viewHeight * 0.040);
+          if (flash) drawText("GAME OVER", "#ff0000", 0.81, viewHeight * 0.052);
+        } else {
+          drawText("THANKS FOR WATCHING", "#ffffff", 0.32, viewHeight * 0.060);
+          drawText("STREAM ENDING", "#ffeb3b", 0.49, viewHeight * 0.064);
+          drawText("SEE YOU NEXT TIME!", "#ff5722", 0.64, viewHeight * 0.055);
+          if (flash) drawText("GAME OVER", "#ff0000", 0.84, viewHeight * 0.075);
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = document.documentElement.getBoundingClientRect();
+        viewWidth = Math.max(1, Math.round(rect.width || window.innerWidth));
+        viewHeight = Math.max(1, Math.round(rect.height || window.innerHeight));
+
+        // Cap the backing-store scale to keep large OBS browser sources efficient.
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(viewWidth * pixelRatio);
+        canvas.height = Math.round(viewHeight * pixelRatio);
+        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        drawScene();
+      }
+
+      function scheduleResize() {
+        cancelAnimationFrame(resizeFrame);
+        resizeFrame = requestAnimationFrame(resizeCanvas);
+      }
+
+      window.addEventListener("resize", scheduleResize, { passive: true });
+      window.addEventListener("orientationchange", scheduleResize, { passive: true });
+
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(scheduleResize);
+        observer.observe(document.documentElement);
+      }
+
+      // Redraw only when the flashing message or viewport changes.
+      window.setInterval(() => {
+        flash = !flash;
+        drawScene();
+      }, 700);
+
+      resizeCanvas();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(drawScene).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
