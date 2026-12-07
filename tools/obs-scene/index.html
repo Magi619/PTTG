@@ -31,7 +31,7 @@
     .section-head p{margin:4px 0 0;color:var(--muted);font-size:11px}
     .scene-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
     .scene-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#171d27,#11161d);box-shadow:0 16px 42px #0002;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-    .scene-card:hover{transform:translateY(-3px);border-color:#465366;box-shadow:0 20px 48px #0004}
+    .scene-card:hover,.scene-card:focus-visible{transform:translateY(-3px);border-color:#465366;box-shadow:0 20px 48px #0004;outline:none}
     .scene-preview{position:relative;aspect-ratio:16/9;overflow:hidden;background-color:#10151d;background-image:linear-gradient(45deg,#1b222d 25%,transparent 25%),linear-gradient(-45deg,#1b222d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b222d 75%),linear-gradient(-45deg,transparent 75%,#1b222d 75%);background-size:22px 22px;background-position:0 0,0 11px,11px -11px,-11px 0}
     .scene-preview iframe{display:block;width:100%;height:100%;border:0;pointer-events:none;background:transparent}
     .preview-label{position:absolute;left:12px;top:12px;z-index:2;padding:6px 9px;border:1px solid #ffffff25;border-radius:999px;background:#080b10b8;color:#dbe6f5;font-size:8px;font-weight:800;letter-spacing:.12em;pointer-events:none}
@@ -99,6 +99,20 @@
     SCENES.forEach(scene => {
       const card = document.createElement('article');
       card.className = 'scene-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'link');
+      card.setAttribute('aria-label', 'Open ' + scene.title + ' in a new tab');
+      card.addEventListener('click', event => {
+        if (event.target.closest('a, button')) return;
+        window.open(scene.file, '_blank', 'noopener,noreferrer');
+      });
+      card.addEventListener('keydown', event => {
+        if (event.target !== card) return;
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          window.open(scene.file, '_blank', 'noopener,noreferrer');
+        }
+      });
 
       const preview = document.createElement('div');
       preview.className = 'scene-preview';
