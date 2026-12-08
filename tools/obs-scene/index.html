@@ -75,8 +75,8 @@
     .copy-toast.show{opacity:1;transform:translate(-50%,0)}
     .copy-toast.error{border-color:#794c4c;background:#281818;color:#ffc4c4}
     .scene-actions{flex-wrap:wrap}
-    @media(max-width:760px){.resolution-panel{padding:15px}.resolution-panel-head{align-items:flex-start;flex-direction:column}.resolution-groups{grid-template-columns:1fr}.resolution-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:380px){.resolution-options{grid-template-columns:1fr}.resolution-copy-actions{gap:8px}}
+    @media(max-width:760px){.resolution-panel{padding:15px}.resolution-panel-head{align-items:flex-start;flex-direction:column}.resolution-groups{grid-template-columns:1fr}.resolution-options{grid-template-columns:1fr}.resolution-option{width:100%;min-width:0}.resolution-copy-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.copy-value{width:100%;min-width:0;padding:0 8px;font-size:10px;white-space:nowrap}}
+    @media(max-width:380px){.resolution-panel{padding:12px}.resolution-group{padding:10px}.resolution-option{padding:10px}.resolution-copy-actions{gap:6px}.copy-value{font-size:9px;padding:0 5px}}
 
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
