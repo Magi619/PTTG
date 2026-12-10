@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>New Joiner Training Monitor · Shared</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#667085;--line:#e5e9f2;--accent:#5146e5;--accent2:#746cf0;--good:#16845b;--warn:#b76a13;--bad:#bd3d4b;--soft:#f0efff;--shadow:0 8px 28px rgba(27,39,75,.07);--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;padding:28px 24px 56px}.topbar{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h1{font-size:29px;line-height:1.15;margin:6px 0 8px;letter-spacing:-.7px}.subtitle{color:var(--muted);max-width:720px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}.btn.small{padding:6px 9px;font-size:12px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat,.panel,.job-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-label{color:var(--muted);font-size:12px;font-weight:650}.stat-value{font-size:27px;font-weight:800;letter-spacing:-.6px;margin:4px 0}.stat-foot{color:var(--muted);font-size:11px}.progress-track{height:9px;background:#eceef5;border-radius:20px;overflow:hidden;margin-top:10px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#8f89ff);border-radius:20px;transition:width .25s}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.85fr);gap:18px;align-items:start}.panel{padding:18px;margin-bottom:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2{font-size:17px;margin:0;letter-spacing:-.2px}.hint{color:var(--muted);font-size:12px;margin-top:4px}.settings-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.field label{display:block;font-size:11px;font-weight:750;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea,.inline-input{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.inline-input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(81,70,229,.1)}.trainer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.trainer-box{background:#fafaff;border:1px solid #e8e6ff;border-radius:12px;padding:11px}.trainer-box label{display:block;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}.trainer-box input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff}.trainer-meta{font-size:11px;color:var(--muted);margin-top:6px}.job-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.job-card{padding:15px;box-shadow:none}.job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.job-title{font-weight:800;font-size:15px}.job-sub{font-size:11px;color:var(--muted);margin-top:3px}.pill{white-space:nowrap;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;background:#f2f3f7;color:#616b7c}.pill.done{background:#e7f6ef;color:var(--good)}.assign-row{display:flex;align-items:center;gap:7px;margin:12px 0}.assign-row span{font-size:11px;color:var(--muted);font-weight:700}.assign-row select{min-width:0;flex:1;border:1px solid var(--line);padding:7px 8px;border-radius:8px;background:#fff}.job-progress-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px}.job-progress{height:6px;background:#edf0f5;border-radius:20px;overflow:hidden;margin-top:5px}.job-progress>div{height:100%;background:var(--accent2);border-radius:20px}.checklist{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}.check-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;color:#344054;font-size:12px}.check-item input{accent-color:var(--accent);margin:2px 0 0;flex:none;width:15px;height:15px}.check-item span{flex:1}.check-item input:checked+span{color:#87909f;text-decoration:line-through}.custom-area{margin-top:8px}.custom-head{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}.add-task{display:flex;gap:6px}.add-task input{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:11px}.task-remove{border:0;background:transparent;color:#a2a9b5;padding:0 4px;font-size:15px}.task-remove:hover{color:var(--bad)}.time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.time-grid .span2{grid-column:span 2}.time-note{font-size:11px;color:var(--muted);margin-top:9px}.table-wrap{overflow:auto;margin-top:14px}.time-table{width:100%;border-collapse:collapse;min-width:580px}.time-table th,.time-table td{text-align:left;border-bottom:1px solid var(--line);padding:9px 8px;font-size:11px}.time-table th{color:var(--muted);font-weight:800;background:#fafbfe}.time-table td:last-child{text-align:right}.metric-list{display:grid;gap:13px}.metric-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}.metric-name{font-weight:700;font-size:12px}.metric-number{font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}.metric-track{grid-column:1/-1;height:7px;background:#edf0f5;border-radius:20px;overflow:hidden}.metric-track div{height:100%;background:var(--accent2);border-radius:20px}.trainer-summary{display:grid;gap:9px}.trainer-summary-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px}.trainer-summary-row strong{font-size:12px}.trainer-summary-row small{display:block;color:var(--muted);font-size:10px}.trainer-summary-row b{font-size:12px}.callout{padding:11px 12px;border:1px solid #e6e4ff;background:#f8f7ff;border-radius:11px;color:#57528e;font-size:11px;margin-top:12px}.empty{color:var(--muted);font-size:12px;text-align:center;padding:18px}.footnote{color:var(--muted);font-size:11px;margin:10px 2px}.toast{position:fixed;bottom:18px;right:18px;background:#1d2939;color:#fff;padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.app{padding:18px 12px 40px}.topbar{display:block}.actions{margin-top:14px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:22px}.settings-grid,.time-grid{grid-template-columns:1fr}.time-grid .span2{grid-column:auto}.job-list{grid-template-columns:1fr}.trainer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}}
+
+.auth-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 15% 10%,#ecebff,transparent 35%),var(--bg)}
+.auth-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}
+.auth-logo{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:var(--soft);color:var(--accent);font-size:21px;font-weight:900;margin-bottom:15px}
+.auth-card h1{font-size:25px;margin:0 0 8px}.auth-card p{color:var(--muted);font-size:13px}.auth-form{display:grid;gap:12px;margin-top:20px}.auth-form label{font-size:11px;font-weight:800;color:var(--muted);display:block;margin-bottom:5px}.auth-form input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px}.auth-message{font-size:12px;min-height:18px;margin-top:12px;color:var(--bad)}.setup-note{padding:11px 12px;background:#fff8e8;border:1px solid #f1d9a6;border-radius:10px;color:#79551b;font-size:12px;margin-top:15px}.cloud-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:11px}.cloud-dot{width:7px;height:7px;border-radius:50%;background:var(--good)}.role-chip{display:inline-block;padding:5px 9px;border-radius:20px;background:var(--soft);color:var(--accent);font-size:11px;font-weight:800}.readonly-note{padding:9px 11px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;margin-top:10px}.btn:disabled,input:disabled,select:disabled{opacity:.58;cursor:not-allowed}.auth-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;color:var(--muted);font-size:11px}.top-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:620px){.auth-card{padding:22px}.top-right{justify-content:flex-start;margin-top:12px}}
+</style>
+</head>
+<body>
+<section class="auth-shell" id="authGate">
+  <div class="auth-card">
+    <div class="auth-logo">NT</div>
+    <div class="eyebrow">Business Operations · Shared workspace</div>
+    <h1>New Joiner Training Monitor</h1>
+    <p>Sign in with the account created for you by the training workspace administrator. Updates are shared live with the other trainers and observer.</p>
+    <div class="setup-note hidden" id="configNotice"><strong>Backend setup required.</strong><br>Open <code>config.js</code> and add your Supabase Project URL and Publishable key. Then run <code>supabase_setup.sql</code> in the Supabase SQL Editor. See README.md for the full setup.</div>
+    <form class="auth-form" id="loginForm">
+      <div><label for="loginEmail">WORK EMAIL</label><input id="loginEmail" type="email" autocomplete="username" placeholder="name@company.com" required></div>
+      <div><label for="loginPassword">PASSWORD</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" required></div>
+      <button class="btn primary" id="loginBtn" type="submit">Sign in to workspace</button>
+    </form>
+    <div class="auth-message" id="authMessage" role="status"></div>
+    <div class="auth-foot">Invite-only access · No public sign-up · Your trainer account can edit only the topics assigned to it.</div>
+  </div>
+</section>
+<div class="app hidden" id="app">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">Business Operations · Training oversight</div>
+      <h1>New Joiner Training Monitor</h1>
+      <div class="subtitle">The four assigned trainers deliver the training. The observer monitors SOP coverage, topic progress, quality sign-off and the new joiner's hour utilization.</div>
+    </div>
+    <div class="top-right">
+      <span class="cloud-status"><span class="cloud-dot"></span><span id="syncLabel">Connected · Live sync</span></span>
+      <span class="role-chip" id="roleBadge">Observer</span>
+      <button class="btn" id="exportCsv">Export hours CSV</button>
+      <button class="btn" id="backupBtn">Backup data</button>
+      <button class="btn" id="restoreBtn">Import backup</button>
+      <input type="file" id="restoreFile" accept="application/json" class="hidden" />
+      <button class="btn" id="printBtn">Print / PDF</button>
+      <button class="btn" id="signOutBtn">Sign out</button>
+    </div>
+  </header>
+  <section class="stats">
+    <div class="stat"><div class="stat-label">Overall training progress</div><div class="stat-value" id="overallPct">0%</div><div class="stat-foot" id="overallCount">0 of 0 checkpoints completed</div><div class="progress-track"><div class="progress-fill" id="overallBar"></div></div></div>
+    <div class="stat"><div class="stat-label">Jobs signed off</div><div class="stat-value" id="jobsDone">0 / 12</div><div class="stat-foot" id="jobsDoneNote">All standard checkpoints completed</div></div>
+    <div class="stat"><div class="stat-label">Learning hours logged</div><div class="stat-value" id="learningHours">0.0 h</div><div class="stat-foot">SOP sessions + hands-on practice</div></div>
+    <div class="stat"><div class="stat-label">Learning-hour utilization</div><div class="stat-value" id="learningUtil">0%</div><div class="stat-foot" id="capacityNote">Against planned available hours</div></div>
+  </section>
+  <div class="layout">
+    <main>
+      <section class="panel" id="setupPanel">
+        <div class="panel-head"><div><h2>1. Training setup</h2><div class="hint">The observer maintains the joiner details and trainer roster. Each trainer can update their assigned jobs.</div></div></div>
+        <div class="settings-grid">
+          <div class="field"><label for="joinerName">NEW JOINER</label><input id="joinerName" placeholder="Enter new joiner name" /></div>
+          <div class="field"><label for="planDays">PLANNED WORKING DAYS</label><input id="planDays" type="number" min="1" max="365" step="1" value="10" /></div>
+          <div class="field"><label for="dailyHours">AVAILABLE HOURS PER DAY</label><input id="dailyHours" type="number" min="1" max="24" step="0.5" value="8" /></div>
+        </div>
+        <div class="trainer-grid" id="trainerInputs"></div>
+        <div class="footnote">Planned capacity = working days × available hours per day. Assign each job to one trainer; a trainer can own multiple jobs.</div>
+        <div class="readonly-note hidden" id="trainerReadonly">You are signed in as a trainer. Joiner details and trainer assignments are managed by the observer.</div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><div><h2>2. Job-wise SOP coverage checklist</h2><div class="hint" id="jobHint">Assign each topic to a trainer. Tick a checkpoint only after verifying that it was covered.</div></div><span class="pill" id="jobCountPill">12 topics</span></div>
+        <div class="job-list" id="jobList"></div>
+        <div class="callout"><strong>Important:</strong> These are standard training checkpoints, not a replacement for your actual SOP. Add the real task-level steps and SOP reference/version under each job.</div>
+      </section>
+      <section class="panel" id="timePanel">
+        <div class="panel-head"><div><h2>3. New joiner – daily hour log</h2><div class="hint">Record actual time spent. Use decimal hours, e.g. 1.5 = 1 hour 30 minutes.</div></div></div>
+        <div class="time-grid">
+          <div class="field"><label for="logDate">DATE</label><input id="logDate" type="date" /></div>
+          <div class="field"><label for="logJob">JOB / TOPIC</label><select id="logJob"></select></div>
+          <div class="field"><label for="logType">ACTIVITY TYPE</label><select id="logType"><option value="training">SOP / trainer session</option><option value="practice">Hands-on practice</option><option value="productive">Independent / production task</option><option value="qa">QA, review or rework</option><option value="idle">Idle / unassigned time</option></select></div>
+          <div class="field" id="logTrainerWrap"><label for="logTrainer">TRAINER (IF APPLICABLE)</label><select id="logTrainer"><option value="">Not assigned / N.A.</option></select></div>
+          <div class="field"><label for="logHours">HOURS SPENT</label><input id="logHours" type="number" min="0.25" max="24" step="0.25" placeholder="e.g. 1.5" /></div>
+          <div class="field span2"><label for="logNote">NOTES / TASK DETAILS (OPTIONAL)</label><input id="logNote" placeholder="What was covered or completed?" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:11px"><button class="btn primary" id="addLog">+ Add time entry</button></div>
+        <div class="table-wrap"><table class="time-table"><thead><tr><th>Date</th><th>Job</th><th>Activity</th><th>Trainer</th><th>Hours</th><th>Notes</th><th></th></tr></thead><tbody id="logRows"></tbody></table><div class="empty" id="emptyLogs">No hours logged yet.</div></div>
+      </section>
+    </main>
+    <aside>
+      <section class="panel"><div class="panel-head"><div><h2>Hour utilization</h2><div class="hint">Calculated from the time entries visible to your account.</div></div></div><div class="metric-list" id="hourMetrics"></div><div class="callout">Learning utilization = (SOP sessions + hands-on practice) ÷ planned capacity. Productive utilization is reported separately.</div></section>
+      <section class="panel" id="trainerSummaryPanel"><div class="panel-head"><div><h2>Trainer responsibility</h2><div class="hint">Assigned topics and checklist completion by trainer.</div></div></div><div class="trainer-summary" id="trainerSummary"></div></section>
+      <section class="panel" id="observerPanel"><div class="panel-head"><div><h2>Observer follow-up</h2><div class="hint">Checks for the person monitoring the training.</div></div></div>
+        <div class="check-item"><input type="checkbox" class="observer-check" data-key="schedule"><span>Trainer and new joiner followed the planned schedule.</span></div>
+        <div class="check-item"><input type="checkbox" class="observer-check" data-key="sop"><span>Latest SOP / reference document was shown.</span></div>
+        <div class="check-item"><input type="checkbox" class="observer-check" data-key="practice"><span>New joiner was given hands-on practice, not only a demonstration.</span></div>
+        <div class="check-item"><input type="checkbox" class="observer-check" data-key="questions"><span>Questions, blockers and knowledge gaps were captured.</span></div>
+        <div class="check-item"><input type="checkbox" class="observer-check" data-key="signoff"><span>Trainer confirmed whether the new joiner can perform the task.</span></div>
+        <div class="footnote">Observer reminders do not affect the job training progress bar.</div>
+      </section>
+    </aside>
+  </div>
+  <div class="footnote">Shared cloud workspace · Updates synchronize across signed-in trainers and observer. Access is restricted by Supabase authentication and database policies.</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(()=>{
+'use strict';
+const JOBS=['D365','LANDING PAGE','CONTENTFUL','PROMOTION','CASE IMAGE','MP UPLOADS','CONTI MATRIX / Toga','PO & PA','GMS','QA','Adhoc','Overview'];
+const BASE_CHECKS=[
+ 'Latest SOP / reference document shared and version checked',
+ 'Purpose, scope and expected output explained',
+ 'End-to-end process walkthrough completed',
+ 'Trainer demonstrated the task using a real or sample case',
+ 'New joiner completed a hands-on practice task',
+ 'Quality checks and acceptance criteria explained',
+ 'Common errors, dependencies and escalation path covered',
+ 'New joiner completed a task with trainer review',
+ 'Trainer confirmed readiness / follow-up actions recorded'
+];
+const TYPES={training:'SOP / trainer session',practice:'Hands-on practice',productive:'Independent / production task',qa:'QA, review or rework',idle:'Idle / unassigned time'};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const config=window.APP_CONFIG||{};
+let db=null,currentUser=null,currentMember=null,realtimeChannel=null,remoteRefreshTimer=null,loadingRemote=false;
+let state={joiner:'',planDays:10,dailyHours:8,trainers:['Trainer 1','Trainer 2','Trainer 3','Trainer 4'],jobs:{},logs:[],observer:{}};
+JOBS.forEach(j=>state.jobs[j]={trainer:-1,sopRef:'',checks:BASE_CHECKS.map((label,i)=>({id:'b'+i,label,done:false,base:true})),custom:[]});
+const isObserver=()=>currentMember?.role==='observer';
+const canEditJob=job=>isObserver()||(currentMember?.role==='trainer'&&Number(state.jobs[job]?.trainer)===Number(currentMember.trainer_index));
+const visibleJobs=()=>isObserver()?JOBS:JOBS.filter(j=>Number(state.jobs[j].trainer)===Number(currentMember?.trainer_index));
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2500)}
+function authMessage(msg,isError=true){$('authMessage').textContent=msg||'';$('authMessage').style.color=isError?'var(--bad)':'var(--good)'}
+function syncLabel(msg){$('syncLabel').textContent=msg}
+function defaultJob(){return {trainer:-1,sopRef:'',checks:BASE_CHECKS.map((label,i)=>({id:'b'+i,label,done:false,base:true})),custom:[]}}
+function totalForJob(job){const j=state.jobs[job]||defaultJob(),all=[...(j.checks||[]),...(j.custom||[])];return {done:all.filter(x=>x.done).length,total:all.length,pct:all.length?Math.round(all.filter(x=>x.done).length/all.length*100):0}}
+async function refreshRemote(initial=false){
+ if(!db||!currentUser)return;
+ if(loadingRemote)return;
+ loadingRemote=true;syncLabel('Syncing…');
+ try{
+  const {data:member,error:memberErr}=await db.from('training_members').select('user_id,email,display_name,role,trainer_index').eq('user_id',currentUser.id).maybeSingle();
+  if(memberErr)throw memberErr;
+  if(!member){$('app').classList.add('hidden');$('authGate').classList.remove('hidden');authMessage('This account is not registered in the training workspace. Ask the observer to add your email in the Supabase setup SQL.');currentMember=null;return;}
+  currentMember=member;
+  const [w,j,l]=await Promise.all([
+   db.from('training_workspace').select('*').eq('id','main').single(),
+   db.from('training_jobs').select('*'),
+   db.from('training_logs').select('*').order('log_date',{ascending:true}).order('created_at',{ascending:true})
+  ]);
+  if(w.error)throw w.error;if(j.error)throw j.error;if(l.error)throw l.error;
+  const ws=w.data;
+  state.joiner=ws.joiner_name||'';state.planDays=Number(ws.plan_days)||10;state.dailyHours=Number(ws.daily_hours)||8;
+  state.trainers=Array.isArray(ws.trainers)&&ws.trainers.length===4?ws.trainers:['Trainer 1','Trainer 2','Trainer 3','Trainer 4'];state.observer=ws.observer||{};
+  JOBS.forEach(job=>state.jobs[job]=defaultJob());
+  (j.data||[]).forEach(row=>{if(!state.jobs[row.job_name])return;state.jobs[row.job_name]={trainer:Number(row.trainer_index),sopRef:row.sop_ref||'',checks:Array.isArray(row.checks)?row.checks:BASE_CHECKS.map((label,i)=>({id:'b'+i,label,done:false,base:true})),custom:Array.isArray(row.custom_tasks)?row.custom_tasks:[]};});
+  state.logs=(l.data||[]).map(row=>({id:row.id,date:row.log_date,job:row.job_name,type:row.activity_type,hours:Number(row.hours)||0,note:row.note||'',trainer:row.trainer_name||'',trainerIndex:row.trainer_index}));
+  $('authGate').classList.add('hidden');$('app').classList.remove('hidden');
+  $('roleBadge').textContent=isObserver()?'Observer dashboard':`Trainer ${Number(currentMember.trainer_index)+1}`;
+  $('trainerReadonly').classList.toggle('hidden',isObserver());
+  $('observerPanel').classList.toggle('hidden',!isObserver());
+  $('trainerSummaryPanel').classList.toggle('hidden',!isObserver());
+  $('logTrainerWrap').classList.toggle('hidden',!isObserver());
+  $('jobHint').textContent=isObserver()?'Assign each topic to a trainer. Tick a checkpoint only after verifying that it was covered.':'Only topics assigned to your trainer account are shown. Update the checklist after each training activity.';
+  renderAll();syncLabel('Connected · Live sync');
+  if(initial)toast(`Welcome, ${member.display_name||member.email}`);
+ }catch(err){console.error(err);syncLabel('Sync error');toast('Could not load shared data: '+(err.message||'Check connection and setup.'));}
+ finally{loadingRemote=false;}
+}
+function scheduleRemoteRefresh(){if(remoteRefreshTimer)clearTimeout(remoteRefreshTimer);remoteRefreshTimer=setTimeout(()=>refreshRemote(false),500)}
+function subscribeRealtime(){
+ if(realtimeChannel)db.removeChannel(realtimeChannel);
+ realtimeChannel=db.channel('training-workspace-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'training_workspace'},scheduleRemoteRefresh)
+  .on('postgres_changes',{event:'*',schema:'public',table:'training_jobs'},scheduleRemoteRefresh)
+  .on('postgres_changes',{event:'*',schema:'public',table:'training_logs'},scheduleRemoteRefresh)
+  .subscribe(status=>{if(status==='SUBSCRIBED')syncLabel('Connected · Live sync');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')syncLabel('Reconnecting…')});
+}
+async function saveWorkspace(){
+ if(!isObserver())return;
+ syncLabel('Saving…');
+ const {error}=await db.from('training_workspace').update({joiner_name:state.joiner,plan_days:state.planDays,daily_hours:state.dailyHours,trainers:state.trainers,observer:state.observer,updated_by:currentUser.id,updated_at:new Date().toISOString()}).eq('id','main');
+ if(error){console.error(error);toast('Save failed: '+error.message);syncLabel('Save failed');}else syncLabel('Connected · Live sync');
+}
+async function saveJob(job){
+ if(!canEditJob(job))return;
+ syncLabel('Saving…');const d=state.jobs[job];
+ const {error}=await db.from('training_jobs').update({trainer_index:d.trainer,sop_ref:d.sopRef,checks:d.checks,custom_tasks:d.custom,updated_by:currentUser.id,updated_at:new Date().toISOString()}).eq('job_name',job);
+ if(error){console.error(error);toast('Could not save '+job+': '+error.message);syncLabel('Save failed');}else syncLabel('Connected · Live sync');
+}
+function renderTrainers(){
+ $('trainerInputs').innerHTML=state.trainers.map((name,i)=>`<div class="trainer-box"><label>TRAINER ${i+1}</label><input data-trainer="${i}" value="${esc(name)}" placeholder="Trainer name" ${isObserver()?'':'disabled'}/><div class="trainer-meta">Assigned topics: ${JOBS.filter(j=>Number(state.jobs[j].trainer)===i).length}</div></div>`).join('');
+ const current=$('logTrainer').value;$('logTrainer').innerHTML='<option value="">Not assigned / N.A.</option>'+state.trainers.map((name,i)=>`<option value="${i}">${esc(name||`Trainer ${i+1}`)}</option>`).join('');$('logTrainer').value=current;
+ $('trainerInputs').querySelectorAll('[data-trainer]').forEach(inp=>inp.addEventListener('change',async()=>{state.trainers[Number(inp.dataset.trainer)]=inp.value.trim()||`Trainer ${Number(inp.dataset.trainer)+1}`;await saveWorkspace();renderAll();}));
+}
+function renderJobs(){
+ const list=$('jobList'),jobs=visibleJobs();$('jobCountPill').textContent=isObserver()?`${JOBS.length} topics`:`${jobs.length} assigned topic${jobs.length===1?'':'s'}`;
+ if(!jobs.length){list.innerHTML='<div class="empty">No topics are assigned to your trainer account yet. Please contact the observer.</div>';return;}
+ list.innerHTML=jobs.map((job,idx)=>{const data=state.jobs[job],p=totalForJob(job),done=p.pct===100,editable=canEditJob(job);const checks=data.checks.map((c,i)=>`<label class="check-item"><input type="checkbox" data-job="${esc(job)}" data-kind="base" data-index="${i}" ${c.done?'checked':''} ${editable?'':'disabled'}><span>${esc(c.label)}</span></label>`).join('');const custom=(data.custom||[]).map((c,i)=>`<label class="check-item"><input type="checkbox" data-job="${esc(job)}" data-kind="custom" data-index="${i}" ${c.done?'checked':''} ${editable?'':'disabled'}><span>${esc(c.label)}</span>${editable?`<button class="task-remove" title="Remove task" data-remove="${esc(job)}" data-index="${i}">×</button>`:''}</label>`).join('');return `<article class="job-card"><div class="job-top"><div><div class="job-title">${esc(job)}</div><div class="job-sub">${p.done} / ${p.total} checkpoints completed</div></div><span class="pill ${done?'done':''}">${done?'Signed off':p.pct+'% complete'}</span></div><div class="assign-row"><span>TRAINER</span><select data-assign="${esc(job)}" ${isObserver()?'':'disabled'}><option value="-1" ${Number(data.trainer)<0?'selected':''}>Select trainer</option>${state.trainers.map((t,i)=>`<option value="${i}" ${Number(data.trainer)===i?'selected':''}>${esc(t||`Trainer ${i+1}`)}</option>`).join('')}</select></div><div class="field" style="margin:8px 0"><label>SOP REFERENCE / VERSION</label><input data-sopref="${esc(job)}" value="${esc(data.sopRef||'')}" placeholder="SOP document name, version or link" ${editable?'':'disabled'}/></div><div class="job-progress"><div style="width:${p.pct}%"></div></div><div class="checklist">${checks}</div><div class="custom-area"><div class="custom-head">Job-specific SOP tasks</div>${custom}<div class="add-task"><input id="custom-${idx}" placeholder="Add a real step from the ${esc(job)} SOP" ${editable?'':'disabled'}/><button class="btn small" data-add="${idx}" ${editable?'':'disabled'}>Add</button></div></div></article>`;}).join('');
+ list.querySelectorAll('[data-assign]').forEach(el=>el.addEventListener('change',async()=>{const job=el.dataset.assign;state.jobs[job].trainer=Number(el.value);await saveJob(job);renderAll();}));
+ list.querySelectorAll('[data-sopref]').forEach(el=>el.addEventListener('change',()=>{state.jobs[el.dataset.sopref].sopRef=el.value.trim();saveJob(el.dataset.sopref)}));
+ list.querySelectorAll('input[type=checkbox][data-job]').forEach(el=>el.addEventListener('change',async()=>{const j=state.jobs[el.dataset.job],arr=el.dataset.kind==='base'?j.checks:j.custom;arr[Number(el.dataset.index)].done=el.checked;renderMetrics();renderTrainerSummary();await saveJob(el.dataset.job);renderJobs();}));
+ list.querySelectorAll('[data-add]').forEach(el=>el.addEventListener('click',async()=>{const idx=Number(el.dataset.add),job=jobs[idx],input=$(`custom-${idx}`),label=input.value.trim();if(!label)return toast('Enter a task name first.');state.jobs[job].custom.push({id:'c'+Date.now(),label,done:false});await saveJob(job);renderAll();toast('SOP task added.')}));
+ list.querySelectorAll('[data-remove]').forEach(el=>el.addEventListener('click',async e=>{e.preventDefault();const job=el.dataset.remove;state.jobs[job].custom.splice(Number(el.dataset.index),1);await saveJob(job);renderAll();}));
+ $('logJob').innerHTML=jobs.map(j=>`<option value="${esc(j)}">${esc(j)}</option>`).join('');
+}
+function totals(){let training=0,practice=0,productive=0,qa=0,idle=0;state.logs.forEach(l=>{if(l.type==='training')training+=l.hours;else if(l.type==='practice')practice+=l.hours;else if(l.type==='productive')productive+=l.hours;else if(l.type==='qa')qa+=l.hours;else idle+=l.hours;});const capacity=Math.max(0,Number(state.planDays)||0)*Math.max(0,Number(state.dailyHours)||0);return {training,practice,productive,qa,idle,capacity,learning:training+practice,production:productive+qa,engaged:training+practice+productive+qa,logged:training+practice+productive+qa+idle}}
+function pct(n,d){return d>0?Math.round(n/d*100):0}function fmt(n){return (Math.round(n*100)/100).toFixed(1)}
+function renderMetrics(){const t=totals(),jobs=visibleJobs();const all=jobs.reduce((a,j)=>{const p=totalForJob(j);a.done+=p.done;a.total+=p.total;return a},{done:0,total:0});const overall=all.total?Math.round(all.done/all.total*100):0,signed=jobs.filter(j=>totalForJob(j).pct===100).length;
+ $('overallPct').textContent=overall+'%';$('overallCount').textContent=`${all.done} of ${all.total} checkpoints completed`;$('overallBar').style.width=overall+'%';$('jobsDone').textContent=`${signed} / ${jobs.length}`;$('jobsDoneNote').textContent=isObserver()?'All standard checkpoints completed':'Your assigned topics signed off';$('learningHours').textContent=fmt(t.learning)+' h';$('learningUtil').textContent=pct(t.learning,t.capacity)+'%';$('capacityNote').textContent=`${fmt(t.capacity)} planned hours · ${fmt(t.learning)} learning hours logged`;
+ const rows=[['Learning time',t.learning,'SOP sessions + practice'],['Productive task time',t.production,'Independent work + QA / review'],['Idle / unassigned',t.idle,'Logged time not assigned to a task'],['Total time accounted',t.logged,'All categories combined']];$('hourMetrics').innerHTML=rows.map(([name,val,sub])=>`<div class="metric-row"><div class="metric-name">${name}<div class="hint">${sub}</div></div><div class="metric-number">${fmt(val)} h</div><div class="metric-track"><div style="width:${Math.min(100,pct(val,t.capacity))}%"></div></div></div>`).join('')+`<div class="hint">Learning utilization: <strong>${pct(t.learning,t.capacity)}%</strong> · Productive utilization: <strong>${pct(t.production,t.capacity)}%</strong> · Overall engaged: <strong>${pct(t.engaged,t.capacity)}%</strong></div>`;
+}
+function renderTrainerSummary(){const host=$('trainerSummary');host.innerHTML=state.trainers.map((name,i)=>{const assigned=JOBS.filter(j=>Number(state.jobs[j].trainer)===i);let done=0,total=0;assigned.forEach(j=>{const p=totalForJob(j);done+=p.done;total+=p.total});return `<div class="trainer-summary-row"><div><strong>${esc(name||`Trainer ${i+1}`)}</strong><small>${assigned.length} topic${assigned.length===1?'':'s'} assigned · ${done}/${total} checkpoints</small></div><b>${total?pct(done,total):0}%</b></div>`}).join('')}
+function renderLogs(){const rows=$('logRows');rows.innerHTML=state.logs.map(l=>`<tr><td>${esc(l.date)}</td><td>${esc(l.job)}</td><td>${esc(TYPES[l.type]||l.type)}</td><td>${esc(l.trainer||'—')}</td><td>${fmt(l.hours)} h</td><td>${esc(l.note||'—')}</td><td><button class="task-remove" data-logremove="${esc(l.id)}" title="Delete entry">×</button></td></tr>`).join('');$('emptyLogs').classList.toggle('hidden',state.logs.length>0);rows.querySelectorAll('[data-logremove]').forEach(el=>el.addEventListener('click',async()=>{const id=el.dataset.logremove;const {error}=await db.from('training_logs').delete().eq('id',id);if(error){toast('Could not delete entry: '+error.message);return;}state.logs=state.logs.filter(x=>x.id!==id);renderAll();}));}
+function renderObserver(){document.querySelectorAll('.observer-check').forEach(el=>{el.checked=!!state.observer[el.dataset.key];el.onchange=()=>{state.observer[el.dataset.key]=el.checked;saveWorkspace();};});}
+function renderAll(){$('joinerName').value=state.joiner||'';$('planDays').value=state.planDays;$('dailyHours').value=state.dailyHours;$('joinerName').disabled=!isObserver();$('planDays').disabled=!isObserver();$('dailyHours').disabled=!isObserver();renderTrainers();renderJobs();renderMetrics();renderTrainerSummary();renderLogs();renderObserver();}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const btn=$('loginBtn');btn.disabled=true;btn.textContent='Signing in…';authMessage('');try{const {error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error)throw error;}catch(err){authMessage(err.message||'Sign-in failed.');}finally{btn.disabled=false;btn.textContent='Sign in to workspace';}});
+$('signOutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();});
+$('joinerName').addEventListener('change',e=>{state.joiner=e.target.value;saveWorkspace()});$('planDays').addEventListener('change',e=>{state.planDays=Math.max(1,Number(e.target.value)||1);saveWorkspace();renderMetrics()});$('dailyHours').addEventListener('change',e=>{state.dailyHours=Math.min(24,Math.max(1,Number(e.target.value)||8));saveWorkspace();renderMetrics()});
+$('addLog').addEventListener('click',async()=>{const date=$('logDate').value,job=$('logJob').value,type=$('logType').value,hours=Number($('logHours').value),note=$('logNote').value.trim();let trainerIndex=null;if(isObserver()){const v=$('logTrainer').value;trainerIndex=v===''?null:Number(v)}else trainerIndex=Number(currentMember.trainer_index);const trainer=trainerIndex===null?'':(state.trainers[trainerIndex]||'');if(!date)return toast('Select a date.');if(!job)return toast('Select an assigned job.');if(!Number.isFinite(hours)||hours<=0||hours>24)return toast('Enter valid hours between 0.25 and 24.');const entry={log_date:date,job_name:job,activity_type:type,trainer_index:trainerIndex,trainer_name:trainer,hours,note,created_by:currentUser.id};const {data,error}=await db.from('training_logs').insert(entry).select().single();if(error){toast('Could not add hours: '+error.message);return;}state.logs.push({id:data.id,date:data.log_date,job:data.job_name,type:data.activity_type,hours:Number(data.hours),note:data.note||'',trainer:data.trainer_name||'',trainerIndex:data.trainer_index});state.logs.sort((a,b)=>a.date.localeCompare(b.date));$('logHours').value='';$('logNote').value='';renderAll();toast('Time entry saved to shared workspace.');});
+$('backupBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});download(blob,'new_joiner_training_backup_'+today()+'.json');toast('Backup downloaded.');});
+$('restoreBtn').addEventListener('click',()=>{if(!isObserver())return toast('Only the observer can import a backup.');$('restoreFile').click()});
+$('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const imported=JSON.parse(await f.text());if(!imported.jobs||!imported.trainers)throw new Error('Invalid backup');state={...state,...imported};await saveWorkspace();for(const job of JOBS)await saveJob(job);toast('Imported records saved. Refreshing shared data…');await refreshRemote();}catch(err){toast('Could not import this backup: '+err.message)}e.target.value=''});
+$('exportCsv').addEventListener('click',()=>{const lines=[['Date','New joiner','Job','Activity type','Trainer','Hours','Notes'],...state.logs.map(l=>[l.date,state.joiner,l.job,TYPES[l.type],l.trainer||'',l.hours,l.note||''])];const csv=lines.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'new_joiner_hours_'+today()+'.csv');toast('Hours CSV exported.');});
+$('printBtn').addEventListener('click',()=>window.print());
+function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+async function signedIn(user){if(currentUser?.id===user.id&&currentMember)return;currentUser=user;await refreshRemote(true);if(currentMember)subscribeRealtime();}
+function signedOut(){currentUser=null;currentMember=null;if(realtimeChannel&&db)db.removeChannel(realtimeChannel);realtimeChannel=null;$('app').classList.add('hidden');$('authGate').classList.remove('hidden');authMessage('');}
+function init(){const url=(config.supabaseUrl||'').trim(),key=(config.supabasePublishableKey||'').trim();if(!url||!key||url.includes('YOUR_')||key.includes('YOUR_')){$('configNotice').classList.remove('hidden');$('loginForm').classList.add('hidden');authMessage('Configure config.js and complete the Supabase setup before signing in.',false);return;}if(!window.supabase?.createClient){authMessage('Could not load Supabase client. Check your internet connection and refresh.');return;}db=window.supabase.createClient(url,key);db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT')signedOut();else if(session?.user)setTimeout(()=>signedIn(session.user),0)});db.auth.getSession().then(({data,error})=>{if(error){authMessage(error.message);return;}if(data.session?.user)signedIn(data.session.user)});}
+$('logDate').value=today();init();
+})();
+</script>
+<style>@media print{body{background:#fff}.app{max-width:none;padding:0}.actions,.add-task,.task-remove,#addLog,#signOutBtn{display:none!important}.panel,.stat,.job-card{box-shadow:none;break-inside:avoid}.layout{grid-template-columns:1fr 300px}.job-list{grid-template-columns:repeat(2,1fr)}.time-table{min-width:0}.topbar{margin-bottom:10px}}</style>
+</body>
+</html>
