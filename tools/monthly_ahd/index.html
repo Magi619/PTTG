@@ -419,16 +419,60 @@
     const width = Math.max(raw.length, ...matrix.slice(headerRow + 1).map(r => r.length), 0);
     const headers = Array.from({ length: width }, (_, i) => displayHeader(raw[i], i));
     const normalized = headers.map(norm);
-    let label = normalized.findIndex(h => h === 'row labels');
-    if (label < 0) label = normalized.findIndex(h => ['labels', 'label', 'category', 'issue type', 'project key'].includes(h));
-    const countColumns = normalized.map((h, i) => ({ h, i })).filter(x => /count of|\bcount\b/.test(x.h)).map(x => x.i);
+
+    const findFirst = aliases => {
+      for (const alias of aliases) {
+        const index = normalized.findIndex(h => h === alias);
+        if (index >= 0) return index;
+      }
+      return -1;
+    };
+
+    // Brand exports can contain repeated "Custom field (Brand)" columns.
+    // Find them by header text so their Excel letters/positions can change.
+    const brandColumns = normalized
+      .map((h, i) => ({ h, i }))
+      .filter(x => /^custom field\\s*\\(brand\\)$/.test(x.h))
+      .map(x => x.i);
+    const brandLabel = findFirst(['row labels', 'labels', 'label', 'category']);
+
+    // Prefer Issue Type for Jira exports. For the older Brand layout, prefer Labels.
+    let label = brandColumns.length >= 3 && brandLabel >= 0
+      ? brandLabel
+      : findFirst(['issue type', 'issuetype', 'row labels', 'labels', 'label', 'category', 'project key']);
+
+    const jiraValues = [
+      findFirst(['status', 'issue status']),
+      findFirst(['project key', 'projectkey']),
+      findFirst(['project name', 'projectname'])
+    ];
+
+    const countColumns = normalized
+      .map((h, i) => ({ h, i }))
+      .filter(x => /count of|\\bcount\\b/.test(x.h))
+      .map(x => x.i);
     const hasGrand = matrix.slice(headerRow + 1).some(r => r.some(v => norm(v) === 'grand total'));
-    const pivotish = (label >= 0 && countColumns.length >= 2) || normalized.some(h => h === 'row labels') || (hasGrand && countColumns.length >= 2);
-    let values = countColumns.filter(i => i !== label);
+    const pivotish = (label >= 0 && countColumns.length >= 2) ||
+      normalized.some(h => h === 'row labels') ||
+      (hasGrand && countColumns.length >= 2);
+
+    let values = [];
+    if (brandColumns.length >= 3 && brandLabel >= 0 && label === brandLabel) {
+      values = brandColumns.slice(0, 3);
+    } else if (pivotish && countColumns.length) {
+      values = countColumns.filter(i => i !== label);
+    } else if (jiraValues.every(i => i >= 0 && i !== label)) {
+      // Jira defaults: Status, Project key, Project name.
+      values = jiraValues;
+    } else {
+      values = countColumns.filter(i => i !== label);
+    }
+
     if (values.length < 3) {
-      const others = headers.map((_, i) => i).filter(i => i !== label && !normalized[i].includes('grand total'));
-      // In a raw export, fields to the right of Labels are usually the value fields.
-      // Prefer those first so metadata columns before Labels are not counted by default.
+      const others = headers.map((_, i) => i)
+        .filter(i => i !== label && !values.includes(i) && !normalized[i].includes('grand total'));
+      // Prefer columns to the right of the category, while still supporting
+      // exports where the relevant fields appear elsewhere in the worksheet.
       others.sort((a, b) => {
         const rankA = a > label ? 0 : 1;
         const rankB = b > label ? 0 : 1;
@@ -436,12 +480,15 @@
       });
       for (const i of others) {
         if (values.length >= 3) break;
-        if (!values.includes(i)) values.push(i);
+        values.push(i);
       }
     }
+
     if (label < 0) label = 0;
     values = values.slice(0, 3);
-    while (values.length < 3) values.push(headers.length > 1 ? Math.min(headers.length - 1, values.length + 1) : 0);
+    while (values.length < 3) {
+      values.push(headers.length > 1 ? Math.min(headers.length - 1, values.length + 1) : 0);
+    }
     return { headerRow, headers, label, values, pivotish };
   }
   function normalizeMatrix(matrix) {
@@ -457,29 +504,13 @@
     });
     if (headers.length) select.value = String(Math.max(0, Math.min(headers.length - 1, selectedIndex)));
   }
-  function columnIndexFromLetters(letters) {
-    let index = 0;
-    for (const ch of String(letters).toUpperCase()) index = index * 26 + ch.charCodeAt(0) - 64;
-    return index - 1;
-  }
-  function monthlyAhdDefaultMapping(headers, fallback) {
-    // Monthly AHD export defaults: AA = Labels, EZ/FA/FB = Custom field (Brand) columns.
-    const label = columnIndexFromLetters('AA');
-    const values = ['EZ', 'FA', 'FB'].map(columnIndexFromLetters);
-    const headerAt = i => norm(headers[i] ?? '');
-    const labelHeader = headerAt(label);
-    const hasExpectedLabel = labelHeader === 'labels' || labelHeader === 'row labels';
-    const hasExpectedBrandColumns = values.every(i => /custom field\s*\(brand\)/i.test(headerAt(i)));
-    if (hasExpectedLabel && hasExpectedBrandColumns) return { label, values };
-    return { label: fallback.label, values: fallback.values.slice(0, 3) };
-  }
   function setupMapping() {
     const info = getHeaderInfo(state.matrix);
     state.headerRow = info.headerRow;
     state.dataStart = info.headerRow + 1;
     state.headers = info.headers;
     state.detectedPivot = info.pivotish;
-    state.config = monthlyAhdDefaultMapping(state.headers, { label: info.label, values: info.values });
+    state.config = { label: info.label, values: info.values.slice(0, 3) };
     fillSelect($('labelColumn'), state.headers, state.config.label);
     for (let i = 0; i < 3; i++) fillSelect($(`valueColumn${i+1}`), state.headers, state.config.values[i] ?? 0);
     const mode = $('modeSelect').value;
@@ -493,7 +524,7 @@
       $(`valueLabel${i+1}`).textContent = rawMode ? `Field to count ${i+1}` : `Count column ${i+1}`;
     }
     $('mappingHint').textContent = rawMode
-      ? 'For each category, the tool counts rows where each selected field is non-empty. You can select the same field more than once if your source has repeated Brand columns.'
+      ? 'Defaults are detected by header name, not fixed column letters: Jira uses Issue Type, Status, Project key and Project name; Brand exports use Labels and the first three Custom field (Brand) columns. You can change any selection.'
       : 'Select the label column and the three numeric columns to sum. Blank values are treated as zero; any existing Grand Total row is recalculated, not duplicated.';
   }
   function setStat(id, val) { $(id).textContent = val; }
@@ -803,10 +834,10 @@ body.mh-meta-modal-open{overflow:hidden}
 <nav class="mk-version-footer" aria-label="Choose tool version"><span class="mk-version-footer-label">Version</span><a href="https://magi619.github.io/uknowwhoim/tools/monthly_ahd/index.html">Legacy</a><a href="index.html" class="is-active" aria-current="page">Enhanced</a></nav>
 
 <div class="mh-meta-backdrop" id="mhInfoModal" hidden><section class="mh-meta-dialog" role="dialog" aria-modal="true" aria-labelledby="mhInfoTitle" aria-describedby="mhInfoIntro" tabindex="-1">
-<div class="mh-meta-dialog-header"><h2 id="mhInfoTitle">Monthly AHD — How to Use</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close information">×</button></div><p class="mh-meta-intro" id="mhInfoIntro">Turn an Excel or CSV report into a grouped monthly summary, with configurable row labels and count or sum fields.</p><article class="mh-meta-section"><h3>Load your source file</h3><ul><li>Choose an Excel or CSV file. CSV files can be processed offline; Excel files use the spreadsheet reader included with the page.</li><li>Select the processing mode: raw data grouping or the relevant exported PivotTable format.</li></ul></article><article class="mh-meta-section"><h3>Map columns and process</h3><ul><li>Choose the row label / category column and the three fields or numeric columns to count or total.</li><li>For the Jira/Excel Brand layout, the defaults are AA — Labels, EZ — Custom field (Brand), FA — Custom field (Brand), and FB — Custom field (Brand).</li><li>Select Apply column mapping to build the summary. Use the search, copy-table and Download CSV controls on the results.</li></ul></article></section></div>
+<div class="mh-meta-dialog-header"><h2 id="mhInfoTitle">Monthly AHD — How to Use</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close information">×</button></div><p class="mh-meta-intro" id="mhInfoIntro">Turn an Excel or CSV report into a grouped monthly summary, with configurable row labels and count or sum fields.</p><article class="mh-meta-section"><h3>Load your source file</h3><ul><li>Choose an Excel or CSV file. CSV files can be processed offline; Excel files use the spreadsheet reader included with the page.</li><li>Select the processing mode: raw data grouping or the relevant exported PivotTable format.</li></ul></article><article class="mh-meta-section"><h3>Map columns and process</h3><ul><li>Choose the row label / category column and the three fields or numeric columns to count or total.</li><li>Defaults are detected by header name, not fixed Excel column letters.</li><li>For Jira exports, the preferred mapping is Issue Type → Status → Project key → Project name.</li><li>For Brand exports, the tool finds Labels and the first three Custom field (Brand) columns even when their positions change.</li><li>If the preferred headers are unavailable, the tool uses detected fallback columns. You can change every selection manually.</li><li>Select Apply column mapping to build the summary. Use the search, copy-table and Download CSV controls on the results.</li></ul></article></section></div>
 <div class="mh-meta-backdrop" id="mhPatchModal" hidden><section class="mh-meta-dialog" role="dialog" aria-modal="true" aria-labelledby="mhPatchTitle" aria-describedby="mhPatchIntro" tabindex="-1">
 <div class="mh-meta-dialog-header"><h2 id="mhPatchTitle">Patch Notes &amp; History</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close patch notes">×</button></div><p class="mh-meta-intro" id="mhPatchIntro">Version history and interface updates for Monthly AHD.</p>
-<article class="mh-meta-section"><h3>Version 1.0 — Tool information panel</h3><div class="mh-meta-date">19 November 2026</div><ul>
+<article class="mh-meta-section"><h3>Version 1.1 — Dynamic column mapping</h3><div class="mh-meta-date">10 December 2026</div><ul><li>Added header-name detection for Jira exports: Issue Type, Status, Project key and Project name.</li><li>Updated the Brand layout mapping to find Labels and repeated Custom field (Brand) columns by their headers rather than fixed Excel letters.</li><li>Kept manual column selection and generic fallback detection.</li></ul></article><article class="mh-meta-section"><h3>Version 1.0 — Tool information panel</h3><div class="mh-meta-date">19 November 2026</div><ul>
 <li>Added the Created by Mahendran Selvaraj credit and a consistent version display.</li><li>Added this Info guide with instructions for the tool's existing features.</li><li>Added a clickable Patch Notes history panel.</li><li>Kept the existing tool workflow and functionality intact.</li></ul></article></section></div>
 <script id="mh-meta-panel-script">
 (function(){
