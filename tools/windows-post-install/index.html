@@ -132,6 +132,15 @@
       .footer { flex-direction:column; }
     }
 
+    .inzone-guide{padding:15px;border:1px solid rgba(167,227,107,.22);border-radius:15px;background:linear-gradient(110deg,rgba(167,227,107,.075),rgba(255,255,255,.025))}
+    .inzone-guide-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .inzone-guide-title strong{display:block;font-size:13px}
+    .inzone-guide-title span{display:block;margin-top:2px;color:var(--muted);font-size:11px}
+    .inzone-on{flex:0 0 auto;padding:5px 10px;border:1px solid rgba(167,227,107,.32);border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:850;letter-spacing:.06em}
+    .inzone-guide ol{margin:11px 0 0;padding-left:19px;color:#d6deea;font-size:12px}
+    .inzone-guide li+li{margin-top:5px}
+    .inzone-guide .hint{margin:10px 0 0}
+    .inzone-guide a{color:var(--blue);font-weight:700}
     .audio-device-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
     .audio-device-group{min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
     .audio-device-label{display:block;margin-bottom:7px;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.14em}
@@ -227,6 +236,21 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg>
           </a>
         </div>
+        <article class="inzone-guide">
+          <div class="inzone-guide-head">
+            <div class="inzone-guide-title">
+              <strong>INZONE Buds — Recommended Gaming Audio</strong>
+              <span>Set this in Sony INZONE Hub</span>
+            </div>
+            <span class="inzone-on">SPATIAL SOUND · ON</span>
+          </div>
+          <ol>
+            <li>Open <strong>Sound Settings</strong> and switch <strong>Spatial Sound</strong> to <strong>ON</strong> for virtual 3D directional audio.</li>
+            <li>For INZONE Buds, open <strong>Sound Tone Personalization → Settings → Start</strong> and complete the guided setup. Sony's INZONE Buds instructions skip the Sound Field Personalization flow.</li>
+            <li>In Windows, select <strong>INZONE Buds - Game</strong> as the game audio output. INZONE Hub sound settings require the USB transceiver connected in <strong>PC</strong> mode; they do not apply over Bluetooth.</li>
+          </ol>
+          <p class="hint">Spatial Sound helps with directional positioning; it does not simply make footsteps louder. Compare ON and OFF in-game and keep the setting that gives you the clearest positioning. <a href="https://www.sony.com/electronics/support/headphones-gaming-headphones/wf-g700n/articles/00279035" target="_blank" rel="noopener noreferrer">Sony setup instructions ↗</a></p>
+        </article>
         <a class="resource back-resource" href="../../index.html" title="Back to the Maksoft HTML tools collection">
           <div><strong>Back to HTML Tools</strong><span>Return to the Maksoft tools collection</span></div>
           <span class="back-arrow" aria-hidden="true">←</span>
