@@ -432,7 +432,7 @@
     // Find them by header text so their Excel letters/positions can change.
     const brandColumns = normalized
       .map((h, i) => ({ h, i }))
-      .filter(x => /^custom field\\s*\\(brand\\)$/.test(x.h))
+      .filter(x => /^custom field\s*\(brand\)$/.test(x.h))
       .map(x => x.i);
     const brandLabel = findFirst(['row labels', 'labels', 'label', 'category']);
 
@@ -449,7 +449,7 @@
 
     const countColumns = normalized
       .map((h, i) => ({ h, i }))
-      .filter(x => /count of|\\bcount\\b/.test(x.h))
+      .filter(x => /count of|\bcount\b/.test(x.h))
       .map(x => x.i);
     const hasGrand = matrix.slice(headerRow + 1).some(r => r.some(v => norm(v) === 'grand total'));
     const pivotish = (label >= 0 && countColumns.length >= 2) ||
