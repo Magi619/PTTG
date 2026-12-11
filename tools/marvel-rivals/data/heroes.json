@@ -154,6 +154,17 @@
     "source": "https://rivals.gs/heroes/doctor-strange/"
   },
   {
+    "id": "dracula",
+    "name": "Dracula",
+    "roles": [
+      "Vanguard"
+    ],
+    "image": "https://cdn.source.gs/marvel-rivals/img/img-squarehead-10710010-avatar-de6e7d.webp",
+    "image_type": "default-avatar",
+    "image_source": "https://rivals.gs/cosmetics/hero-head-icon/",
+    "source": "https://rivals.gs/heroes/dracula/"
+  },
+  {
     "id": "elsa-bloodstone",
     "name": "Elsa Bloodstone",
     "roles": [
