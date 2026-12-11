@@ -1,10 +1,20 @@
 {
-  "name": "wine-case-builder-mvp",
-  "version": "1.0.0",
+  "name": "wine-case-builder",
+  "version": "2.1.0",
   "private": true,
-  "description": "Independent browser-based wine case artwork builder MVP",
+  "description": "High-resolution Wine Case Builder recreation with original template workflows and editable PSD export",
   "type": "module",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
-  "dependencies": { "express": "^4.21.2" },
-  "engines": { "node": ">=20" }
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "ag-psd": "34.2.5",
+    "express": "^4.21.2",
+    "pngjs": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20.17"
+  }
 }

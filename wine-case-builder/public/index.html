@@ -1,89 +1,43 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2c">
-  <title>Wine Case Builder — Studio</title>
-  <link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <title>Dynamic Case Builder — Wine Case Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" crossorigin href="/assets/index-BI-0wf-o.css">
+  <link rel="stylesheet" href="/assets/site-overrides.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brandmark"><span class="brand-icon">W</span><div><strong>WINE CASE BUILDER</strong><small>CREATIVE STUDIO · MVP</small></div></div>
-    <div class="top-actions"><span class="status"><i></i> Hosted workspace</span><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-  </header>
-  <main class="layout">
-    <aside class="sidebar">
-      <div class="eyebrow">01 / CONFIGURE</div>
-      <h1>Build your case.</h1>
-      <p class="intro">Arrange bottle artwork into a ready-to-export case image.</p>
-
-      <section class="section">
-        <label class="field-label" for="template">CASE TEMPLATE</label>
-        <select id="template">
-          <option value="6x2">6 × 2 · 12 bottles / 6 unique</option>
-          <option value="1x6">6 bottle · single row</option>
-          <option value="4x3">4 × 3 · 12 bottles / 4 unique</option>
-          <option value="6x2-pyramid">6 × 2 · pyramid</option>
-          <option value="12x1-pyramid">12 bottle · pyramid / unique</option>
-          <option value="12x1">12 bottle · single row / unique</option>
-          <option value="7x2">7 × 2 · 14 bottles / 7 unique</option>
-          <option value="3x1">3 bottle · single row</option>
-          <option value="2x1">2 bottle · single row</option>
-          <option value="1x1">Single bottle</option>
-        </select>
-      </section>
-
-      <section class="section">
-        <label class="field-label" for="brand">BRAND</label>
-        <select id="brand">
-          <option value="winepeople">Wine People</option>
-          <option value="theaustralianwine">The Australian Wine</option>
-          <option value="virginwine">Virgin Wine</option>
-          <option value="Velocitywine">Velocity Wine</option>
-          <option value="new zealand">New Zealand</option>
-          <option value="News24wine">News24 Wine</option>
-          <option value="custom">Custom / unbranded</option>
-        </select>
-      </section>
-
-      <section class="section">
-        <label class="field-label" for="bom">BOM / CASE ITEM CODE <span class="optional">OPTIONAL</span></label>
-        <div class="inline-field"><input id="bom" placeholder="e.g. M23356"><button id="sample" class="secondary">Sample</button></div>
-        <p class="hint">BOM auto-lookup needs your product API connection. For now, enter SKUs manually.</p>
-      </section>
-
-      <section class="section bottle-section">
-        <div class="section-heading"><label class="field-label">BOTTLE GROUPS</label><span id="group-count" class="count">6 GROUPS</span></div>
-        <div id="bottle-inputs" class="bottle-inputs"></div>
-        <p class="hint">Add a SKU and optionally an image URL for each unique bottle. Empty image URLs use a generated bottle placeholder.</p>
-      </section>
-
-      <section class="section">
-        <label class="toggle-row"><span><b>Preview background</b><small>Warm ivory canvas</small></span><input id="preview-bg" type="checkbox" checked><i></i></label>
-        <label class="toggle-row"><span><b>Export background</b><small>Include background in PNG</small></span><input id="export-bg" type="checkbox"><i></i></label>
-      </section>
-
-      <section class="section effects">
-        <div class="section-heading"><label class="field-label">BOTTLE EFFECTS</label><span class="optional">LIVE</span></div>
-        <label class="range-row"><span>Shadow <output id="shadow-value">25%</output></span><input id="shadow" type="range" min="0" max="100" value="25"></label>
-        <label class="range-row"><span>Reflection <output id="reflection-value">0%</output></span><input id="reflection" type="range" min="0" max="70" value="0"></label>
-      </section>
-
-      <div class="export-actions">
-        <button id="download-png" class="primary">→ Download PNG</button>
-        <div class="export-grid"><button id="download-web" class="secondary">Web sizes</button><button id="download-bottles" class="secondary">Bottle PNG</button></div>
-        <button id="download-psd" class="disabled" title="Planned for the next release" disabled>Layered PSD · coming next</button>
-      </div>
-      <p id="message" class="message" role="status">Ready to build.</p>
-    </aside>
-
-    <section class="workspace">
-      <div class="workspace-head"><div><div class="eyebrow">02 / LIVE PREVIEW</div><h2 id="preview-title">6 × 2 case</h2></div><div class="preview-meta"><span id="bottle-total">12 BOTTLES</span><span>1616 × 800 PX</span></div></div>
-      <div class="canvas-frame"><div class="canvas-toolbar"><span><i></i> ARTBOARD</span><span>TRANSPARENT EXPORT SUPPORTED</span></div><div class="canvas-stage"><canvas id="preview" width="1616" height="800" aria-label="Wine case preview"></canvas></div></div>
-      <div class="workspace-foot"><div><strong>Artwork preview</strong><span>Changes update automatically</span></div><div class="foot-note">Independent MVP — No original server connection</div></div>
-      <div class="info-strip"><div><b>01</b><span>Choose a layout</span></div><div><b>02</b><span>Enter bottle SKUs</span></div><div><b>03</b><span>Export transparent PNG</span></div></div>
-    </section>
-  </main>
-  <script src="/app.js"></script>
+  <div id="root"></div>
+  <div id="asset-notice" role="status" hidden></div>
+  <script type="module" crossorigin src="/assets/index-Bf7F_HhJ.js"></script>
+  <script>
+  (() => {
+    const root = document.getElementById('root');
+    const notice = document.getElementById('asset-notice');
+    const sceneTemplates = new Set([
+      'bulk-2x12', '13-6x2-1x1', 'styled-12-props', 'styled-14-nz-pyramid',
+      'styled-12-props-wood', 'styled-15-marble-steps', 'styled-12-bomg',
+      'styled-15-pairs-row', 'styled-15-pairs-steps'
+    ]);
+    const updateNotice = () => {
+      const template = root.querySelector('select');
+      if (!template || !notice) return;
+      const missingScene = sceneTemplates.has(template.value);
+      notice.hidden = !missingScene;
+      notice.textContent = missingScene
+        ? 'This layout uses original scene backgrounds or prop artwork that was not included in the supplied files. Bottle positions and product-image exports are available, but the missing scenery is shown transparent.'
+        : '';
+    };
+    new MutationObserver(updateNotice).observe(root, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['value']
+    });
+    root.addEventListener('change', updateNotice);
+  })();
+  </script>
 </body>
 </html>

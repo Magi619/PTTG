@@ -1,24 +1,25 @@
-# Wine Case Builder — independent MVP
+# Dynamic Case Builder — independent renderer
 
-An independent browser-based wine case artwork builder based on the visible workflow of the supplied reference frontend. It does not connect to the reference site's private APIs or use its private backend.
+This deployment restores the supplied Wine Case Builder frontend workflow and its 29 case templates, while replacing calls to unavailable private server endpoints with an independent, allowlisted renderer.
 
-## Included
-- 10 case layouts, including single-row, multi-row and pyramid arrangements.
-- Brand selector and editable bottle SKU groups.
-- Optional bottle image URL per group; generated bottle artwork is used when no image is supplied.
-- Live 1616 × 800 canvas preview.
-- Preview/export background controls, bottle shadow and reflection.
-- Transparent PNG export, three web image sizes and individual bottle PNG exports.
-- Express server and health endpoint.
+## Recreated functionality
+- Original-style interface with Standard Cases and Creative Cases.
+- 29 template definitions and their original canvas geometry.
+- Six brand options, dynamic bottle-group inputs, Build Case BOM lookup, and SKU-driven bottle images.
+- Transparent PNG export at each template's native canvas size.
+- Web PNG sizes following the original web export dimensions.
+- Download for AI using individual product images.
+- Editable PSD export with each bottle in its own layer.
+- Bottle shadow, angle, reflection and lying/standing behaviour for the client-side render path.
 
-## Not included yet
-- BOM lookup (requires an authorised product/catalog API).
-- Layered PSD export.
-- Accolade library and drag positioning.
-- Team login, download statistics and cloud project storage.
+## Image quality
+Production bottle artwork is loaded by SKU from the corresponding brand's public product-image host. The renderer uses the image's actual alpha bounds and scales it to the original template slot before exporting. The supplied PSD cut-outs are small reference layers (606 × 543 PSD canvas; many bottle cut-outs are under 120 px wide), so they are not enlarged as production assets.
+
+## Known missing source assets/services
+The original private server source, accolade catalogue, team/download-statistics store, and several creative-scene background/prop images were not included in the supplied files. The app does not invent those assets or data. A warning is shown for layouts that need missing scene images; bottle placement and product-image exports remain available. Team logins, persistent download statistics, and private server-only scene effects are not implemented.
 
 ## Run locally
-Requires Node.js 20 or newer.
+Requires Node.js 20.17 or newer.
 
 ```bash
 npm install
@@ -27,22 +28,5 @@ npm start
 
 Open http://localhost:3000.
 
-## Deploy
-Deploy as a Node web service (Render, Railway or similar):
-- Build command: `npm install`
-- Start command: `npm start`
-- Node.js: 20+
-
-Add authentication before exposing private product data or artwork. Keep API credentials in server-side environment variables.
-
-## Structure
-```
-wine-case-builder/
-├── package.json
-├── server.js
-├── README.md
-└── public/
-    ├── index.html
-    ├── styles.css
-    └── app.js
-```
+## Hosting
+The Render service is connected to `Magi619/PTTG`. The repository root launcher runs this package from `wine-case-builder`. Product lookups and image requests are proxied only to the six fixed brand hosts. No arbitrary URL proxying or authentication bypass is implemented.
