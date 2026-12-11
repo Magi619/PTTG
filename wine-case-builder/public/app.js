@@ -87,7 +87,7 @@ async function makeArtwork(factor, includeBg=false, id=renderId) {
   const out=document.createElement('canvas'); out.width=Math.round(manifest.canvas.width*factor); out.height=Math.round(manifest.canvas.height*factor);
   const ox=out.getContext('2d'); if(includeBg){ox.fillStyle='#f8f5ef';ox.fillRect(0,0,out.width,out.height);}
   const fx=effects(), skus=skuMap(), layers=[], failed=[];
-  for (const slot of template.slots) {
+  for (const slot of [...template.slots].sort((a,b)=>a.zIndex-b.zIndex)) {
     const sku=skus[slot.id]; if(!sku) continue;
     try { const im=await getImage(sku); if(id!==renderId) throw new Error('cancelled'); const layer=makeLayer(slot,im,factor,fx); layers.push({slot,sku,...layer}); ox.drawImage(layer.canvas,layer.left,layer.top); }
     catch(e){ if(e.message==='cancelled') throw e; failed.push(e.message); }
