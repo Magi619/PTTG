@@ -64,8 +64,8 @@ app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
     app: 'Wine Case Builder',
-    version: '2.1.0',
-    templateCount: 29,
+    version: '3.1.0',
+    templateCount: 8,
     renderer: 'template-sized PNG + editable layered PSD'
   });
 });

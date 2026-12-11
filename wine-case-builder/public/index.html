@@ -4,40 +4,122 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ee">
-  <title>Dynamic Case Builder — Wine Case Builder</title>
+  <title>Wine Case Builder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" crossorigin href="/assets/index-BI-0wf-o.css">
-  <link rel="stylesheet" href="/assets/site-overrides.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div id="root"></div>
-  <div id="asset-notice" role="status" hidden></div>
-  <script type="module" crossorigin src="/assets/index-Bf7F_HhJ.js"></script>
-  <script>
-  (() => {
-    const root = document.getElementById('root');
-    const notice = document.getElementById('asset-notice');
-    const sceneTemplates = new Set([
-      'bulk-2x12', '13-6x2-1x1', 'styled-12-props', 'styled-14-nz-pyramid',
-      'styled-12-props-wood', 'styled-15-marble-steps', 'styled-12-bomg',
-      'styled-15-pairs-row', 'styled-15-pairs-steps'
-    ]);
-    const updateNotice = () => {
-      const template = root.querySelector('select');
-      if (!template || !notice) return;
-      const missingScene = sceneTemplates.has(template.value);
-      notice.hidden = !missingScene;
-      notice.textContent = missingScene
-        ? 'This layout uses original scene backgrounds or prop artwork that was not included in the supplied files. Bottle positions and product-image exports are available, but the missing scenery is shown transparent.'
-        : '';
-    };
-    new MutationObserver(updateNotice).observe(root, {
-      childList: true, subtree: true, attributes: true, attributeFilter: ['value']
-    });
-    root.addEventListener('change', updateNotice);
-  })();
-  </script>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="wordmark"><span class="wordmark-mark">W</span><span>WINE CASE BUILDER</span></div>
+      <div class="status"><i></i><span id="service-status">Loading builder…</span></div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <div class="eyebrow">ARTWORK STUDIO</div>
+      <h1>Build your wine case.</h1>
+      <p>Choose one of your eight supplied Photoshop layouts, enter bottle SKUs or load a BOM, then export the product artwork.</p>
+    </section>
+
+    <div class="builder-grid">
+      <aside class="controls-panel">
+        <section class="panel-section">
+          <div class="section-heading"><span class="section-number">01</span><h2>Case layout</h2></div>
+          <label class="field-label" for="template">SUPPLIED PSD TEMPLATE</label>
+          <select id="template" class="control-select"></select>
+          <div id="template-summary" class="field-help"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading"><span class="section-number">02</span><h2>Product details</h2></div>
+          <label class="field-label" for="brand">BRAND</label>
+          <select id="brand" class="control-select">
+            <option value="WP">winepeople</option>
+            <option value="ADC">theaustralianwine</option>
+            <option value="VIR">virginwine</option>
+            <option value="VWS">Velocitywine</option>
+            <option value="NZ">new zealand</option>
+            <option value="N24">News24wine</option>
+          </select>
+          <label class="field-label top-gap" for="bom">BOM / CASE ITEM CODE</label>
+          <div class="input-action-row">
+            <input id="bom" class="control-input" placeholder="e.g. M23356" autocomplete="off">
+            <button id="build-case" class="button button-primary">Build Case</button>
+          </div>
+          <div id="bom-message" class="inline-message" role="status"></div>
+          <div class="sku-heading">
+            <label class="field-label">BOTTLE SKUs</label>
+            <button id="sample-skus" class="text-button" type="button">Load sample SKUs</button>
+          </div>
+          <div id="bottle-inputs" class="bottle-inputs"></div>
+          <div class="field-help">Each bottle slot is independent. Use a different SKU in every field or repeat a SKU where required.</div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading"><span class="section-number">03</span><h2>Artwork effects</h2></div>
+          <label class="check-row"><input id="preview-background" type="checkbox" checked><span>Show warm preview background</span></label>
+          <div class="range-control">
+            <div class="range-label"><label for="shadow">Bottle shadow</label><output id="shadow-value">0%</output></div>
+            <input id="shadow" type="range" min="0" max="100" step="5" value="0">
+          </div>
+          <div class="range-control">
+            <div class="range-label"><label for="shadow-angle">Shadow angle</label><output id="shadow-angle-value">0°</output></div>
+            <input id="shadow-angle" type="range" min="-80" max="80" step="5" value="0">
+          </div>
+          <div class="range-control">
+            <div class="range-label"><label for="reflection">Reflection</label><output id="reflection-value">0%</output></div>
+            <input id="reflection" type="range" min="0" max="100" step="5" value="0">
+          </div>
+        </section>
+
+        <section class="panel-section export-section">
+          <div class="section-heading"><span class="section-number">04</span><h2>Export artwork</h2></div>
+          <label class="field-label" for="resolution">PNG / PSD EXPORT SIZE</label>
+          <select id="resolution" class="control-select">
+            <option value="1" selected>1× · 606 × 543 · Native (sharpest)</option>
+            <option value="2">2× · 1212 × 1086 · Upscaled</option>
+            <option value="3">3× · 1818 × 1629</option>
+            <option value="4">4× · 2424 × 2172</option>
+          </select>
+          <div class="export-buttons">
+            <button id="download-png" class="button button-primary">Download PNG · High quality</button>
+            <button id="download-psd" class="button button-secondary">Download layered PSD</button>
+            <button id="download-web" class="button button-secondary">Download for web</button>
+            <button id="download-ai" class="button button-secondary">Download bottle images for AI</button>
+          </div>
+          <div id="export-message" class="inline-message" role="status"></div>
+        </section>
+      </aside>
+
+      <section class="preview-panel">
+        <div class="preview-heading">
+          <div><div class="eyebrow">LIVE PREVIEW</div><h2 id="preview-title">Single bottle</h2></div>
+          <div class="preview-spec"><strong id="preview-count">1 BOTTLE</strong><span id="preview-size">606 × 543 PX TEMPLATE</span></div>
+        </div>
+        <div class="canvas-card">
+          <div class="canvas-toolbar"><span><i></i> ARTBOARD</span><span>TRANSPARENT EXPORT</span></div>
+          <div id="canvas-stage" class="canvas-stage checkerboard">
+            <canvas id="preview" width="606" height="543" aria-label="Wine case artwork preview"></canvas>
+            <div id="empty-preview" class="empty-preview">Enter a bottle SKU to preview the artwork.</div>
+          </div>
+        </div>
+        <div class="preview-footer">
+          <div><strong>Original PSD layout positioning</strong><span>Coordinates and bottle slots are derived from the eight PSDs you uploaded.</span></div>
+          <div id="image-quality-note" class="quality-note">Product images are loaded at source resolution.</div>
+        </div>
+        <div class="template-strip">
+          <div><b>8</b><span>Supplied layouts only</span></div>
+          <div><b>606 × 543</b><span>Original template canvas</span></div>
+          <div><b>4×</b><span>Maximum export scale</span></div>
+        </div>
+      </section>
+    </div>
+    <footer class="app-footer">Wine Case Builder</footer>
+  </main>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,595 @@
+{
+  "canvas": {
+    "width": 606,
+    "height": 543
+  },
+  "source": "User-supplied PSD template layouts",
+  "templates": [
+    {
+      "id": "1-bottle",
+      "label": "Single bottle",
+      "sourcePsd": "Bottle case 1 bottles(1).psd",
+      "bottleCount": 1,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 251,
+          "y": 85,
+          "width": 102,
+          "height": 380,
+          "zIndex": 0
+        }
+      ]
+    },
+    {
+      "id": "2-bottles",
+      "label": "2 bottles",
+      "sourcePsd": "Bottle case 2 bottles.psd",
+      "bottleCount": 2,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 189,
+          "y": 97,
+          "width": 96,
+          "height": 360,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 320,
+          "y": 97,
+          "width": 96,
+          "height": 360,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "3-bottles",
+      "label": "3 bottles",
+      "sourcePsd": "Bottle case 3 bottles.psd",
+      "bottleCount": 3,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 196,
+          "y": 95,
+          "width": 82,
+          "height": 362,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 259,
+          "y": 84,
+          "width": 86,
+          "height": 381,
+          "zIndex": 1
+        },
+        {
+          "id": "bottle_3",
+          "label": "Bottle 3",
+          "x": 327,
+          "y": 95,
+          "width": 82,
+          "height": 362,
+          "zIndex": 2
+        }
+      ]
+    },
+    {
+      "id": "4-bottles",
+      "label": "4 bottles",
+      "sourcePsd": "Bottle case 4 bottles.psd",
+      "bottleCount": 4,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 165,
+          "y": 97,
+          "width": 96,
+          "height": 360,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 230,
+          "y": 85,
+          "width": 102,
+          "height": 379,
+          "zIndex": 1
+        },
+        {
+          "id": "bottle_3",
+          "label": "Bottle 3",
+          "x": 301,
+          "y": 97,
+          "width": 96,
+          "height": 360,
+          "zIndex": 2
+        },
+        {
+          "id": "bottle_4",
+          "label": "Bottle 4",
+          "x": 365,
+          "y": 108,
+          "width": 91,
+          "height": 342,
+          "zIndex": 3
+        }
+      ]
+    },
+    {
+      "id": "6-bottles",
+      "label": "6 bottles",
+      "sourcePsd": "Bottle case 6 bottles.psd",
+      "bottleCount": 6,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 103,
+          "y": 107,
+          "width": 100,
+          "height": 343,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 161,
+          "y": 95,
+          "width": 106,
+          "height": 362,
+          "zIndex": 1
+        },
+        {
+          "id": "bottle_3",
+          "label": "Bottle 3",
+          "x": 224,
+          "y": 84,
+          "width": 120,
+          "height": 380,
+          "zIndex": 2
+        },
+        {
+          "id": "bottle_4",
+          "label": "Bottle 4",
+          "x": 297,
+          "y": 94,
+          "width": 105,
+          "height": 363,
+          "zIndex": 3
+        },
+        {
+          "id": "bottle_5",
+          "label": "Bottle 5",
+          "x": 360,
+          "y": 104,
+          "width": 101,
+          "height": 346,
+          "zIndex": 4
+        },
+        {
+          "id": "bottle_6",
+          "label": "Bottle 6",
+          "x": 416,
+          "y": 113,
+          "width": 96,
+          "height": 329,
+          "zIndex": 5
+        }
+      ]
+    },
+    {
+      "id": "12-bottles",
+      "label": "12 bottles",
+      "sourcePsd": "Bottle case 12 bottles(1).psd",
+      "bottleCount": 12,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 41,
+          "y": 137,
+          "width": 78,
+          "height": 294,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 73,
+          "y": 126,
+          "width": 82,
+          "height": 310,
+          "zIndex": 1
+        },
+        {
+          "id": "bottle_3",
+          "label": "Bottle 3",
+          "x": 106,
+          "y": 115,
+          "width": 87,
+          "height": 326,
+          "zIndex": 2
+        },
+        {
+          "id": "bottle_4",
+          "label": "Bottle 4",
+          "x": 145,
+          "y": 107,
+          "width": 92,
+          "height": 344,
+          "zIndex": 3
+        },
+        {
+          "id": "bottle_5",
+          "label": "Bottle 5",
+          "x": 190,
+          "y": 96,
+          "width": 96,
+          "height": 360,
+          "zIndex": 4
+        },
+        {
+          "id": "bottle_6",
+          "label": "Bottle 6",
+          "x": 239,
+          "y": 83,
+          "width": 102,
+          "height": 381,
+          "zIndex": 5
+        },
+        {
+          "id": "bottle_7",
+          "label": "Bottle 7",
+          "x": 293,
+          "y": 96,
+          "width": 96,
+          "height": 360,
+          "zIndex": 6
+        },
+        {
+          "id": "bottle_8",
+          "label": "Bottle 8",
+          "x": 341,
+          "y": 107,
+          "width": 92,
+          "height": 344,
+          "zIndex": 7
+        },
+        {
+          "id": "bottle_9",
+          "label": "Bottle 9",
+          "x": 385,
+          "y": 115,
+          "width": 87,
+          "height": 326,
+          "zIndex": 8
+        },
+        {
+          "id": "bottle_10",
+          "label": "Bottle 10",
+          "x": 424,
+          "y": 126,
+          "width": 82,
+          "height": 310,
+          "zIndex": 9
+        },
+        {
+          "id": "bottle_11",
+          "label": "Bottle 11",
+          "x": 458,
+          "y": 137,
+          "width": 78,
+          "height": 294,
+          "zIndex": 10
+        },
+        {
+          "id": "bottle_12",
+          "label": "Bottle 12",
+          "x": 491,
+          "y": 147,
+          "width": 74,
+          "height": 279,
+          "zIndex": 11
+        }
+      ]
+    },
+    {
+      "id": "12-plus-3",
+      "label": "12 + 3 bottles",
+      "sourcePsd": "Bottle case 12+3 bottles.psd",
+      "bottleCount": 15,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 10,
+          "y": 153,
+          "width": 66,
+          "height": 247,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 36,
+          "y": 143,
+          "width": 69,
+          "height": 262,
+          "zIndex": 1
+        },
+        {
+          "id": "bottle_3",
+          "label": "Bottle 3",
+          "x": 64,
+          "y": 135,
+          "width": 74,
+          "height": 274,
+          "zIndex": 2
+        },
+        {
+          "id": "bottle_4",
+          "label": "Bottle 4",
+          "x": 97,
+          "y": 127,
+          "width": 78,
+          "height": 290,
+          "zIndex": 3
+        },
+        {
+          "id": "bottle_5",
+          "label": "Bottle 5",
+          "x": 135,
+          "y": 118,
+          "width": 81,
+          "height": 304,
+          "zIndex": 4
+        },
+        {
+          "id": "bottle_6",
+          "label": "Bottle 6",
+          "x": 177,
+          "y": 107,
+          "width": 85,
+          "height": 321,
+          "zIndex": 5
+        },
+        {
+          "id": "bottle_7",
+          "label": "Bottle 7",
+          "x": 222,
+          "y": 118,
+          "width": 81,
+          "height": 304,
+          "zIndex": 6
+        },
+        {
+          "id": "bottle_8",
+          "label": "Bottle 8",
+          "x": 263,
+          "y": 127,
+          "width": 78,
+          "height": 290,
+          "zIndex": 7
+        },
+        {
+          "id": "bottle_9",
+          "label": "Bottle 9",
+          "x": 299,
+          "y": 135,
+          "width": 74,
+          "height": 274,
+          "zIndex": 8
+        },
+        {
+          "id": "bottle_10",
+          "label": "Bottle 10",
+          "x": 332,
+          "y": 143,
+          "width": 69,
+          "height": 262,
+          "zIndex": 9
+        },
+        {
+          "id": "bottle_11",
+          "label": "Bottle 11",
+          "x": 362,
+          "y": 153,
+          "width": 66,
+          "height": 247,
+          "zIndex": 10
+        },
+        {
+          "id": "bottle_12",
+          "label": "Bottle 12",
+          "x": 388,
+          "y": 161,
+          "width": 63,
+          "height": 236,
+          "zIndex": 11
+        },
+        {
+          "id": "bottle_13",
+          "label": "Bottle 13",
+          "x": 460,
+          "y": 171,
+          "width": 59,
+          "height": 220,
+          "zIndex": 12
+        },
+        {
+          "id": "bottle_14",
+          "label": "Bottle 14",
+          "x": 498,
+          "y": 163,
+          "width": 62,
+          "height": 232,
+          "zIndex": 13
+        },
+        {
+          "id": "bottle_15",
+          "label": "Bottle 15",
+          "x": 540,
+          "y": 171,
+          "width": 59,
+          "height": 220,
+          "zIndex": 14
+        }
+      ]
+    },
+    {
+      "id": "15-bottles",
+      "label": "15 bottles",
+      "sourcePsd": "Bottle case 15 bottles.psd",
+      "bottleCount": 15,
+      "slots": [
+        {
+          "id": "bottle_1",
+          "label": "Bottle 1",
+          "x": 37,
+          "y": 190,
+          "width": 62,
+          "height": 233,
+          "zIndex": 0
+        },
+        {
+          "id": "bottle_2",
+          "label": "Bottle 2",
+          "x": 60,
+          "y": 183,
+          "width": 66,
+          "height": 245,
+          "zIndex": 1
+        },
+        {
+          "id": "bottle_3",
+          "label": "Bottle 3",
+          "x": 85,
+          "y": 174,
+          "width": 69,
+          "height": 258,
+          "zIndex": 2
+        },
+        {
+          "id": "bottle_4",
+          "label": "Bottle 4",
+          "x": 112,
+          "y": 164,
+          "width": 72,
+          "height": 272,
+          "zIndex": 3
+        },
+        {
+          "id": "bottle_5",
+          "label": "Bottle 5",
+          "x": 142,
+          "y": 156,
+          "width": 76,
+          "height": 286,
+          "zIndex": 4
+        },
+        {
+          "id": "bottle_6",
+          "label": "Bottle 6",
+          "x": 176,
+          "y": 146,
+          "width": 80,
+          "height": 301,
+          "zIndex": 5
+        },
+        {
+          "id": "bottle_7",
+          "label": "Bottle 7",
+          "x": 215,
+          "y": 137,
+          "width": 85,
+          "height": 317,
+          "zIndex": 6
+        },
+        {
+          "id": "bottle_8",
+          "label": "Bottle 8",
+          "x": 258,
+          "y": 127,
+          "width": 89,
+          "height": 333,
+          "zIndex": 7
+        },
+        {
+          "id": "bottle_9",
+          "label": "Bottle 9",
+          "x": 305,
+          "y": 137,
+          "width": 85,
+          "height": 317,
+          "zIndex": 8
+        },
+        {
+          "id": "bottle_10",
+          "label": "Bottle 10",
+          "x": 348,
+          "y": 146,
+          "width": 80,
+          "height": 301,
+          "zIndex": 9
+        },
+        {
+          "id": "bottle_11",
+          "label": "Bottle 11",
+          "x": 385,
+          "y": 156,
+          "width": 76,
+          "height": 286,
+          "zIndex": 10
+        },
+        {
+          "id": "bottle_12",
+          "label": "Bottle 12",
+          "x": 421,
+          "y": 164,
+          "width": 72,
+          "height": 272,
+          "zIndex": 11
+        },
+        {
+          "id": "bottle_13",
+          "label": "Bottle 13",
+          "x": 451,
+          "y": 174,
+          "width": 69,
+          "height": 258,
+          "zIndex": 12
+        },
+        {
+          "id": "bottle_14",
+          "label": "Bottle 14",
+          "x": 479,
+          "y": 183,
+          "width": 66,
+          "height": 245,
+          "zIndex": 13
+        },
+        {
+          "id": "bottle_15",
+          "label": "Bottle 15",
+          "x": 505,
+          "y": 190,
+          "width": 62,
+          "height": 233,
+          "zIndex": 14
+        }
+      ]
+    }
+  ]
+}

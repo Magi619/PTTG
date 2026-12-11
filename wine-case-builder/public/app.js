@@ -1,31 +1,180 @@
-const W=1616,H=800,$=id=>document.getElementById(id),canvas=$('preview'),ctx=canvas.getContext('2d');
-const templates={
-'6x2':{label:'6 × 2 case',groups:6,total:12,slots:[[1,150,75,182,679],[2,405,75,181,680],[3,641,75,182,679],[4,914,75,181,680],[5,1152,75,182,679],[6,1405,75,181,680],[1,27,29,201,749],[2,269,29,200,750],[3,518,29,201,749],[4,778,29,200,750],[5,1029,29,201,749],[6,1269,29,200,750]]},
-'1x6':{label:'6 bottle case',groups:6,total:6,slots:Array.from({length:6},(_,i)=>[i+1,77+i*251,29,201,749])},
-'4x3':{label:'4 × 3 case',groups:4,total:12,slots:[[1,107,72,183,679],[1,343,72,183,679],[2,450,71,185,682],[2,660,71,185,682],[3,748,70,195,680],[3,989,70,195,680],[4,1093,71,196,679],[4,1313,71,196,679],[1,211,26,201,749],[2,542,25,203,753],[3,857,24,215,751],[4,1190,25,216,750]]},
-'6x2-pyramid':{label:'6 × 2 pyramid',groups:6,total:12,slots:Array.from({length:12},(_,i)=>[Math.floor(i/2)+1,100+i*118,70+(i%2)*25,165,650])},
-'12x1-pyramid':{label:'12 bottle pyramid',groups:12,total:12,slots:Array.from({length:12},(_,i)=>[i+1,60+i*128,45,138,735])},
-'12x1':{label:'12 bottle case',groups:12,total:12,slots:Array.from({length:12},(_,i)=>[i+1,20+i*132,45,138,735])},
-'7x2':{label:'7 × 2 case',groups:7,total:14,slots:Array.from({length:14},(_,i)=>[i%7+1,30+(i%7)*225,i<7?28:92,205,i<7?748:680])},
-'3x1':{label:'3 bottle case',groups:3,total:3,slots:[1,2,3].map((n,i)=>[n,328+i*251,29,201,749])},
-'2x1':{label:'2 bottle case',groups:2,total:2,slots:[[1,582,29,201,749],[2,834,29,200,750]]},
-'1x1':{label:'Single bottle',groups:1,total:1,slots:[[1,707,25,202,750]]}};
-let bottleData=[],images={};
-function template(){return templates[$('template').value]||templates['6x2']}
-function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;')}
-function initInputs(keep=true){const t=template(),old=keep?bottleData:[];bottleData=Array.from({length:t.groups},(_,i)=>({group:i+1,sku:old[i]?.sku||'',url:old[i]?.url||''}));$('group-count').textContent=t.groups+' GROUPS';$('bottle-inputs').innerHTML='';bottleData.forEach((b,i)=>{const row=document.createElement('div');row.className='bottle-row';row.innerHTML='<label>Group '+(i+1)+'</label><input class="sku" placeholder="SKU / code" value="'+esc(b.sku)+'"><label>Image URL</label><input class="image-url" placeholder="https://… (optional)" value="'+esc(b.url)+'">';$('bottle-inputs').append(row);row.querySelector('.sku').addEventListener('input',e=>{b.sku=e.target.value;draw()});row.querySelector('.image-url').addEventListener('change',e=>{b.url=e.target.value.trim();loadImage(b.group,b.url);draw()})});$('preview-title').textContent=t.label;$('bottle-total').textContent=t.total+' BOTTLES';draw()}
-function loadImage(group,url){delete images[group];if(!url)return;const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{images[group]=im;draw()};im.onerror=()=>msg('Image could not load. Check URL and CORS permissions.');im.src=url}
-function bottleSvg(sku,brand){const hue=[...String(sku||brand||'wine')].reduce((a,c)=>a+c.charCodeAt(0)*17,0)%360,label=String(sku||'WINE').slice(0,14).replace(/[<>&]/g,'');return '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="800"><defs><linearGradient id="g"><stop stop-color="#172a25"/><stop offset=".5" stop-color="#345247"/><stop offset="1" stop-color="#101f1b"/></linearGradient></defs><ellipse cx="120" cy="774" rx="83" ry="15" fill="#111" opacity=".14"/><path d="M91 28h58v120c0 30 8 50 25 76 17 28 29 56 29 101v390c0 28-18 45-46 45H83c-28 0-46-17-46-45V325c0-45 12-73 29-101 17-26 25-46 25-76z" fill="url(#g)" stroke="#101b18" stroke-width="5"/><path d="M91 30h58v110H91z" fill="#9b1e2b"/><path d="M44 344q76-24 152 0v230q-76 22-152 0z" fill="#f2e8d3" stroke="#c6b48f" stroke-width="4"/><path d="M44 344q76-24 152 0v230q-76 22-152 0z" fill="hsl('+hue+' 22% 92%)" opacity=".28"/><text x="120" y="405" text-anchor="middle" font-family="Georgia" font-size="17" fill="#273a32">'+(brand==='custom'?'':brand.toUpperCase().slice(0,17))+'</text><path d="M62 424h116" stroke="#a58b5d"/><text x="120" y="477" text-anchor="middle" font-family="Georgia" font-size="20" font-weight="bold" fill="#29372f">'+label+'</text><text x="120" y="510" text-anchor="middle" font-family="Arial" font-size="12" fill="#6c6c5e">ESTATE WINE</text></svg>'}
-function svgImage(svg){return new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
-async function render(target,bg){target.clearRect(0,0,W,H);if(bg){target.fillStyle='#f8f5ef';target.fillRect(0,0,W,H)}const brand=$('brand').value;for(const slot of [...template().slots].sort((a,b)=>(a[5]||0)-(b[5]||0))){const [g,x,y,w,h]=slot;const b=bottleData[g-1]||{};const im=images[g]||await svgImage(bottleSvg(b.sku,brand));if(!im)continue;const shadow=+$('shadow').value/100;target.save();if(shadow){target.shadowColor='rgba(15,20,25,'+shadow*.48+')';target.shadowBlur=18*shadow;target.shadowOffsetX=5*shadow;target.shadowOffsetY=12*shadow}target.drawImage(im,x,y,w,h);target.restore();const reflection=+$('reflection').value/100;if(reflection){target.save();target.globalAlpha=reflection*.35;target.translate(0,2*y+h*2);target.scale(1,-.24);target.drawImage(im,x,y,w,h);target.restore()}}}
-function draw(){render(ctx,$('preview-bg').checked)}
-function msg(s){$('message').textContent=s}
-function download(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
-async function exportPng(width,name){const out=document.createElement('canvas');out.width=width;out.height=Math.round(H*width/W);const c=out.getContext('2d');c.scale(width/W,width/W);await render(c,$('export-bg').checked);const blob=await new Promise(r=>out.toBlob(r,'image/png'));download(blob,name)}
-$('template').addEventListener('change',()=>initInputs());$('brand').addEventListener('change',draw);$('preview-bg').addEventListener('change',draw);$('export-bg').addEventListener('change',()=>msg($('export-bg').checked?'PNG exports include background.':'PNG exports use transparency.'));['shadow','reflection'].forEach(id=>$(id).addEventListener('input',()=>{$(id+'-value').textContent=$(id).value+'%';draw()}));
-$('sample').addEventListener('click',()=>{const demo=['WP-CHARDONNAY-01','WP-SHIRAZ-02','WP-PINOT-03','WP-ROSE-04','WP-CABERNET-05','WP-RIESLING-06'];bottleData.forEach((b,i)=>{b.sku=demo[i%demo.length];const el=$('bottle-inputs').children[i]?.querySelector('.sku');if(el)el.value=b.sku});$('bom').value='DEMO-CASE-001';msg('Sample case loaded. Replace demo SKUs with your own.');draw()});
-$('download-png').addEventListener('click',async()=>{try{msg('Rendering PNG…');await exportPng(W,($('bom').value.trim()||'wine-case')+'.png');msg('PNG exported.')}catch(e){msg('Export failed: '+e.message)}});
-$('download-web').addEventListener('click',async()=>{for(const w of [1616,1200,800])await exportPng(w,'wine-case-'+w+'px.png');msg('Web sizes exported.')});
-$('download-bottles').addEventListener('click',async()=>{let n=0;for(const b of bottleData){if(!b.sku&&!images[b.group])continue;const c=document.createElement('canvas');c.width=480;c.height=1600;const x=c.getContext('2d'),im=images[b.group]||await svgImage(bottleSvg(b.sku,$('brand').value));if(im)x.drawImage(im,0,0,480,1600);const blob=await new Promise(r=>c.toBlob(r,'image/png'));download(blob,(b.sku||'bottle-'+b.group)+'.png');n++}msg(n?n+' bottle PNGs exported.':'Enter at least one SKU.')});
-fetch('/api/health').then(r=>r.json()).then(d=>msg(d.app+' ready · '+d.version)).catch(()=>msg('Preview ready.'));
-initInputs(false);
+const $ = (id) => document.getElementById(id);
+const canvas = $('preview');
+const ctx = canvas.getContext('2d');
+const imageCache = new Map();
+const boundsCache = new WeakMap();
+const PREVIEW_SCALE = 3;
+const sampleSkus = ['3864325','3843025','4632025','4655422','4540124','4660623','4671223','4718326','4613925','4534123','4108325','4513323','4516824','4614124','2265525'];
+let manifest;
+let template;
+let renderId = 0;
+let previewTimer;
+
+const brand = () => $('brand').value;
+const scale = () => Number($('resolution').value) || 3;
+const skuMap = () => Object.fromEntries(template.slots.map(s => [s.id, $(s.id)?.value.trim() || '']));
+const effects = () => ({ shadow: Number($('shadow').value) / 100, angle: Number($('shadow-angle').value), reflection: Number($('reflection').value) / 100 });
+const safeName = v => String(v || template.id).trim().replace(/[^A-Za-z0-9._-]+/g, '-') || 'wine-case';
+
+function message(id, value, type = 'info') {
+  $(id).textContent = value || '';
+  $(id).dataset.kind = type;
+}
+function busy(id, value, label) {
+  const b = $(id);
+  if (!b.dataset.label) b.dataset.label = b.textContent;
+  b.disabled = value;
+  b.textContent = value ? label : b.dataset.label;
+}
+function save(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+function toBlob(c) {
+  return new Promise((resolve, reject) => c.toBlob(b => b ? resolve(b) : reject(new Error('PNG export failed.')), 'image/png'));
+}
+function productUrl(sku) {
+  return `/api/bottle-image?${new URLSearchParams({ brandAbbreviation: brand(), sku })}`;
+}
+function getImage(sku) {
+  const key = `${brand()}:${sku}`;
+  if (!imageCache.has(key)) imageCache.set(key, new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => { imageCache.delete(key); reject(new Error(`Product image not found for SKU ${sku}.`)); };
+    image.src = productUrl(sku);
+  }));
+  return imageCache.get(key);
+}
+function getBounds(image) {
+  if (boundsCache.has(image)) return boundsCache.get(image);
+  const w = image.naturalWidth, h = image.naturalHeight;
+  if (!w || !h || w > 6000 || h > 6000) throw new Error('Product image dimensions are not supported.');
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(image, 0, 0);
+  const p = x.getImageData(0, 0, w, h).data;
+  let l=w,t=h,r=-1,b=-1;
+  for (let y=0;y<h;y++) for (let xx=0;xx<w;xx++) if (p[(y*w+xx)*4+3] > 8) { l=Math.min(l,xx); r=Math.max(r,xx); t=Math.min(t,y); b=Math.max(b,y); }
+  const bounds = r < l || b < t ? {x:0,y:0,width:w,height:h} : {x:l,y:t,width:r-l+1,height:b-t+1};
+  boundsCache.set(image,bounds); return bounds;
+}
+function makeLayer(slot, image, factor, fx) {
+  const crop = getBounds(image), h = Math.round(slot.height*factor), w = Math.max(1,Math.round(crop.width*h/crop.height));
+  const reflectH = fx.reflection ? Math.round(h*.24*fx.reflection) : 0;
+  const pad = fx.shadow ? Math.max(4,Math.round(h*.045)) : 0;
+  const c = document.createElement('canvas'); c.width=w+pad*2; c.height=h+reflectH+pad*2;
+  const x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high';
+  if (fx.shadow) {
+    const a=fx.angle*Math.PI/180;
+    x.save(); x.globalAlpha=fx.shadow*.55; x.filter=`blur(${Math.max(2,h*.012)}px)`; x.fillStyle='#111820';
+    x.beginPath(); x.ellipse(pad+w/2+Math.sin(a)*h*.045,pad+h, w*(.34+fx.shadow*.17), Math.max(4,h*(.015+fx.shadow*.018)),0,0,Math.PI*2); x.fill(); x.restore();
+  }
+  x.drawImage(image,crop.x,crop.y,crop.width,crop.height,pad,pad,w,h);
+  if (reflectH) {
+    const r=document.createElement('canvas'); r.width=w; r.height=reflectH; const rx=r.getContext('2d');
+    rx.save(); rx.translate(0,reflectH-1); rx.scale(1,-1);
+    const sh=Math.max(1,Math.round(crop.height*reflectH/h));
+    rx.drawImage(image,crop.x,crop.y+crop.height-sh,crop.width,sh,0,0,w,reflectH); rx.restore();
+    rx.globalCompositeOperation='destination-in'; const g=rx.createLinearGradient(0,0,0,reflectH);
+    g.addColorStop(0,`rgba(0,0,0,${fx.reflection*.36})`); g.addColorStop(1,'rgba(0,0,0,0)'); rx.fillStyle=g; rx.fillRect(0,0,w,reflectH);
+    x.drawImage(r,pad,pad+h);
+  }
+  return { canvas:c, left:Math.round(slot.x*factor-pad+(slot.width*factor-w)/2), top:Math.round(slot.y*factor-pad), image };
+}
+async function makeArtwork(factor, includeBg=false, id=renderId) {
+  const out=document.createElement('canvas'); out.width=Math.round(manifest.canvas.width*factor); out.height=Math.round(manifest.canvas.height*factor);
+  const ox=out.getContext('2d'); if(includeBg){ox.fillStyle='#f8f5ef';ox.fillRect(0,0,out.width,out.height);}
+  const fx=effects(), skus=skuMap(), layers=[], failed=[];
+  for (const slot of template.slots) {
+    const sku=skus[slot.id]; if(!sku) continue;
+    try { const im=await getImage(sku); if(id!==renderId) throw new Error('cancelled'); const layer=makeLayer(slot,im,factor,fx); layers.push({slot,sku,...layer}); ox.drawImage(layer.canvas,layer.left,layer.top); }
+    catch(e){ if(e.message==='cancelled') throw e; failed.push(e.message); }
+  }
+  if (id!==renderId) throw new Error('The case changed during rendering. Please try again.');
+  return {canvas:out,layers,failed};
+}
+function schedulePreview(){ clearTimeout(previewTimer); previewTimer=setTimeout(drawPreview,120); }
+async function drawPreview(){
+  const id=++renderId; ctx.clearRect(0,0,canvas.width,canvas.height);
+  if($('preview-background').checked){ctx.fillStyle='#f8f5ef';ctx.fillRect(0,0,canvas.width,canvas.height);}
+  const count=Object.values(skuMap()).filter(Boolean).length; $('empty-preview').hidden=!!count;
+  if(!count){$('image-quality-note').textContent='Enter product SKUs to load the original bottle artwork.';return;}
+  $('image-quality-note').textContent='Loading original product images…';
+  try {
+    const result=await makeArtwork(PREVIEW_SCALE,$('preview-background').checked,id);
+    ctx.drawImage(result.canvas,0,0);
+    const minSource=Math.min(...result.layers.map(l=>l.image.naturalHeight));
+    const target=Math.max(...result.layers.map(l=>Math.round(l.slot.height*scale())));
+    const quality=$('image-quality-note');
+    quality.classList.toggle('quality-warning',minSource<target);
+    quality.textContent=`Source image minimum side ${minSource}px · selected ${scale()}× export needs up to ${taret}px — this export will upscale the source and cannot add missing detail.';}
+    else { quality.textContent='Source pixels are sufficient.';}
+    if (result.failed.length) message('bom-message',result.failed.join(' '),'error');
+    else message('bom-message','');
+  } catch(e) { if(e.message!=='The case changed during rendering. Please try again.') message('bom-message',e.message,'error'); }
+}
+function setTemplate(t,keep=true){
+  const old=keep?skuMap():{}; template=t; $('bottle-inputs').innerHTML='';
+  t.slots.forEach(s=>{
+    const d=document.createElement('div');d.className='bottle-field';
+    const l=document.createElement('label');l.htmlFor=s.id;l.textContent=s.label;
+    const i=document.createElement('input');i.id=s.id;i.name=s.id;i.placeholder='SKU / item code';i.autocomplete='off';i.value=old[s.id]||'';
+    i.addEventListener('input',schedulePreview);d.append(l,i);$('bottle-inputs').append(d);
+  });
+  $('preview-title').textContent=t.label;
+  $('preview-count').textContent=`${t.bottleCount} ${t.bottleCount===1?'BOTTLE':'BOTTLES'}`;
+  $('preview-size').textContent=`${manifest.canvas.width} × ${manifest.canvas.height} PX TEMPLATE`;
+  $('template-summary').textContent=`${t.bottleCount} independent bottle slots · ${t.sourcePsd}`;
+  canvas.width=manifest.canvas.width*PREVIEW_SCALE;canvas.height=manifest.canvas.height*PREVIEW_SCALE;schedulePreview();
+}
+async function exportPng(){
+  busy('download-png',true,'Rendering PNG…');
+  try{const f=scale(),r=await makeArtwork(f,false);if(r.failed.length)throw new Error(r.failed.join(' '));if(!r.layers.length)throw new Error('Enter at least one bottle SKU.');save(await toBlob(r.canvas),`${safeName($('bom').value)}-${f}x.png`);message('export-message',`PNG exported: ${r.canvas.width} × ${r.canvas.height}px.`,'success');}
+  catch(e){message('export-message',e.message,'error');}finally{busy('download-png',false);}
+}
+async function exportWeb(){
+  busy('download-web',true,'Rendering web sizes…');
+  try{if(!Object.values(skuMap()).some(Boolean))throw new Error('Enter at least one bottle SKU.');const ratio=manifest.canvas.height/manifest.canvas.width;
+    for(const w of [1200,1800]){const r=await makeArtwork(w/manifest.canvas.width,false);if(r.failed.length)throw new Error(r.failed.join(' '));save(await toBlob(r.canvas),`${safeName($('bom').value)}-web-${w}w.png`);await new Promise(ok=>setTimeout(ok,200));}
+    message('export-message',`Web PNGs exported at 1200 × ${Math.round(1200*ratio)} and 1800 × ${Math.round(1800*ratio)}px.`,'success');
+  }catch(e){message('export-message',e.message,'error');}finally{busy('download-web',false);}
+}
+async function exportPsd(){
+  busy('download-psd',true,'Building layered PSD…');
+  try{const f=scale(),r=await makeArtwork(f,false);if(r.failed.length)throw new Error(r.failed.join(' '));if(!r.layers.length)throw new Error('Enter at least one bottle SKU.');
+    const layers=r.layers.map(l=>({name:`${l.slot.label} — ${l.sku}`,left:l.left,top:l.top,png:l.canvas.toDataURL('image/png').split(',')[1]}));
+    const res=await fetch('/api/render-case-psd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({width:r.canvas.width,height:r.canvas.height,filename:safeName($('bom').value),layers})});
+    if(!res.ok){const err=await res.json().catch(()=>({}));throw new Error(err.error||'PSD export failed.');}
+    save(await res.blob(),`${safeName($('bom').value)}-${f}x-layered.psd`);message('export-message',`PSD exported with ${layers.length} separate bottle layers.`,'success');
+  }catch(e){message('export-message',e.message,'error');}finally{busy('download-psd',false);}
+}
+async function exportAi(){
+  busy('download-ai',true,'Preparing bottle images…');
+  try{const skus=Object.values(skuMap()).filter(Boolean);if(!skus.length)throw new Error('Enter at least one bottle SKU.');
+    for(const sku of [...new Set(skus)]){const im=await getImage(sku);const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);save(await toBlob(c),`${safeName(sku)}.png`);await new Promise(ok=>setTimeout(ok,150));}
+    message('export-message',`${new Set(skus).size} original product image(s) downloaded.`,'success');
+  }catch(e){message('export-message',e.message,'error');}finally{busy('download-ai',false);}
+}
+async function buildBom(){
+  const bom=$('bom').value.trim();if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(bom)){message('bom-message','Enter a valid BOM / case item code.','error');return;}
+  busy('build-case',true,'Loading BOM…');
+  try{const res=await fetch(`/api/product-case/${brand()}/${encodeURIComponent(bom)}`);const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||`BOM lookup failed (${res.status}).`);
+    const items=data?.response?.contentProducts||data?.contentProducts||data?.products||[];const codes=items.map(x=>x?.referencedProduct?.itemCode||x?.itemCode||x?.sku||'').filter(Boolean);if(!codes.length)throw new Error(`No bottle SKUs returned for BOM ${bom}.`);
+    template.slots.forEach((s,i)=>{if($(s.id))$(s.id).value=codes[i]||'';});schedulePreview();message('bom-message',`Loaded ${Math.min(codes.length,template.bottleCount)} SKUs.`,'success');
+  }catch(e){message('bom-message',e.message,'error');}finally{busy('build-case',false);}
+}
+async function init(){
+  const res=await fetch('/templates.json',{cache:'no-store'});if(!res.ok)throw new Error('Could not load the eight PSD layouts.');manifest=await res.json();
+  const select=$('template');manifest.templates.forEach(t=>{const o=document.createElement('option');o.value=t.id;o.textContent=t.label;select.append(o);});
+  setTemplate(manifest.templates[0],false);select.addEventListener('change',()=>setTemplate(manifest.templates.find(t=>t.id===select.value)));
+  $('brand').addEventListener('change',()=>{imageCache.clear();schedulePreview();});$('preview-background').addEventListener('change',schedulePreview);
+  $('sample-skus').addEventListener('click',()=>{template.slots.forEach((s,i)=>{if($(s.id))$(s.id).value=sampleSkus[i%sampleSkus.length];});schedulePreview();});
+  $('build-case').addEventListener('click',buildBom);$('download-png').addEventListener('click',exportPng);$('download-psd').addEventListener('click',exportPsd);$('download-web').addEventListener('click',exportWeb);$('download-ai').addEventListener('click',exportAi);
+  $('shadow').addEventListener('input',()=>{$('shadow-value').value=`${$('shadow').value}%`;schedulePreview();});
+  $('shadow-angle').addEventListener('input',()=>{$('shadow-angle-value').value=`${$('shadow-angle').value}°`;schedulePreview();});
+  $('reflection').addEventListener('input',()=>{$('reflection-value').value=`${$('reflection').value}%`;schedulePreview();});
+  const health=await fetch('/api/health').then(r=>r.json()).catch(()=>null);$('service-status').textContent=health?.ok?'Ready · 8 supplied PSD layouts':'Preview ready';
+}
+init().catch(e=>{$('service-status').textContent='Could not initialise';message('export-message',e.message,'error');});
