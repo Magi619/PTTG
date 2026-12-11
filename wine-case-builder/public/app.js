@@ -109,8 +109,9 @@ async function drawPreview(){
     const target=Math.max(...result.layers.map(l=>Math.round(l.slot.height*scale())));
     const quality=$('image-quality-note');
     quality.classList.toggle('quality-warning',minSource<target);
-    quality.textContent=`Source image minimum side ${minSource}px · selected ${scale()}× export needs up to ${taret}px — this export will upscale the source and cannot add missing detail.';}
-    else { quality.textContent='Source pixels are sufficient.';}
+    quality.textContent = minSource < target
+      ? `Source image minimum side ${minSource}px · selected ${scale()}× export needs up to ${target}px — this export will upscale the source and cannot add missing detail.`
+      : 'Source pixels are sufficient.';
     if (result.failed.length) message('bom-message',result.failed.join(' '),'error');
     else message('bom-message','');
   } catch(e) { if(e.message!=='The case changed during rendering. Please try again.') message('bom-message',e.message,'error'); }
