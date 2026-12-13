@@ -1,0 +1,265 @@
+/* Shared Maksoft theme for every browser tool.
+   The preference is stored as maksoft:theme and is shared with the main dashboard. */
+
+:root[data-theme="dark"] {
+  color-scheme: dark !important;
+  --bg: #0d1117;
+  --background: #0d1117;
+  --canvas: #0d1117;
+  --surface: #151d28;
+  --surface-2: #1d2836;
+  --panel: #151d28;
+  --panel-2: #1d2836;
+  --panel2: #1d2836;
+  --card: #151d28;
+  --card-bg: #151d28;
+  --panel-bg: #151d28;
+  --ink: #e6edf5;
+  --text: #e6edf5;
+  --muted: #9aa8b9;
+  --line: #303d4d;
+  --border: #303d4d;
+  --border-dark: #526176;
+  --primary: #8dbbff;
+  --blue2: #24364c;
+  --brand-light: #24364c;
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light !important;
+  --bg: #f5f7fa;
+  --background: #f5f7fa;
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --panel: #ffffff;
+  --panel-2: #f8fafc;
+  --panel2: #f8fafc;
+  --card: #ffffff;
+  --card-bg: #ffffff;
+  --panel-bg: #ffffff;
+  --ink: #202a39;
+  --text: #202a39;
+  --muted: #687588;
+  --line: #e3e8ef;
+  --border: #e3e8ef;
+  --border-dark: #cbd5e1;
+  --primary: #2468b4;
+  --blue2: #eaf2fc;
+  --brand-light: #eaf3fb;
+  --shadow: 0 10px 30px rgba(28,43,65,.055);
+}
+
+/* Page canvas and default text. */
+html[data-theme="dark"] body[data-maksoft-tool] {
+  background-color: #0d1117 !important;
+  color: #e6edf5 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] {
+  background-color: #f5f7fa !important;
+  color: #202a39 !important;
+}
+
+/* Shared surfaces across legacy and newer tool layouts. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(
+  .panel, .card, .sheet, .resource, .app-builder, .recent-tools,
+  .audio-device-group, .inzone-settings, .inzone-guide, .section-card,
+  .result-card, .output-card, .settings-card, .controls-panel,
+  .form-section, .toolbar-panel, .editor-panel, .panel-body,
+  .window, .dialog, .content-card, .bookmark-card, .saved-card,
+  .tool-card, .modal-content, .modal-card, .modal-dialog,
+  .preview-panel, .settings-panel, .mapping-panel, .data-panel,
+  .dropzone, .file-list, .table-wrap, .table-container, .sheet-wrap,
+  .result-panel, .output-panel, .saved-panel, .config-panel
+) {
+  background-color: #151d28 !important;
+  border-color: #303d4d !important;
+  color: #e6edf5 !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(
+  .panel, .card, .sheet, .resource, .app-builder, .recent-tools,
+  .audio-device-group, .inzone-settings, .inzone-guide, .section-card,
+  .result-card, .output-card, .settings-card, .controls-panel,
+  .form-section, .toolbar-panel, .editor-panel, .panel-body,
+  .window, .dialog, .content-card, .bookmark-card, .saved-card,
+  .tool-card, .modal-content, .modal-card, .modal-dialog,
+  .preview-panel, .settings-panel, .mapping-panel, .data-panel,
+  .dropzone, .file-list, .table-wrap, .table-container, .sheet-wrap,
+  .result-panel, .output-panel, .saved-panel, .config-panel
+) {
+  background-color: #ffffff !important;
+  border-color: #e3e8ef !important;
+  color: #202a39 !important;
+}
+
+/* Tool navigation and page-specific top bars. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(
+  .topbar, .header-bar, .toolbar, .titlebar, .page-header, .app-header
+):not(.mk-tool-global-nav) {
+  background-color: #111923 !important;
+  border-color: #303d4d !important;
+  color: #e6edf5 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(
+  .topbar, .header-bar, .toolbar, .titlebar, .page-header, .app-header
+):not(.mk-tool-global-nav) {
+  background-color: #ffffff !important;
+  border-color: #e3e8ef !important;
+  color: #202a39 !important;
+}
+
+/* Form controls, code areas, and editable workspaces. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+  textarea, select, pre, code, .code-box, .code-output, .output-code,
+  .search-box, .search, .editor, .editor-area, .code-editor
+) {
+  background-color: #0f1722 !important;
+  color: #e6edf5 !important;
+  border-color: #354357 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+  textarea, select, pre, code, .code-box, .code-output, .output-code,
+  .search-box, .search, .editor, .editor-area, .code-editor
+) {
+  background-color: #ffffff !important;
+  color: #202a39 !important;
+  border-color: #d6dee8 !important;
+}
+html[data-theme="dark"] body[data-maksoft-tool] input::placeholder,
+html[data-theme="dark"] body[data-maksoft-tool] textarea::placeholder {
+  color: #7f8da0 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] input::placeholder,
+html[data-theme="light"] body[data-maksoft-tool] textarea::placeholder {
+  color: #929bad !important;
+}
+
+/* Tables and dividers. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(th, td) {
+  border-color: #303d4d !important;
+}
+html[data-theme="dark"] body[data-maksoft-tool] th {
+  background-color: #202b39 !important;
+  color: #c7d3e2 !important;
+}
+html[data-theme="dark"] body[data-maksoft-tool] hr {
+  border-color: #303d4d !important;
+}
+
+/* Text elements that older tools colour with fixed light-theme values. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(
+  .subtitle, .sub, .hint, .description, .section-subtitle, .section-desc,
+  .muted, .helper, .help-text, .field-hint, .note, .footer-note,
+  .topbar-sub, .topbar-name, .page-heading, .eyebrow, .section-title
+) {
+  color: #aab7c7 !important;
+}
+html[data-theme="dark"] body[data-maksoft-tool] :is(h1, h2, h3, h4, h5, h6, label, legend) {
+  color: #edf2f8;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(
+  .subtitle, .sub, .hint, .description, .section-subtitle, .section-desc,
+  .muted, .helper, .help-text, .field-hint, .note, .footer-note,
+  .topbar-sub, .topbar-name, .page-heading
+) {
+  color: #687588;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(h1, h2, h3, h4, h5, h6, label, legend) {
+  color: #202a39;
+}
+
+/* Common secondary controls and status chips. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(
+  button.secondary, button.ghost, .btn.secondary, .btn-ghost, .secondary,
+  .control-btn, .filter-chip, .filter, .chip, .tab, .home-link
+) {
+  background-color: #202b39 !important;
+  border-color: #3a485b !important;
+  color: #e2eaf4 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(
+  button.secondary, button.ghost, .btn.secondary, .btn-ghost, .secondary,
+  .control-btn, .filter-chip, .filter, .chip, .tab, .home-link
+) {
+  background-color: #f4f6f9 !important;
+  border-color: #dce3eb !important;
+  color: #344054 !important;
+}
+
+/* Common dialogs and popovers. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(
+  .modal, .modal-content, .modal-card, .modal-dialog, .popover,
+  .dropdown-menu, .context-menu
+) {
+  background-color: #151d28 !important;
+  color: #e6edf5 !important;
+  border-color: #354357 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(
+  .modal, .modal-content, .modal-card, .modal-dialog, .popover,
+  .dropdown-menu, .context-menu
+) {
+  background-color: #ffffff !important;
+  color: #202a39 !important;
+  border-color: #e3e8ef !important;
+}
+
+/* Keep artwork, screenshots, uploaded previews and generated images unchanged. */
+body[data-maksoft-tool] img,
+body[data-maksoft-tool] canvas,
+body[data-maksoft-tool] video {
+  filter: none;
+}
+
+/* Mini HTML's editor and Vanding Page's old local theme buttons now use Maksoft theme. */
+body[data-maksoft-tool="mini"] #darkToggle,
+body[data-maksoft-tool="landing"] #themeToggle,
+body[data-maksoft-tool="bookmark-checker"] #themeToggle {
+  display: none !important;
+}
+
+/* Global shared navigation theme control. */
+.mk-tool-theme-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e2e5ea;
+  border-radius: 999px;
+  background: rgba(255,255,255,.76);
+  color: #344054;
+  font: 750 12px/1 Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.mk-tool-theme-toggle:hover {
+  background: #f2f4f7;
+  border-color: #c8d0db;
+  transform: translateY(-1px);
+}
+.mk-tool-theme-toggle svg { width: 15px; height: 15px; flex: 0 0 15px; }
+.mk-tool-theme-toggle [data-maksoft-theme-label] { display: inline; }
+.mk-tool-global-nav[data-theme="dark"] .mk-tool-theme-toggle {
+  border-color: #354154;
+  background: rgba(255,255,255,.045);
+  color: #e1e8f2;
+}
+.mk-tool-global-nav[data-theme="dark"] .mk-tool-theme-toggle:hover {
+  background: #202a38;
+  border-color: #52627a;
+}
+@media(max-width:560px) {
+  .mk-tool-theme-toggle { width: 36px; min-width: 36px; padding: 0; }
+  .mk-tool-theme-toggle [data-maksoft-theme-label] { display: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mk-tool-theme-toggle { transition: none; }
+}
