@@ -131,7 +131,7 @@
   const style = node("style");
   style.id = "mk-meta-widget-styles";
   style.textContent = [
-    ".mk-meta-footer{box-sizing:border-box;width:min(100% - 32px,1400px);margin:26px auto 10px;padding:16px 10px 18px;border-top:1px solid rgba(148,163,184,.34);display:flex;flex-direction:column;align-items:center;gap:7px;color:#64748b;text-align:center;font:12px/1.65 Inter,ui-sans-serif,system-ui,'Segoe UI',sans-serif}",
+    ".mk-meta-footer{box-sizing:border-box;width:calc(100% - 32px);max-width:1400px;margin:26px auto 10px;padding:16px 10px 18px;border-top:1px solid rgba(148,163,184,.34);display:flex;flex-direction:column;align-items:center;gap:7px;color:#64748b;text-align:center;font:12px/1.65 Inter,ui-sans-serif,system-ui,'Segoe UI',sans-serif}",
     ".mk-meta-footer[data-theme='dark']{color:#aab7c8;border-top-color:rgba(148,163,184,.28)}",
     ".mk-meta-credit{font-weight:750;color:inherit}",
     ".mk-meta-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px}",
