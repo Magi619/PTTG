@@ -61,6 +61,9 @@
   // Use the site's lowercase "maksoft" mark and one consistent All tools position.
   if (body.querySelector(".mk-tool-global-nav")) return;
 
+  const originalPaddingTop = parseFloat(getComputedStyle(body).paddingTop) || 0;
+  body.style.setProperty("--mk-tool-original-padding-top", originalPaddingTop + "px");
+
   const styles = document.createElement("style");
   styles.id = "mk-tool-global-nav-styles";
   styles.textContent = `
@@ -109,21 +112,19 @@
     .mk-tool-global-nav[data-theme="dark"] .mk-tool-global-back:hover{background:#202a38;border-color:#52627a}
     .mk-tool-global-back svg{width:14px;height:14px;flex:0 0 14px}
     .mk-tool-global-actions #copyAll{margin:0!important}
-    body{padding-top:calc(var(--mk-tool-original-padding-top,0px) + 60px)!important}
+    :root{--mk-tool-global-header-height:60px}
+    body{padding-top:calc(var(--mk-tool-original-padding-top,0px) + var(--mk-tool-global-header-height))!important}
     @media(max-width:520px){
       .mk-tool-global-nav{height:56px;padding:0 12px}
       .mk-tool-global-brand{font-size:16px;gap:8px}
       .mk-tool-global-mark{width:27px;height:27px;flex-basis:27px;font-size:18px}
       .mk-tool-global-back{min-height:34px;padding:0 11px;font-size:11px}
       .mk-tool-global-back svg{width:13px;height:13px;flex-basis:13px}
-      body{padding-top:calc(var(--mk-tool-original-padding-top,0px) + 56px)!important}
+      :root{--mk-tool-global-header-height:56px}
     }
     @media(prefers-reduced-motion:reduce){.mk-tool-global-back{transition:none}}
   `;
   document.head.appendChild(styles);
-
-  const originalPaddingTop = parseFloat(getComputedStyle(body).paddingTop) || 0;
-  body.style.setProperty("--mk-tool-original-padding-top", originalPaddingTop + "px");
 
   const lightTextMatch = getComputedStyle(body).color.match(/[\\d.]+/g);
   let darkTheme = document.documentElement.dataset.theme === "dark";
@@ -179,7 +180,7 @@
   // Keep any remaining page-specific sticky header below the fixed Maksoft bar.
   body.querySelectorAll(":scope > header:not(.mk-tool-global-nav)").forEach(header => {
     const position = getComputedStyle(header).position;
-    if (position === "sticky" || position === "fixed") header.style.setProperty("top", "60px", "important");
+    if (position === "sticky" || position === "fixed") header.style.setProperty("top", "var(--mk-tool-global-header-height)", "important");
   });
 
   // Remove the now-empty Windows Post-Install header after moving its Copy All button.
