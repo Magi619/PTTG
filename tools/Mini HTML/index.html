@@ -450,23 +450,16 @@
       stats.textContent = `Words: ${words} | Characters: ${chars}`;
     }
 
-    // Dark mode toggle with persistence
+    // The shared Maksoft theme controls the complete tool page.
     function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      toggleBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
-      localStorage.setItem('editorTheme', isDark ? 'dark' : 'light');
+      if (window.MaksoftTheme) window.MaksoftTheme.toggle();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const saved = localStorage.getItem('editorTheme');
-      if (saved === 'dark') {
-        document.body.classList.add('dark-mode');
-        toggleBtn.textContent = "☀️ Light";
-      }
+      document.body.classList.remove('dark-mode');
     });
 
-    saveHistory();
+        saveHistory();
     updatePreview();
   </script>
 
