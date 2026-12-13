@@ -1075,3 +1075,20 @@ body[data-maksoft-tool="akamai"] tbody td {
 body[data-maksoft-tool="akamai"] .app-footer {
   border-top-color: #e5e9ef !important;
 }
+
+/* Akamai table grid — stronger contrast for easier row and column tracking. */
+body[data-maksoft-tool="akamai"] .sheet {
+  border-color: #c2ccd8 !important;
+}
+body[data-maksoft-tool="akamai"] thead th {
+  border-color: #b9c5d3 !important;
+}
+body[data-maksoft-tool="akamai"] tbody td {
+  border-color: #c4ceda !important;
+}
+body[data-maksoft-tool="akamai"] tbody tr:nth-child(even) td {
+  background: #f5f7fa !important;
+}
+body[data-maksoft-tool="akamai"] tbody tr:hover td {
+  background: #eaf3fc !important;
+}
