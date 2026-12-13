@@ -395,22 +395,11 @@ $(document).ready(function () {
       }
     }
 
-    // theme toggle
+    // Use the shared Maksoft theme preference for this tool.
     function toggleTheme() {
-      const body = document.body;
-      const themeBtn = document.getElementById("themeToggle");
-      body.classList.toggle("dark");
-      body.classList.toggle("light");
-      if (body.classList.contains("dark")) {
-        themeBtn.textContent = "🌙";
-        themeBtn.style.transform = "rotate(-180deg)";
-      } else {
-        themeBtn.textContent = "☀️";
-        themeBtn.style.transform = "rotate(0deg)";
-      }
-      // re-highlight so colors adapt (Prism just reads CSS)
+      if (window.MaksoftTheme) window.MaksoftTheme.toggle();
       const codeEl = document.getElementById("generated");
-      Prism.highlightElement(codeEl);
+      if (codeEl && window.Prism) Prism.highlightElement(codeEl);
     }
 
     // copy with toast
