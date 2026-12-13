@@ -229,15 +229,25 @@
           <pre id="searchPS"></pre>
           <p class="hint">The first command stops Windows Search immediately. The second disables automatic startup. These two steps work together; the separate sc.exe command was just another way to perform the second step. File indexing will stop and searches may be slower.</p>
         </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M4 21h16"/></svg></span><div><h3>Upgrade All Apps</h3><span class="sub">WinGet · Update installed packages</span></div></div><button class="copy-btn" data-copy="winget upgrade --all">Copy <span>↗</span></button></div>
-          <pre>winget upgrade --all</pre>
-          <p class="hint">Installs available upgrades for apps managed by WinGet. Review the available updates first with the command below.</p>
-        </article>
-        <article class="card">
-          <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8 10.8h5.6"/></svg></span><div><h3>Check Available App Updates</h3><span class="sub">WinGet · List upgrade candidates</span></div></div><button class="copy-btn" data-copy="winget list --upgrade-available">Copy <span>↗</span></button></div>
-          <pre>winget list --upgrade-available</pre>
-          <p class="hint">Lists installed packages that have an available upgrade. This is a check only; it does not install updates.</p>
+        <article class="card full">
+          <div class="card-top">
+            <div class="app-info">
+              <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M4 21h16"/></svg></span>
+              <div><h3>WinGet App Updates</h3><span class="sub">Check available upgrades or update installed packages</span></div>
+            </div>
+          </div>
+          <div class="command-group">
+            <div class="command-block">
+              <div class="command-label"><span>Upgrade All Apps</span><button class="copy-btn" data-copy="winget upgrade --all">Copy <span>↗</span></button></div>
+              <pre>winget upgrade --all</pre>
+              <p class="hint">Installs available upgrades for apps managed by WinGet.</p>
+            </div>
+            <div class="command-block">
+              <div class="command-label"><span>Check Available App Updates</span><button class="copy-btn" data-copy="winget list --upgrade-available">Copy <span>↗</span></button></div>
+              <pre>winget list --upgrade-available</pre>
+              <p class="hint">Lists installed packages that have an available upgrade. This is a check only; it does not install updates.</p>
+            </div>
+          </div>
         </article>
         <article class="card">
           <div class="card-top"><div class="app-info"><span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m8 9 3 3-3 3M13 15h3"/></svg></span><div><h3>Install PowerShell 7</h3><span class="sub">Microsoft PowerShell · WinGet</span></div></div><button class="copy-btn" data-copy="winget install --id Microsoft.PowerShell --source winget">Copy <span>↗</span></button></div>
