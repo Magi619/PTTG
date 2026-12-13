@@ -67,6 +67,13 @@
     applyTheme(nextTheme, true);
   });
 
+  // Keep the dashboard in step when a tool changes the shared Maksoft theme.
+  window.addEventListener("storage", event => {
+    if (event.key === themeStorageKey) {
+      applyTheme(readSavedTheme() || getSystemTheme());
+    }
+  });
+
   // Follow OS appearance changes only until the visitor chooses a theme.
   try {
     const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
