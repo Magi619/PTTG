@@ -62,7 +62,7 @@ h1 span{color:var(--accent)}
 .card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:9px}
 .logo-tile{position:relative;width:51px;height:51px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--brand) 12%,var(--line));border-radius:16px;background:var(--brand-soft);color:var(--brand);font-size:18px;font-weight:900}
 .logo-tile img{position:relative;z-index:1;width:27px;height:27px;object-fit:contain}.logo-fallback{display:none}.logo-tile.fallback .logo-fallback{display:grid}
-.logo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:900}
+.logo-fallback{position:absolute;inset:0;display:none;place-items:center;font-size:18px;font-weight:900}.logo-tile.fallback .logo-fallback{display:grid}
 .category{padding:5px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
 .card-copy{position:relative;z-index:1;margin-top:18px}
 .card-copy h2{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.035em;font-weight:820}
