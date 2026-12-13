@@ -64,6 +64,41 @@
 @media(max-width:650px){.update-section{padding:60px 16px}.update-section .section-top{align-items:flex-start}.update-stats{grid-template-columns:1fr 1fr 1fr}.update-stat{padding:11px}.update-stat strong{font-size:19px}.update-stat span{font-size:8px}.update-activity{grid-template-columns:1fr}.update-subhead{align-items:flex-start;flex-direction:column;gap:4px}.update-count{padding:8px 10px}.update-count strong{font-size:20px}}
 
 
+/* Compact accessible theme switch */
+.theme-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #e1e1e6;
+  border-radius: 50%;
+  background: #fff;
+  color: #34343b;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.theme-toggle:hover {
+  border-color: #b9c7da;
+  background: #f3f6fa;
+  color: #111827;
+}
+.theme-toggle:active { transform: scale(.96); }
+.theme-icon {
+  display: none;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+.theme-icon-moon { display: block; }
+.theme-toggle-text { display: none; }
+
 /* =========================================================
    Maksoft dark theme
    Activated by html[data-theme="dark"].
@@ -654,15 +689,4 @@
   color: #d5deea;
 }
 
-@media (max-width: 650px) {
-  .theme-toggle {
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .theme-toggle-text {
-    display: none;
-  }
-}
+@media (max-width: 650px) { .theme-toggle { flex-basis: 40px; width: 40px; min-width: 40px; height: 40px; } }
