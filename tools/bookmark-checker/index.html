@@ -195,13 +195,13 @@ $('search').addEventListener('input',render);
 $('filters').addEventListener('click',function(event){var button=event.target.closest('[data-category]');if(button)setCategory(button.getAttribute('data-category'))});
 $('checkAll').addEventListener('click',checkAll);
 var savedTheme=null;
-try{savedTheme=localStorage.getItem('maksoft:bookmark-theme')}catch(e){}
+try{savedTheme=localStorage.getItem('maksoft:theme')}catch(e){}
 if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
 function syncThemeButton(){$('themeToggle').textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾'}
 $('themeToggle').addEventListener('click',function(){
  var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
  document.documentElement.dataset.theme=next;
- try{localStorage.setItem('maksoft:bookmark-theme',next)}catch(e){}
+ try{localStorage.setItem('maksoft:theme',next)}catch(e){}
  syncThemeButton();
 });
 syncThemeButton();
