@@ -17,3 +17,48 @@
 @media(prefers-reduced-motion:reduce){.tool-card-thumb{transition:none}}
 
 .mk-illustration-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+
+
+/* Version labels on tool cards */
+.tool-card-release{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-3px 0 13px}
+.tool-release-version{display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;border:1px solid #e6eaf0;border-radius:999px;background:#f3f6fa;color:#46556b;font-size:8px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.tool-release-version.is-pending{background:#fff7e7;border-color:#f2e4c4;color:#956a26}
+.tool-release-version.is-external{background:#f5f0fb;border-color:#e6daf5;color:#7755a2}
+.tool-release-meta{color:#9197a1;font-size:9px;font-weight:600;line-height:1.4}
+/* Central version and update log */
+.update-section{background:#f6f7f9;padding:82px max(34px,calc((100vw - 1212px)/2)) 86px;border-top:1px solid #ebedf0}
+.update-section .section-top{max-width:1212px;margin:0 auto 25px}
+.update-section .section-top p{max-width:650px;color:#737780;font-size:12px;line-height:1.8;margin:10px 0 0}
+.update-count{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #e5e8ed;border-radius:13px;background:#fff;color:#747b86}
+.update-count strong{font:800 24px var(--display);color:#263244}
+.update-count span{font-size:8px;font-weight:800;letter-spacing:1.2px}
+.update-stats{max-width:1212px;margin:0 auto 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.update-stat{padding:14px 16px;border:1px solid #e7e9ed;border-radius:13px;background:#fff}
+.update-stat strong{display:block;font:800 22px var(--display);letter-spacing:-.7px;color:#263244}
+.update-stat span{display:block;margin-top:3px;color:#818792;font-size:9px;font-weight:650}
+.update-subhead{max-width:1212px;margin:0 auto 13px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.update-subhead h3{margin:4px 0 0;font:800 19px var(--display);letter-spacing:-.5px}
+.update-subnote{color:#9298a2;font-size:9px}
+.update-activity{max-width:1212px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.update-entry{padding:15px 16px;border:1px solid #e7e9ed;border-radius:14px;background:#fff}
+.update-entry-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.update-tag{display:inline-flex;align-items:center;padding:5px 8px;border-radius:999px;background:#eef3f8;color:#4c6178;font-size:8px;font-weight:800}
+.update-tag.pending{background:#fff6e4;color:#966c29}
+.update-entry time{color:#9298a2;font-size:9px;font-weight:650;white-space:nowrap}
+.update-entry h4{margin:0 0 5px;font:800 12px var(--display);color:#252a33}
+.update-entry p{margin:0;color:#737984;font-size:10px;line-height:1.7}
+.update-catalogue{max-width:1212px;margin:0 auto;border:1px solid #e3e6eb;border-radius:14px;background:#fff;overflow:hidden}
+.update-catalogue summary{padding:15px 17px;cursor:pointer;color:#354256;font-size:10px;font-weight:800;list-style:none}
+.update-catalogue summary::-webkit-details-marker{display:none}
+.update-catalogue summary:after{content:"＋";float:right;color:#7e8794;font-size:14px}
+.update-catalogue[open] summary:after{content:"−"}
+.update-table-wrap{overflow-x:auto;border-top:1px solid #eceef1}
+.update-table{width:100%;border-collapse:collapse;text-align:left;font-size:10px;min-width:680px}
+.update-table th{padding:11px 13px;background:#fafbfc;color:#7a818b;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.update-table td{padding:11px 13px;border-top:1px solid #eef0f3;color:#68717d;line-height:1.55;vertical-align:top}
+.update-table td:first-child{font-weight:750;color:#333b47;white-space:nowrap}
+.update-table td:nth-child(2){font-weight:800;color:#53657b;white-space:nowrap}
+.update-table a:hover{color:var(--blue)}
+.update-footnote{max-width:1212px;margin:13px auto 0;color:#8a909a;font-size:9px;line-height:1.7}
+@media(max-width:900px){.update-section{padding:70px 24px}.update-stats{gap:8px}}
+@media(max-width:650px){.update-section{padding:60px 16px}.update-section .section-top{align-items:flex-start}.update-stats{grid-template-columns:1fr 1fr 1fr}.update-stat{padding:11px}.update-stat strong{font-size:19px}.update-stat span{font-size:8px}.update-activity{grid-template-columns:1fr}.update-subhead{align-items:flex-start;flex-direction:column;gap:4px}.update-count{padding:8px 10px}.update-count strong{font-size:20px}}
