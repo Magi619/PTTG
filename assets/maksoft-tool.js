@@ -126,7 +126,7 @@
   `;
   document.head.appendChild(styles);
 
-  const lightTextMatch = getComputedStyle(body).color.match(/[\\d.]+/g);
+  const lightTextMatch = getComputedStyle(body).color.match(/[\d.]+/g);
   let darkTheme = document.documentElement.dataset.theme === "dark";
   if (!darkTheme && lightTextMatch && lightTextMatch.length >= 3) {
     const rgb = lightTextMatch.slice(0, 3).map(Number).map(value => {
@@ -178,7 +178,7 @@
   body.insertBefore(nav, body.firstChild);
 
   // Keep any remaining page-specific sticky header below the fixed Maksoft bar.
-  body.querySelectorAll(":scope > header:not(.mk-tool-global-nav)").forEach(header => {
+  body.querySelectorAll("header:not(.mk-tool-global-nav)").forEach(header => {
     const position = getComputedStyle(header).position;
     if (position === "sticky" || position === "fixed") header.style.setProperty("top", "var(--mk-tool-global-header-height)", "important");
   });
