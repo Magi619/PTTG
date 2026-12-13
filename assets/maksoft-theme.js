@@ -3,7 +3,6 @@
 
   const KEY = "maksoft:theme";
   const root = document.documentElement;
-  const meta = document.querySelector('meta[name="theme-color"]');
 
   function getStoredTheme() {
     try {
@@ -47,6 +46,7 @@
       document.body.classList.toggle("light", next === "light");
     }
 
+    const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = next === "dark" ? "#0d1117" : "#f5f7fa";
     syncToggleButtons(next);
 
@@ -75,6 +75,8 @@
 
   // Apply the homepage preference before the tool's own styles are painted.
   applyTheme(getStoredTheme() || root.dataset.theme || getSystemTheme(), false);
+
+  document.addEventListener("DOMContentLoaded", () => applyTheme(root.dataset.theme, false), { once: true });
 
   // Keep open tools in step when the homepage or another tool changes the preference.
   window.addEventListener("storage", event => {
