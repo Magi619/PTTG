@@ -4,12 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f5f7">
+<meta name="color-scheme" content="light dark">
+<script>
+(() => {
+  const root = document.documentElement;
+  const getSystemTheme = () => {
+    try {
+      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    } catch {
+      return "light";
+    }
+  };
+
+  let theme = null;
+  try {
+    theme = window.localStorage.getItem("maksoft:theme");
+  } catch {
+    // Storage can be unavailable in private or restricted browsing contexts.
+  }
+
+  if (theme !== "light" && theme !== "dark") theme = getSystemTheme();
+
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = theme === "dark" ? "#0d1117" : "#f5f5f7";
+})();
+</script>
 <meta name="description" content="Maksoft brings together practical browser tools and focused Windows applications for everyday workflows and PC hardware.">
 <title>Maksoft — Tools that make work flow</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/maksoft.css?v=6">
+<link rel="stylesheet" href="assets/maksoft.css?v=7">
 <style id="mk-version-footer-style">
 .mk-version-footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin:5px auto 17px;padding:0 10px;color:#9aa3b2;font:600 10px/1.35 "DM Sans",Inter,Arial,sans-serif}
 .mk-version-footer-label{margin-right:3px;color:#9aa3b2;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
@@ -174,7 +204,15 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#tools">HTML tools</a><a href="tools/marvel-rivals/randomizer/">Marvel Rivals Randomizer</a><a href="tools/marvel-rivals/admin/">Roster Admin</a><a href="#applications">Applications</a><a href="#updates">Versions &amp; updates</a><a href="#about">About</a>
     <a id="pttg-applications-link" href="/PTTG/applications/" style="margin-left:14px;text-decoration:none;font-weight:600">Applications ↗</a></nav>
-    <div class="nav-actions"><a class="nav-cta" href="#tools">Open workspace <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
+    <div class="nav-actions">
+      <a class="nav-cta" href="#tools">Open workspace <span>↗</span></a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 15.3A8.6 8.6 0 0 1 8.7 3.6 8.7 8.7 0 1 0 20.4 15.3Z"/></svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <span class="theme-toggle-text">Dark mode</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
   </div>
 </header>
 <main>
