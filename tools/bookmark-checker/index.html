@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="Advanced bookmark health checker: import, inspect, deduplicate and export browser bookmarks.">
+<title>Advanced Bookmark Checker | Maksoft</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--panel:#11151d;--panel2:#171e29;--line:#293241;--text:#eef2f8;--muted:#98a3b5;--accent:#a7e36b;--blue:#8db8ff;--red:#ff737b;--amber:#efbd65;--green:#69d5a1;--radius:17px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 500px at 90% -12%,#24334a88,transparent 60%),radial-gradient(700px 430px at -10% 12%,#a7e36b10,transparent 60%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(1440px,calc(100% - 34px));margin:auto}header{position:sticky;top:0;z-index:5;background:#0b0d12dc;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.top{height:66px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}.mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:#11170b;display:grid;place-items:center;font-size:19px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.15em}.top a{color:var(--muted);text-decoration:none;font-size:12px}.top a:hover{color:var(--accent)}main{padding:40px 0 70px}.eyebrow{font-size:10px;letter-spacing:.19em;color:var(--accent);font-weight:850;text-transform:uppercase}h1{font-size:clamp(32px,5vw,54px);line-height:1.03;letter-spacing:-.06em;margin:10px 0}.intro{color:var(--muted);max-width:780px;font-size:15px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}.hero-actions,.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#ffffff08;color:var(--text);font-weight:750;font-size:12px}.btn:hover{border-color:#a7e36b77;background:#a7e36b12}.btn.primary{background:var(--accent);color:#10160a;border-color:var(--accent)}.btn.danger{color:#ffb3b7;border-color:#ff737b55}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:15px;margin-top:28px;align-items:start}.panel,.stat,.result-panel{background:linear-gradient(145deg,#ffffff08,#ffffff03);border:1px solid var(--line);border-radius:var(--radius)}.panel{padding:17px;position:sticky;top:82px}.panel h2,.result-panel h2{margin:0 0 13px;font-size:15px}.field{display:grid;gap:7px;margin:13px 0}.field label,.small-label{font-size:11px;color:#cbd5e1;font-weight:750}.field input,.field select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#090c12;color:var(--text);outline:none}.field input:focus,.field select:focus{border-color:#a7e36b88}.drop{border:1px dashed #566174;border-radius:13px;padding:19px 13px;text-align:center;color:var(--muted);font-size:12px;background:#ffffff04}.drop strong{display:block;color:var(--text);font-size:13px;margin-bottom:4px}.drop.drag{border-color:var(--accent);background:#a7e36b12}.hint{font-size:10px;color:var(--muted);margin:8px 0}.checks{display:grid;gap:8px;margin:12px 0}.check{display:flex;gap:8px;align-items:flex-start;color:#cbd5e1;font-size:11px}.check input{accent-color:var(--accent);margin-top:2px}.right{min-width:0}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.stat{padding:13px}.stat strong{display:block;font-size:25px;letter-spacing:-.04em}.stat span{display:block;color:var(--muted);font-size:10px}.progress-wrap{margin:14px 0 17px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#ffffff04}.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}.progress{height:6px;background:#242d3b;border-radius:99px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#a7e36b,#8db8ff);transition:width .2s}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}.toolbar input{width:min(340px,100%);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0b1018;color:var(--text)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#ffffff05;color:var(--muted);font-size:10px;font-weight:750}.filter.active{color:var(--accent);border-color:#a7e36b88;background:#a7e36b12}.result-panel{overflow:hidden}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:840px}th{text-align:left;background:#ffffff05;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.09em;padding:11px 12px;position:sticky;top:0}td{padding:11px 12px;border-top:1px solid #293241a8;vertical-align:top;font-size:11px}tr:hover td{background:#ffffff04}.url{max-width:410px;overflow-wrap:anywhere;color:#cbd5e1}.url a{color:var(--blue);text-decoration:none}.url a:hover{text-decoration:underline}.title-cell{max-width:210px}.badge{display:inline-flex;padding:4px 7px;border-radius:999px;font-size:9px;font-weight:850;white-space:nowrap}.ok{color:var(--green);background:#69d5a11a}.bad{color:var(--red);background:#ff737b1a}.warn{color:var(--amber);background:#efbd651a}.muted{color:var(--muted);background:#98a3b51a}.row-actions{display:flex;gap:5px}.mini{padding:5px 7px;font-size:9px;border:1px solid var(--line);border-radius:7px;background:#ffffff06;color:var(--muted)}.empty{text-align:center;padding:45px 15px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:4px}.notice{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid #efbd6544;background:#efbd650b;color:#cbbd9f;font-size:11px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.hidden{display:none!important}#file{display:none}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,15px);opacity:0;background:#1b2a18;color:#e5f6d9;border:1px solid #a7e36b66;padding:10px 14px;border-radius:10px;z-index:10;transition:.2s;pointer-events:none;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.panel{position:static}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.shell{width:calc(100% - 22px)}main{padding-top:28px}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}.hero-actions{width:100%}.hero-actions .btn{flex:1}.top{height:58px}}
+</style>
+</head>
+<body>
+<header><div class="shell top"><a class="brand" href="../../index.html"><span class="mark">M+</span><span>MAKSOFT<small>PTTG TOOL COLLECTION</small></span></a><a href="../../index.html">← All tools</a></div></header>
+<main class="shell">
+<div class="hero"><div><div class="eyebrow">Browser utility · Link hygiene</div><h1>Advanced Bookmark<br><span style="color:var(--accent)">Checker.</span></h1><p class="intro">Import your browser bookmarks, check which links respond, identify duplicates and redirects, search your collection, then export a clean report. Your bookmark file stays in this browser.</p></div><div class="hero-actions"><button class="btn primary" id="importBtn">＋ Import bookmarks</button><button class="btn" id="demoBtn">Load sample data</button></div></div>
+<div class="layout">
+<aside class="panel">
+<h2>Import & scan settings</h2>
+<div class="drop" id="drop"><strong>Drop bookmark export here</strong>HTML export from Chrome, Edge, Firefox or Safari. JSON list also supported.<div style="margin-top:10px"><button class="btn" id="browseBtn">Browse file</button></div></div>
+<input type="file" id="file" accept=".html,.htm,.json,.csv,text/html,application/json">
+<div class="field"><label for="paste">Or paste URLs (one per line)</label><input id="paste" placeholder="https://example.com"></div>
+<button class="btn" style="width:100%" id="addUrls">Add pasted URLs</button>
+<div class="field"><label for="concurrency">Concurrent checks</label><select id="concurrency"><option value="2">2 · Gentle</option><option value="4" selected>4 · Balanced</option><option value="8">8 · Fast</option><option value="12">12 · Aggressive</option></select></div>
+<div class="field"><label for="timeout">Timeout per request</label><select id="timeout"><option value="5000">5 seconds</option><option value="10000" selected>10 seconds</option><option value="15000">15 seconds</option><option value="20000">20 seconds</option></select></div>
+<div class="checks">
+<label class="check"><input type="checkbox" id="checkHttps" checked> Flag HTTP links that can be upgraded to HTTPS</label>
+<label class="check"><input type="checkbox" id="checkDuplicates" checked> Detect duplicate URLs (normalised)</label>
+<label class="check"><input type="checkbox" id="includeFragments"> Treat different #fragments as separate links</label>
+</div>
+<div class="actions"><button class="btn primary" id="scanBtn" style="flex:1">▶ Start link check</button><button class="btn danger" id="stopBtn" disabled>Stop</button></div>
+<p class="hint">The scan uses a public CORS proxy fallback only when needed. Some websites block browser-based checks; those are shown as “Blocked / unknown”, not broken.</p>
+<div class="actions" style="margin-top:16px"><button class="btn" id="exportCsv">Export CSV</button><button class="btn" id="exportJson">Export JSON</button><button class="btn" id="exportHtml">Save HTML</button></div>
+<div class="actions" style="margin-top:8px"><button class="btn" id="copyReport">Copy summary</button><button class="btn danger" id="clearBtn">Clear all</button></div>
+</aside>
+<section class="right">
+<div class="stats">
+<div class="stat"><strong id="totalN">0</strong><span>Total bookmarks</span></div><div class="stat"><strong id="checkedN">0</strong><span>Checked</span></div><div class="stat"><strong id="workingN">0</strong><span>Responding</span></div><div class="stat"><strong id="brokenN">0</strong><span>Errors / not found</span></div><div class="stat"><strong id="dupN">0</strong><span>Duplicates</span></div>
+</div>
+<div class="progress-wrap"><div class="progress-head"><span id="progressText">Ready — import a bookmark file or paste URLs.</span><span id="progressPct">0%</span></div><div class="progress"><div class="bar" id="progressBar"></div></div></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Search title, URL or folder…"><div class="filters" id="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="working">Responding</button><button class="filter" data-filter="broken">Errors</button><button class="filter" data-filter="blocked">Blocked / unknown</button><button class="filter" data-filter="duplicate">Duplicates</button><button class="filter" data-filter="unchecked">Unchecked</button></div></div>
+<div class="result-panel"><div class="table-wrap"><table><thead><tr><th style="width:42px">#</th><th>Bookmark / URL</th><th>Folder</th><th>HTTP status</th><th>Result</th><th>Duplicate</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><div class="empty" id="empty"><strong>No bookmarks loaded yet</strong>Import an HTML bookmark export or paste a list of URLs to begin.</div></div>
+<div class="notice"><strong>Accuracy note:</strong> A normal webpage cannot freely read every website’s HTTP response, redirect chain, page title or canonical tag because of browser security (CORS). A successful fetch is useful evidence; a CORS/network error is inconclusive. This tool never logs into sites, bypasses access controls or marks a blocked request as definitely broken.</div>
+</section>
+</div>
+<footer class="foot"><span>MAKSOFT · Advanced Bookmark Checker · v1.0.0</span><span>Local-first · No account · No bookmark upload to PTTG</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+let bookmarks = [], activeFilter='all', running=false, stopRequested=false, nextId=1;
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+function cleanUrl(raw){try{let u=new URL(raw.trim());if(!['http:','https:'].includes(u.protocol))return null;u.hash='';return u.href}catch{return null}}
+function normalKey(url){try{const u=new URL(url);u.hostname=u.hostname.toLowerCase().replace(/^www\./,'');u.protocol=u.protocol.toLowerCase();u.pathname=u.pathname.replace(/\/$/,'')||'/';u.searchParams.sort();if(!$('includeFragments').checked)u.hash='';return u.href}catch{return url}}
+function addBookmark(url,title='',folder='Imported'){
+ const valid=cleanUrl(url);if(!valid)return false;
+ const exists=bookmarks.some(b=>b.url===valid&&b.folder===folder);
+ bookmarks.push({id:nextId++,title:(title||new URL(valid).hostname).trim(),url:valid,folder,status:'unchecked',httpStatus:'—',detail:'Not checked',finalUrl:'',duplicate:false,checkedAt:''});
+ return !exists;
+}
+function updateStats(){
+ const n=bookmarks.length,checked=bookmarks.filter(b=>b.status!=='unchecked').length,working=bookmarks.filter(b=>b.status==='working').length,broken=bookmarks.filter(b=>b.status==='broken').length,dup=bookmarks.filter(b=>b.duplicate).length;
+ $('totalN').textContent=n;$('checkedN').textContent=checked;$('workingN').textContent=working;$('brokenN').textContent=broken;$('dupN').textContent=dup;
+}
+function detectDuplicates(){
+ const map=new Map();bookmarks.forEach(b=>{b.duplicate=false;const k=normalKey(b.url);if(!map.has(k))map.set(k,[]);map.get(k).push(b)});
+ for(const list of map.values())if(list.length>1)list.slice(1).forEach(b=>b.duplicate=true);
+ updateStats();
+}
+function render(){
+ detectDuplicates();const q=$('search').value.toLowerCase();let list=bookmarks.filter(b=>{
+  const hay=(b.title+' '+b.url+' '+b.folder).toLowerCase();if(q&&!hay.includes(q))return false;
+  if(activeFilter==='working')return b.status==='working';if(activeFilter==='broken')return b.status==='broken';
+  if(activeFilter==='blocked')return b.status==='blocked';if(activeFilter==='duplicate')return b.duplicate;
+  if(activeFilter==='unchecked')return b.status==='unchecked';return true;
+ });
+ $('rows').innerHTML=list.map((b,i)=>{const badge=b.status==='working'?'ok':b.status==='broken'?'bad':b.status==='blocked'?'warn':'muted';
+ const label=b.status==='working'?'Responding':b.status==='broken'?'Error / not found':b.status==='blocked'?'Blocked / unknown':'Unchecked';
+ return '<tr><td>'+ (i+1) +'</td><td class="title-cell"><strong>'+esc(b.title||'(Untitled)')+'</strong><div class="url"><a href="'+esc(b.url)+'" target="_blank" rel="noopener noreferrer">'+esc(b.url)+'</a></div>'+(b.finalUrl&&b.finalUrl!==b.url?'<div class="hint">Final URL: '+esc(b.finalUrl)+'</div>':'')+'</td><td>'+esc(b.folder)+'</td><td>'+esc(b.httpStatus)+'</td><td><span class="badge '+badge+'">'+label+'</span><div class="hint">'+esc(b.detail)+'</div></td><td>'+(b.duplicate?'<span class="badge warn">Duplicate</span>':'—')+'</td><td><div class="row-actions"><button class="mini" data-open="'+b.id+'">Open</button><button class="mini" data-remove="'+b.id+'">Remove</button></div></td></tr>';
+ }).join('');
+ $('empty').classList.toggle('hidden',list.length>0);
+ $('rows').parentElement.classList.toggle('hidden',list.length===0);
+ updateStats();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function parseHTML(text){
+ const doc=new DOMParser().parseFromString(text,'text/html');let folderNames=[];
+ function walk(node,path){for(const child of node.children){if(child.tagName==='H3'){walk(child.nextElementSibling||{children:[]},path.concat(child.textContent.trim()))}
+ else if(child.tagName==='A'){const href=child.getAttribute('href');if(href)addBookmark(href,child.textContent.trim(),path.join(' / ')||'Bookmarks')}
+ else if(child.tagName==='DL')walk(child,path)}}
+ const root=doc.querySelector('dl');if(root)walk(root,[]);else doc.querySelectorAll('a[href]').forEach(a=>addBookmark(a.href,a.textContent.trim(),'Imported'));
+}
+function parseJSON(data){
+ const arr=Array.isArray(data)?data:(data.bookmarks||data.items||[]);
+ arr.forEach(x=>{if(typeof x==='string')addBookmark(x);else if(x&&typeof x==='object')addBookmark(x.url||x.href||x.uri,x.title||x.name||'',x.folder||x.folderName||'Imported')});
+}
+async function parseFile(file){const text=await file.text();if(/\.json$/i.test(file.name)||text.trim().startsWith('[')||text.trim().startsWith('{')){try{parseJSON(JSON.parse(text))}catch(e){throw new Error('The JSON file could not be parsed.')}}else parseHTML(text);render();toast('Imported bookmarks.');}
+function classifyHttp(code){if(code>=200&&code<400)return 'working';if(code===404||code===410||code===0)return 'broken';if(code===401||code===403||code===429)return 'blocked';if(code>=400)return 'broken';return 'blocked'}
+async function requestCheck(url,timeout){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);
+ try{
+  const response=await fetch(url,{method:'HEAD',mode:'cors',redirect:'follow',signal:controller.signal,cache:'no-store'});
+  return {status:response.status,finalUrl:response.url||url,kind:classifyHttp(response.status),detail:response.status+' '+response.statusText};
+ }catch(err){
+  if(err.name==='AbortError')return {status:'Timeout',kind:'blocked',detail:'Timed out — site may be slow or browser request blocked'};
+  return {status:'CORS / network',kind:'blocked',detail:'Browser could not read response (CORS, firewall or network)'};
+ }finally{clearTimeout(timer)}
+}
+async function checkOne(b,timeout){
+ const https=$('checkHttps').checked;
+ if(https&&b.url.startsWith('http://')){b.httpsSuggestion=b.url.replace(/^http:/,'https:')}
+ let result=await requestCheck(b.url,timeout);
+ if(result.status===405||result.status===501){
+  result=await requestCheck(b.url,timeout);
+  if(result.kind==='blocked')result.detail='HEAD unsupported or access blocked';
+ }
+ b.status=result.kind;b.httpStatus=result.status;b.detail=result.detail;b.finalUrl=result.finalUrl;b.checkedAt=new Date().toISOString();
+}
+async function scan(){
+ if(running||!bookmarks.length){toast(bookmarks.length?'Scan already running':'Import bookmarks first');return}
+ running=true;stopRequested=false;$('scanBtn').disabled=true;$('stopBtn').disabled=false;
+ const todo=bookmarks.filter(b=>b.status==='unchecked'),workers=Number($('concurrency').value),timeout=Number($('timeout').value);let done=0;
+ $('progressText').textContent='Checking '+todo.length+' bookmarks…';
+ let cursor=0;
+ async function worker(){while(!stopRequested){const i=cursor++;if(i>=todo.length)return;await checkOne(todo[i],timeout);done++;const pct=Math.round(done/Math.max(todo.length,1)*100);$('progressBar').style.width=pct+'%';$('progressPct').textContent=pct+'%';$('progressText').textContent='Checked '+done+' of '+todo.length; if(done%4===0||done===todo.length)render();}}
+ await Promise.all(Array.from({length:workers},worker));
+ running=false;$('scanBtn').disabled=false;$('stopBtn').disabled=true;render();
+ $('progressText').textContent=stopRequested?'Scan stopped — completed results were saved.':'Scan complete.';toast(stopRequested?'Scan stopped':'Scan completed');
+}
+function download(name,content,type){const blob=new Blob([content],{type}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function exportRows(){return bookmarks.map(b=>({title:b.title,url:b.url,folder:b.folder,status:b.status,httpStatus:b.httpStatus,detail:b.detail,finalUrl:b.finalUrl,duplicate:b.duplicate,checkedAt:b.checkedAt}))}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+function exportCSV(){const data=exportRows(),keys=Object.keys(data[0]||{title:'',url:''});download('bookmark-check-report.csv',[keys.join(','),...data.map(r=>keys.map(k=>csvEscape(r[k])).join(','))].join('\r\n'),'text/csv;charset=utf-8')}
+function exportJSON(){download('bookmark-check-report.json',JSON.stringify({generatedAt:new Date().toISOString(),count:bookmarks.length,bookmarks:exportRows()},null,2),'application/json')}
+function exportHTML(){const data=exportRows();const rows=data.map(b=>'<tr><td>'+esc(b.title)+'</td><td><a href="'+esc(b.url)+'">'+esc(b.url)+'</a></td><td>'+esc(b.folder)+'</td><td>'+esc(b.status)+'</td><td>'+esc(b.httpStatus)+'</td><td>'+esc(b.detail)+'</td></tr>').join('');download('bookmark-check-report.html','<!doctype html><meta charset="utf-8"><title>Bookmark report</title><style>body{font:14px Arial;margin:30px}table{border-collapse:collapse;width:100%}td,th{padding:8px;border:1px solid #ddd;text-align:left;overflow-wrap:anywhere}th{background:#eee}</style><h1>Bookmark Check Report</h1><p>Generated '+new Date().toLocaleString()+'</p><table><tr><th>Title</th><th>URL</th><th>Folder</th><th>Status</th><th>HTTP</th><th>Detail</th></tr>'+rows+'</table>','text/html')}
+function summary(){const counts={total:bookmarks.length,working:bookmarks.filter(b=>b.status==='working').length,errors:bookmarks.filter(b=>b.status==='broken').length,blocked:bookmarks.filter(b=>b.status==='blocked').length,duplicates:bookmarks.filter(b=>b.duplicate).length};return 'Bookmark scan summary\n'+Object.entries(counts).map(([k,v])=>k+': '+v).join('\n')+'\n\nNote: browser CORS restrictions can make results inconclusive.'}
+$('importBtn').onclick=$('browseBtn').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await parseFile(f)}catch(err){toast(err.message)}e.target.value=''};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=>$('drop').classList.remove('drag');
+$('drop').ondrop=async e=>{e.preventDefault();$('drop').classList.remove('drag');const f=e.dataTransfer.files[0];if(f)try{await parseFile(f)}catch(err){toast(err.message)}};
+$('addUrls').onclick=()=>{const lines=$('paste').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);let n=0;lines.forEach(u=>{if(addBookmark(u))n++});$('paste').value='';render();toast('Added '+n+' URLs')};
+$('scanBtn').onclick=scan;$('stopBtn').onclick=()=>{stopRequested=true;$('progressText').textContent='Stopping after current requests…'};
+$('search').oninput=render;$('includeFragments').onchange=()=>{render()};
+$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()};
+$('rows').onclick=e=>{const open=e.target.closest('[data-open]'),remove=e.target.closest('[data-remove]');if(open){const b=bookmarks.find(x=>x.id===Number(open.dataset.open));if(b)window.open(b.url,'_blank','noopener')}if(remove){bookmarks=bookmarks.filter(x=>x.id!==Number(remove.dataset.remove));render()}};
+$('clearBtn').onclick=()=>{if(confirm('Remove all bookmarks from this page?')){bookmarks=[];render();$('progressBar').style.width='0';$('progressPct').textContent='0%';$('progressText').textContent='Cleared.'}};
+$('exportCsv').onclick=exportCSV;$('exportJson').onclick=exportJSON;$('exportHtml').onclick=exportHTML;
+$('copyReport').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied')}catch{toast('Clipboard permission unavailable')}};
+$('demoBtn').onclick=()=>{['https://www.google.com','https://github.com','https://developer.mozilla.org','https://example.invalid/not-a-real-site','https://www.wikipedia.org','https://github.com/','https://www.google.com/'].forEach((u,i)=>addBookmark(u,['Google','GitHub','MDN Web Docs','Example invalid domain','Wikipedia','GitHub duplicate','Google duplicate'][i],'Sample bookmarks'));render();toast('Sample bookmarks loaded')};
+})();
+</script>
+</body></html>
