@@ -129,6 +129,9 @@
   color: #e4eaf2;
 }
 
+:root[data-theme="dark"] .theme-icon-moon { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: block; }
+
 :root[data-theme="dark"] .theme-toggle {
   border-color: #394555;
   background: #151d28;
