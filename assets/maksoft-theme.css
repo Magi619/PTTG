@@ -69,7 +69,7 @@ html[data-theme="light"] body[data-maksoft-tool] {
 
 /* Shared surfaces across legacy and newer tool layouts. */
 html[data-theme="dark"] body[data-maksoft-tool] :is(
-  .panel, .card, .sheet, .resource, .app-builder, .recent-tools, .inputs, .auth-card, .login-card, .training-card, .inputs, .auth-card, .login-card, .training-card,
+  .panel, .card, .sheet, .resource, .app-builder, .recent-tools, .inputs, .auth-card, .login-card, .training-card,
   .audio-device-group, .inzone-settings, .inzone-guide, .section-card,
   .result-card, .output-card, .settings-card, .controls-panel,
   .form-section, .toolbar-panel, .editor-panel, .panel-body,
@@ -77,7 +77,11 @@ html[data-theme="dark"] body[data-maksoft-tool] :is(
   .tool-card, .modal-content, .modal-card, .modal-dialog,
   .preview-panel, .settings-panel, .mapping-panel, .data-panel,
   .dropzone, .file-list, .table-wrap, .table-container, .sheet-wrap,
-  .result-panel, .output-panel, .saved-panel, .config-panel
+  .result-panel, .output-panel, .saved-panel, .config-panel,
+  .controls, .input-group, .preview, .output, .output-box, .editor-box,
+  .editor-preview, .info-panel, .tile, .stat-card, .device-card,
+  .battery-card, .status-card, .list-panel, .table-card, .form-card,
+  .form-panel, .config-card, .setting-card, .banner, .accordion-item
 ) {
   background-color: #151d28 !important;
   border-color: #303d4d !important;
@@ -85,7 +89,7 @@ html[data-theme="dark"] body[data-maksoft-tool] :is(
   box-shadow: 0 10px 28px rgba(0,0,0,.16);
 }
 html[data-theme="light"] body[data-maksoft-tool] :is(
-  .panel, .card, .sheet, .resource, .app-builder, .recent-tools,
+  .panel, .card, .sheet, .resource, .app-builder, .recent-tools, .inputs, .auth-card, .login-card, .training-card,
   .audio-device-group, .inzone-settings, .inzone-guide, .section-card,
   .result-card, .output-card, .settings-card, .controls-panel,
   .form-section, .toolbar-panel, .editor-panel, .panel-body,
@@ -266,6 +270,18 @@ body[data-maksoft-tool="bookmark-checker"] #themeToggle {
   .mk-tool-theme-toggle { width: 36px; min-width: 36px; padding: 0; }
   .mk-tool-theme-toggle [data-maksoft-theme-label] { display: none; }
 }
+/* Additional surfaces used by compact or older tool layouts. */
+html[data-theme="dark"] body[data-maksoft-tool] :is(.controls, .input-group, .preview, .output, .output-box, .editor-box, .editor-preview, .info-panel, .tile, .stat-card, .device-card, .battery-card, .status-card, .list-panel, .table-card, .form-card, .form-panel, .config-card, .setting-card, .banner, .accordion-item) {
+  background-color: #151d28 !important;
+  border-color: #303d4d !important;
+  color: #e6edf5 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool] :is(.controls, .input-group, .preview, .output, .output-box, .editor-box, .editor-preview, .info-panel, .tile, .stat-card, .device-card, .battery-card, .status-card, .list-panel, .table-card, .form-card, .form-panel, .config-card, .setting-card, .banner, .accordion-item) {
+  background-color: #ffffff !important;
+  border-color: #e3e8ef !important;
+  color: #202a39 !important;
+}
+
 /* Layout corrections for tools with full-viewport editors or sidebars. */
 body[data-maksoft-tool="photoshop"] .screen {
   top: var(--mk-tool-global-header-height, 60px) !important;
