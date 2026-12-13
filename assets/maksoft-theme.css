@@ -14,6 +14,9 @@
   --card: #151d28;
   --card-bg: #151d28;
   --panel-bg: #151d28;
+  --inputs-bg: #151d28;
+  --auth-surface: #151d28;
+  --muted-border: #303d4d;
   --ink: #e6edf5;
   --text: #e6edf5;
   --muted: #9aa8b9;
@@ -39,6 +42,9 @@
   --card: #ffffff;
   --card-bg: #ffffff;
   --panel-bg: #ffffff;
+  --inputs-bg: #ffffff;
+  --auth-surface: #ffffff;
+  --muted-border: #e3e8ef;
   --ink: #202a39;
   --text: #202a39;
   --muted: #687588;
@@ -53,17 +59,17 @@
 
 /* Page canvas and default text. */
 html[data-theme="dark"] body[data-maksoft-tool] {
-  background-color: #0d1117 !important;
+  background: #0d1117 !important;
   color: #e6edf5 !important;
 }
 html[data-theme="light"] body[data-maksoft-tool] {
-  background-color: #f5f7fa !important;
+  background: #f5f7fa !important;
   color: #202a39 !important;
 }
 
 /* Shared surfaces across legacy and newer tool layouts. */
 html[data-theme="dark"] body[data-maksoft-tool] :is(
-  .panel, .card, .sheet, .resource, .app-builder, .recent-tools,
+  .panel, .card, .sheet, .resource, .app-builder, .recent-tools, .inputs, .auth-card, .login-card, .training-card, .inputs, .auth-card, .login-card, .training-card,
   .audio-device-group, .inzone-settings, .inzone-guide, .section-card,
   .result-card, .output-card, .settings-card, .controls-panel,
   .form-section, .toolbar-panel, .editor-panel, .panel-body,
@@ -260,6 +266,36 @@ body[data-maksoft-tool="bookmark-checker"] #themeToggle {
   .mk-tool-theme-toggle { width: 36px; min-width: 36px; padding: 0; }
   .mk-tool-theme-toggle [data-maksoft-theme-label] { display: none; }
 }
+/* Layout corrections for tools with full-viewport editors or sidebars. */
+body[data-maksoft-tool="photoshop"] .screen {
+  top: var(--mk-tool-global-header-height, 60px) !important;
+}
+body[data-maksoft-tool="mini"] .editor-container {
+  min-height: calc(100vh - var(--mk-tool-global-header-height, 60px));
+}
+body[data-maksoft-tool="stock"] .sidebar {
+  top: var(--mk-tool-global-header-height, 60px) !important;
+  height: calc(100vh - var(--mk-tool-global-header-height, 60px)) !important;
+}
+html[data-theme="light"] body[data-maksoft-tool="windows-post-install"] > header {
+  background: rgba(255,255,255,.92) !important;
+  border-bottom-color: #e3e8ef !important;
+  color: #202a39 !important;
+}
+html[data-theme="dark"] body[data-maksoft-tool="windows-post-install"] > header {
+  background: rgba(13,17,23,.92) !important;
+  border-bottom-color: #303d4d !important;
+  color: #e6edf5 !important;
+}
+html[data-theme="light"] body[data-maksoft-tool="photoshop"] .screen {
+  background: #f5f7fa !important;
+  color: #202a39 !important;
+}
+html[data-theme="dark"] body[data-maksoft-tool="photoshop"] .screen {
+  background: #131211 !important;
+  color: #ede8df !important;
+}
+
 @media(prefers-reduced-motion:reduce) {
   .mk-tool-theme-toggle { transition: none; }
 }
