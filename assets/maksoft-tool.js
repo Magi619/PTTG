@@ -22,6 +22,14 @@
   else if (has("obsSceneGrid")) tool = "obsscene";
   else if (document.querySelector(".connection-state")) tool = "inzone";
 
+  const pagePath = window.location.pathname.toLowerCase();
+  if (pagePath.includes("/tools/bookmark-checker/")) tool = "bookmark-checker";
+  else if (pagePath.includes("/tools/windows-post-install/")) tool = "windows-post-install";
+  else if (pagePath.includes("/tools/windows-unattend-builder/")) tool = "windows-unattend-builder";
+  else if (pagePath.includes("/tools/new-joiner-training/")) tool = "new-joiner-training";
+  else if (pagePath.includes("/tools/marvel-rivals/admin/")) tool = "marvel-rivals-admin";
+  else if (pagePath.includes("/tools/marvel-rivals/randomizer/")) tool = "marvel-rivals-randomizer";
+
   body.setAttribute("data-maksoft-tool", tool);
 
   const runningScript = document.currentScript ||
@@ -126,15 +134,7 @@
   `;
   document.head.appendChild(styles);
 
-  const lightTextMatch = getComputedStyle(body).color.match(/[\d.]+/g);
-  let darkTheme = document.documentElement.dataset.theme === "dark";
-  if (!darkTheme && lightTextMatch && lightTextMatch.length >= 3) {
-    const rgb = lightTextMatch.slice(0, 3).map(Number).map(value => {
-      const channel = value / 255;
-      return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
-    });
-    darkTheme = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 0.58;
-  }
+  const darkTheme = document.documentElement.dataset.theme === "dark";
 
   const nav = document.createElement("header");
   nav.className = "mk-tool-global-nav";
