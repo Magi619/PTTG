@@ -54,12 +54,14 @@ h1 span{color:var(--accent)}
 .section-sub{color:var(--muted);font-size:10px}
 .bookmark-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .bookmark-card{--brand:#4263eb;--brand-soft:#edf1ff;position:relative;display:flex;min-height:202px;flex-direction:column;overflow:hidden;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
-.bookmark-card:before{content:"";position:absolute;right:-42px;top:-52px;width:132px;height:132px;border-radius:50%;background:var(--brand-soft);opacity:.75;transition:transform .25s}
+.bookmark-card:before{content:"";position:absolute;right:-54px;top:-64px;width:116px;height:116px;border-radius:50%;background:var(--brand-soft);opacity:.13;transition:transform .25s,opacity .25s}
 .bookmark-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--brand) 42%,var(--line));box-shadow:var(--shadow-hover)}
-.bookmark-card:hover:before{transform:scale(1.16)}
+.bookmark-card:hover:before{transform:scale(1.12);opacity:.22}
+.bookmark-card:focus{outline:none}
+.bookmark-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:9px}
 .logo-tile{position:relative;width:51px;height:51px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--brand) 12%,var(--line));border-radius:16px;background:var(--brand-soft);color:var(--brand);font-size:18px;font-weight:900}
-.logo-tile img{width:27px;height:27px;object-fit:contain}
+.logo-tile img{position:relative;z-index:1;width:27px;height:27px;object-fit:contain}.logo-fallback{display:none}.logo-tile.fallback .logo-fallback{display:grid}
 .logo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:900}
 .category{padding:5px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
 .card-copy{position:relative;z-index:1;margin-top:18px}
@@ -126,9 +128,9 @@ var BOOKMARKS = [
  {id:'youtube',name:'YouTube',url:'https://www.youtube.com/',domain:'youtube.com',category:'Video',description:'Watch videos, streams and creator content.',icon:'https://cdn.simpleicons.org/youtube/FF0033',color:'#e62135',soft:'#fff0f1'},
  {id:'instagram',name:'Instagram',url:'https://www.instagram.com/',domain:'instagram.com',category:'Social',description:'Photos, reels, stories and messages.',icon:'https://cdn.simpleicons.org/instagram/E4405F',color:'#d94d83',soft:'#fff0f5'},
  {id:'twitch',name:'Twitch',url:'https://www.twitch.tv/',domain:'twitch.tv',category:'Video',description:'Live gaming streams and communities.',icon:'https://cdn.simpleicons.org/twitch/9146FF',color:'#8752df',soft:'#f3efff'},
- {id:'chatgpt',name:'ChatGPT',url:'https://chatgpt.com/',domain:'chatgpt.com',category:'Productivity',description:'Your AI assistant for ideas and work.',icon:'https://cdn.simpleicons.org/openai/10A37F',color:'#159b7c',soft:'#eaf8f4'},
- {id:'amazon',name:'Amazon India',url:'https://www.amazon.in/',domain:'amazon.in',category:'Shopping',description:'Shop products, electronics and essentials.',icon:'https://cdn.simpleicons.org/amazon/FF9900',color:'#d88924',soft:'#fff6e9'},
- {id:'flipkart',name:'Flipkart',url:'https://www.flipkart.com/',domain:'flipkart.com',category:'Shopping',description:'Explore deals, gadgets and everyday shopping.',icon:'https://cdn.simpleicons.org/flipkart/2874F0',color:'#2874df',soft:'#edf4ff'}
+ {id:'chatgpt',name:'ChatGPT',url:'https://chatgpt.com/',domain:'chatgpt.com',category:'Productivity',description:'Your AI assistant for ideas and work.',icon:'https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128',color:'#159b7c',soft:'#eaf8f4'},
+ {id:'amazon',name:'Amazon India',url:'https://www.amazon.in/',domain:'amazon.in',category:'Shopping',description:'Shop products, electronics and essentials.',icon:'https://www.google.com/s2/favicons?domain=www.amazon.in&sz=128',color:'#d88924',soft:'#fff6e9'},
+ {id:'flipkart',name:'Flipkart',url:'https://www.flipkart.com/',domain:'flipkart.com',category:'Shopping',description:'Explore deals, gadgets and everyday shopping.',icon:'https://www.google.com/s2/favicons?domain=www.flipkart.com&sz=128',color:'#2874df',soft:'#edf4ff'}
 ];
 var statuses = {};
 var activeCategory='All';
@@ -143,7 +145,7 @@ function render(){
   var state=statuses[item.id]||{kind:'unchecked',label:'Not checked'};
   var healthClass=state.kind==='online'?'online':state.kind==='issue'?'issue':'';
   return '<a class="bookmark-card" style="--brand:'+item.color+';--brand-soft:'+item.soft+'" href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(item.name)+' in a new tab">'+
-   '<div class="card-top"><span class="logo-tile"><span class="logo-fallback">'+escapeHtml(item.name.charAt(0))+'</span><img src="'+escapeHtml(item.icon)+'" alt="" loading="lazy" onerror="this.remove()"></span><span class="category">'+escapeHtml(item.category)+'</span></div>'+
+   '<div class="card-top"><span class="logo-tile"><span class="logo-fallback">'+escapeHtml(item.name.charAt(0))+'</span><img src="'+escapeHtml(item.icon)+'" alt="" loading="lazy" onerror="this.remove();this.parentNode.classList.add(\'fallback\')"></span><span class="category">'+escapeHtml(item.category)+'</span></div>'+
    '<div class="card-copy"><h2>'+escapeHtml(item.name)+'</h2><p>'+escapeHtml(item.description)+'</p></div>'+
    '<div class="card-bottom"><span class="domain">'+escapeHtml(item.domain)+'</span><span class="open-label">Open ↗</span></div>'+
    '<div class="health '+healthClass+'" style="margin-top:9px"><span class="health-dot"></span>'+escapeHtml(state.label)+'</div></a>';
