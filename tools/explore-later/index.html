@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="description" content="Save interesting projects, videos, social links and search references to explore later.">
+  <title>Explore Later | Maksoft</title>
+  <script src="../../assets/maksoft-theme.js?v=2"></script>
+  <style>
+    /* GitHub-inspired amber accent, following the shared Maksoft colour mode. */
+    :root {
+      --accent: #d29922;
+      --accent-2: #e3b341;
+      --accent-soft: rgba(210, 153, 34, .13);
+      --green: #3fb950;
+      --amber: #d29922;
+      --red: #f85149;
+      --radius: 12px;
+    }
+    :root[data-theme="light"] {
+      --accent: #9a6700;
+      --accent-2: #825500;
+      --accent-soft: rgba(154, 103, 0, .10);
+      --green: #1a7f37;
+      --amber: #9a6700;
+      --red: #cf222e;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .2s ease, color .2s ease;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 34px 0 54px; }
+    .topbar { position:sticky; top:0; z-index:20; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--surface) 88%,transparent); backdrop-filter:blur(16px); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:68px; }
+    .topbar .shell { padding:0; }
+    .brand { display:flex; align-items:center; gap:11px; min-width:0; text-decoration:none; }
+    .brand-name { display:block; font-size:13px; font-weight:850; letter-spacing:-.02em; }
+    .brand-name small { display:block; margin-top:3px; color:var(--muted); font-size:9px; font-weight:750; letter-spacing:.15em; }
+    .home-link { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:38px; padding:0 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--muted); text-decoration:none; font-size:11px; font-weight:750; transition:.18s; }
+    .home-link:hover { color:var(--accent-2); border-color:var(--accent); }
+    .brand-mark {
+      width:37px; height:37px; display:grid; place-items:center; flex:0 0 auto;
+      border:1px solid rgba(139,214,93,.25); border-radius:12px; background:linear-gradient(145deg,#c8f09f,#8bd65d);
+      color:#20351b; box-shadow:0 5px 15px rgba(137,203,91,.22); font-size:18px; font-weight:950;
+    }
+    .top-actions { display:flex; gap:9px; align-items:center; }
+    .icon-btn, .quiet-btn, .primary-btn, .filter-btn, .small-btn {
+      border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--text);
+      transition:transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .icon-btn:hover, .quiet-btn:hover, .filter-btn:hover, .small-btn:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .icon-btn { width:40px; height:40px; display:grid; place-items:center; font-size:17px; }
+    .quiet-btn { padding:10px 13px; color:var(--muted); font-size:13px; }
+    .hero { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:24px; }
+    .eyebrow { color:var(--accent-2); font-size:11px; font-weight:750; letter-spacing:.15em; text-transform:uppercase; margin-bottom:10px; }
+    h1 { margin:0; font-size:clamp(30px, 5vw, 46px); line-height:1.08; letter-spacing:-.045em; }
+    .hero p { margin:12px 0 0; max-width:590px; line-height:1.6; color:var(--muted); font-size:14px; }
+    .count-pill { flex:0 0 auto; border:1px solid var(--line); background:var(--surface); border-radius:15px; padding:12px 16px; min-width:112px; text-align:center; box-shadow:var(--shadow); }
+    .count-pill strong { display:block; font-size:23px; line-height:1.1; }
+    .count-pill span { display:block; color:var(--muted); font-size:11px; margin-top:4px; }
+    .layout { display:grid; grid-template-columns: minmax(290px, 350px) minmax(0, 1fr); gap:20px; align-items:start; }
+    .panel { border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+    .form-panel { padding:21px; position:sticky; top:18px; }
+    .panel-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:17px; }
+    .panel-heading h2 { font-size:16px; letter-spacing:-.02em; margin:0; }
+    .step { font-size:10px; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); padding:5px 8px; border-radius:99px; }
+    .field { margin-bottom:13px; }
+    .field label { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; font-weight:650; margin-bottom:7px; color:var(--text); }
+    .field label small { color:var(--muted); font-weight:450; font-size:10px; }
+    input, textarea, select {
+      width:100%; border:1px solid var(--line); outline:none; border-radius:11px; background:var(--surface-2); color:var(--text);
+      padding:11px 12px; font-size:13px; transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    input::placeholder, textarea::placeholder { color:var(--muted); opacity:.72; }
+    input:focus, textarea:focus, select:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+    textarea { min-height:60px; resize:vertical; line-height:1.5; }
+    .hint { font-size:10px; color:var(--muted); margin-top:5px; line-height:1.4; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .primary-btn { width:100%; padding:12px 15px; border:1px solid rgba(227,179,65,.42); color:#1f2328; font-weight:780; font-size:13px; background:linear-gradient(120deg,#e3b341,#d29922); box-shadow:0 8px 22px rgba(210,153,34,.16); margin-top:3px; }
+    .primary-btn:hover { transform:translateY(-1px); filter:brightness(1.04); }
+    .cancel-edit { display:none; width:100%; margin-top:8px; padding:9px; border:0; background:transparent; color:var(--muted); font-size:12px; }
+    .cancel-edit.show { display:block; }
+    .form-note { border-top:1px solid var(--line); padding-top:13px; margin-top:16px; color:var(--muted); font-size:10px; line-height:1.55; }
+    .content { min-width:0; }
+    .toolbar { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+    .search-wrap { position:relative; flex:1; min-width:0; }
+    .search-wrap svg { position:absolute; left:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--muted); pointer-events:none; }
+    .search-wrap input { padding-left:38px; height:42px; }
+    .filter-row { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:15px; }
+    .filter-btn { padding:8px 11px; font-size:11px; color:var(--muted); background:var(--surface); }
+    .filter-btn.active { background:var(--accent-soft); color:var(--accent-2); border-color:rgba(210,153,34,.43); }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .idea-card { border:1px solid var(--line); background:linear-gradient(155deg,var(--surface),var(--surface-2)); border-radius:16px; padding:16px; min-width:0; position:relative; overflow:hidden; }
+    .idea-card:before { content:""; position:absolute; width:3px; left:0; top:14px; bottom:14px; border-radius:0 5px 5px 0; background:var(--accent); opacity:.8; }
+    .idea-card.done:before { background:var(--green); }
+    .card-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; margin-left:3px; }
+    .idea-title { font-weight:740; font-size:15px; line-height:1.35; overflow-wrap:anywhere; letter-spacing:-.015em; }
+    .card-meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px; }
+    .tag { border:1px solid var(--line); background:var(--surface-3); color:var(--muted); font-size:10px; padding:4px 8px; border-radius:99px; }
+    .tag.done-tag { color:var(--green); border-color:rgba(63,185,80,.25); background:rgba(63,185,80,.08); }
+    .card-links { display:flex; flex-wrap:wrap; gap:7px; margin-top:15px; margin-left:3px; }
+    .link-chip { display:inline-flex; align-items:center; gap:6px; color:var(--accent-2); background:var(--accent-soft); border:1px solid rgba(210,153,34,.22); border-radius:8px; padding:7px 9px; font-size:10px; font-weight:680; text-decoration:none; }
+    .link-chip:hover { border-color:var(--accent); background:var(--accent-soft); }
+    .link-chip.empty { color:var(--muted); background:var(--surface-2); border-color:var(--line); }
+    .card-bottom { display:flex; justify-content:space-between; align-items:center; gap:8px; margin:15px 0 0 3px; padding-top:11px; border-top:1px solid var(--line); }
+    .added-date { color:var(--muted); font-size:10px; }
+    .card-actions { display:flex; gap:6px; }
+    .small-btn { padding:6px 8px; color:var(--muted); font-size:10px; background:var(--surface); }
+    .small-btn.complete { color:var(--green); }
+    .small-btn.delete:hover { color:var(--red); border-color:rgba(248,81,73,.45); }
+    .empty-state { grid-column:1/-1; text-align:center; padding:54px 20px; border:1px dashed var(--line); border-radius:16px; background:rgba(128,140,165,.025); }
+    .empty-icon { width:48px; height:48px; margin:0 auto 14px; display:grid; place-items:center; border:1px solid var(--line); border-radius:15px; color:var(--accent-2); background:var(--surface); font-size:22px; }
+    .empty-state h3 { margin:0; font-size:15px; }
+    .empty-state p { margin:7px 0 0; color:var(--muted); font-size:12px; }
+    .footer { margin-top:22px; text-align:center; color:var(--muted); font-size:10px; line-height:1.6; }
+    .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%, 15px); opacity:0; pointer-events:none; background:var(--text); color:var(--bg); padding:10px 15px; border-radius:10px; font-size:12px; font-weight:650; box-shadow:var(--shadow); transition:all .2s ease; z-index:10; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .hidden-file { display:none; }
+    @media (max-width:850px) { .layout { grid-template-columns:1fr; } .form-panel { position:static; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:560px) {
+      .shell { width:min(100% - 24px, 1180px); padding-top:20px; }
+      .topbar .shell { padding-top:0; }
+      .topbar-inner { min-height:62px; gap:8px; }
+      .brand-name { font-size:11px; }
+      .brand-name small { font-size:7px; letter-spacing:.1em; }
+      .top-actions { gap:5px; }
+      .home-link { width:36px; padding:0; font-size:0; }
+      .home-link span { font-size:16px; }
+      .quiet-btn { padding:9px 8px; font-size:10px; }
+      .hero { align-items:flex-start; }
+      .count-pill { min-width:78px; padding:9px 10px; }
+      .count-pill strong { font-size:19px; }
+      .count-pill span { font-size:9px; }
+      .cards { grid-template-columns:1fr; }
+      .toolbar { flex-wrap:wrap; }
+      .toolbar .quiet-btn { flex:0 0 auto; }
+      .form-panel { padding:17px; }
+      .brand-sub { letter-spacing:.07em; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/maksoft-theme.css?v=2">
+</head>
+<body data-maksoft-tool="explore-later">
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../../index.html" aria-label="Maksoft tools home">
+        <span class="brand-mark" aria-hidden="true">M+</span>
+        <span class="brand-name">MAKSOFT<small>PTTG TOOL COLLECTION</small></span>
+      </a>
+      <div class="top-actions">
+        <a class="home-link" href="../../index.html"><span>←</span> All tools</a>
+        <button class="quiet-btn" id="exportBtn" type="button" title="Download a backup of your saved ideas">Export backup</button>
+        <button class="icon-btn" id="importBtn" type="button" title="Import a backup" aria-label="Import backup">↥</button>
+        <input class="hidden-file" id="importFile" type="file" accept="application/json,.json" />
+        <button class="icon-btn" id="themeBtn" type="button" title="Switch theme" aria-label="Switch theme">☼</button>
+      </div>
+    </div>
+  </header>
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Save it now. Explore it when you have time.</div>
+        <h1>Curiosity, <span style="color:var(--accent-2)">parked.</span></h1>
+        <p>Found an interesting GitHub project, tool, channel or idea? Save its name and links here. Pick it up on a weekend, at night, or during a day off.</p>
+      </div>
+      <div class="count-pill"><strong id="totalCount">0</strong><span>ideas saved</span></div>
+    </section>
+
+    <main class="layout">
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <div class="panel-heading"><h2 id="formTitle">＋ Save a new idea</h2><span class="step" id="formMode">NEW IDEA</span></div>
+        <form id="ideaForm">
+          <div class="field">
+            <label for="ideaName">Name <small>Required</small></label>
+            <input id="ideaName" name="name" type="text" placeholder="e.g. Tele2Drive 0.11.1 (beta)" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="whenSelect">When should I explore it?</label>
+            <select id="whenSelect" name="when">
+              <option value="Weekend">Weekend</option>
+              <option value="Night">Night</option>
+              <option value="Leave Day">Leave Day</option>
+              <option value="Anytime">Anytime</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="githubLinks">GitHub links</label>
+            <textarea id="githubLinks" name="github" placeholder="Paste GitHub URL(s), one per line"></textarea>
+          </div>
+          <div class="field">
+            <label for="instagramLinks">Instagram links</label>
+            <textarea id="instagramLinks" name="instagram" placeholder="Paste Instagram URL(s), one per line"></textarea>
+          </div>
+          <div class="field">
+            <label for="youtubeLinks">YouTube links</label>
+            <textarea id="youtubeLinks" name="youtube" placeholder="Paste YouTube URL(s), one per line"></textarea>
+          </div>
+          <div class="field">
+            <label for="searchLinks">Search links <small>Google, articles, docs, etc.</small></label>
+            <textarea id="searchLinks" name="search" placeholder="Paste search or reference URL(s), one per line"></textarea>
+          </div>
+          <button class="primary-btn" id="saveBtn" type="submit">＋ Add to my list</button>
+          <button class="cancel-edit" id="cancelEdit" type="button">Cancel editing</button>
+        </form>
+        <div class="form-note">Links are optional. Add only what you have now — you can edit the idea and add links later.</div>
+      </section>
+
+      <section class="content" aria-label="Saved ideas">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.2 4.2"/></svg>
+            <input id="searchInput" type="search" placeholder="Search your saved ideas..." aria-label="Search saved ideas" />
+          </div>
+          <button class="quiet-btn" id="clearFilters" type="button">Clear filters</button>
+        </div>
+        <div class="filter-row" id="filterRow" aria-label="Filter by time">
+          <button class="filter-btn active" data-filter="All" type="button">All ideas</button>
+          <button class="filter-btn" data-filter="Weekend" type="button">☀ Weekend</button>
+          <button class="filter-btn" data-filter="Night" type="button">☾ Night</button>
+          <button class="filter-btn" data-filter="Leave Day" type="button">✦ Leave Day</button>
+          <button class="filter-btn" data-filter="Anytime" type="button">Anytime</button>
+          <button class="filter-btn" data-filter="Done" type="button">✓ Explored</button>
+        </div>
+        <div class="cards" id="ideaCards"></div>
+        <div class="footer">Saved in this browser on this device. Use <b>Export backup</b> to keep a copy or move your ideas to another device.</div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'exploreLaterIdeas_v1';
+      const $ = (id) => document.getElementById(id);
+      const form = $('ideaForm');
+      const fields = {
+        name: $('ideaName'), when: $('whenSelect'), github: $('githubLinks'),
+        instagram: $('instagramLinks'), youtube: $('youtubeLinks'), search: $('searchLinks')
+      };
+      let ideas = loadIdeas();
+      let activeFilter = 'All';
+      let editingId = null;
+      let toastTimer;
+
+      function loadIdeas() {
+        const tele2DriveUrl = 'https://github.com/dimzfrantic/Tele2Drive';
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            const saved = Array.isArray(parsed) ? parsed : [];
+            // Add/update the exact repository link on the existing starter item without
+            // replacing or deleting any of the user's other saved ideas.
+            let example = saved.find(item => String(item?.name || '').trim().toLowerCase() === 'tele2drive 0.11.1 (beta)');
+            let changed = false;
+            if (!example) {
+              example = {
+                id: createId(), name: 'Tele2Drive 0.11.1 (beta)', when: 'Weekend',
+                github: [tele2DriveUrl], instagram: [], youtube: [], search: [], done: false,
+                createdAt: new Date().toISOString()
+              };
+              saved.unshift(example);
+              changed = true;
+            } else {
+              if (!Array.isArray(example.github)) example.github = [];
+              if (!example.github.some(link => String(link).replace(/\/$/, '') === tele2DriveUrl)) {
+                example.github.unshift(tele2DriveUrl);
+                changed = true;
+              }
+              if (!example.when) { example.when = 'Weekend'; changed = true; }
+            }
+            if (changed) localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+            return saved;
+          }
+        } catch (error) { console.warn('Could not read saved ideas:', error); }
+        const starter = [{
+          id: createId(), name: 'Tele2Drive 0.11.1 (beta)', when: 'Weekend',
+          github: [tele2DriveUrl], instagram: [], youtube: [], search: [], done: false,
+          createdAt: new Date().toISOString()
+        }];
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(starter)); } catch (error) { console.warn('Could not save starter idea:', error); }
+        return starter;
+      }
+      function createId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'idea-' + Date.now() + '-' + Math.random().toString(16).slice(2); }
+      function persist() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ideas)); }
+        catch (error) { showToast('Could not save. Browser storage may be full.'); }
+        updateCount();
+      }
+      function parseLinks(value) {
+        return String(value || '').split(/[\n,]+/).map(v => v.trim()).filter(Boolean).map(v => {
+          if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+          return v;
+        });
+      }
+      function safeUrl(value) {
+        try {
+          const url = new URL(value);
+          return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+        } catch { return null; }
+      }
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      }
+      function updateCount() { $('totalCount').textContent = ideas.length; }
+      function showToast(message) {
+        const toast = $('toast'); toast.textContent = message; toast.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+      function resetForm() {
+        form.reset(); fields.when.value = 'Weekend'; editingId = null;
+        $('formTitle').textContent = '＋ Save a new idea'; $('formMode').textContent = 'NEW IDEA';
+        $('saveBtn').textContent = '＋ Add to my list'; $('cancelEdit').classList.remove('show');
+      }
+      function beginEdit(id) {
+        const item = ideas.find(x => x.id === id); if (!item) return;
+        editingId = id;
+        fields.name.value = item.name || ''; fields.when.value = item.when || 'Anytime';
+        fields.github.value = (item.github || []).join('\n');
+        fields.instagram.value = (item.instagram || []).join('\n');
+        fields.youtube.value = (item.youtube || []).join('\n');
+        fields.search.value = (item.search || []).join('\n');
+        $('formTitle').textContent = '✎ Edit saved idea'; $('formMode').textContent = 'EDITING';
+        $('saveBtn').textContent = 'Save changes'; $('cancelEdit').classList.add('show');
+        window.scrollTo({top: 0, behavior: 'smooth'}); fields.name.focus({preventScroll:true});
+      }
+      function linkGroup(label, icon, links) {
+        const valid = (Array.isArray(links) ? links : []).map(safeUrl).filter(Boolean);
+        if (!valid.length) return '';
+        return valid.map((url, index) => `<a class="link-chip" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${label} link ${index + 1}">${icon} ${label}${valid.length > 1 ? ' ' + (index + 1) : ''} ↗</a>`).join('');
+      }
+      function render() {
+        const query = $('searchInput').value.trim().toLowerCase();
+        let shown = ideas.filter(item => {
+          const matchesFilter = activeFilter === 'All' || (activeFilter === 'Done' ? item.done : item.when === activeFilter && !item.done);
+          const haystack = [item.name, item.when, ...(item.github || []), ...(item.instagram || []), ...(item.youtube || []), ...(item.search || [])].join(' ').toLowerCase();
+          return matchesFilter && haystack.includes(query);
+        });
+        // Newest items first, while retaining stable order for equal timestamps.
+        shown.sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        const cards = $('ideaCards');
+        if (!shown.length) {
+          cards.innerHTML = `<div class="empty-state"><div class="empty-icon">⌕</div><h3>No ideas found</h3><p>Try another filter or save a new idea on the left.</p></div>`;
+          return;
+        }
+        cards.innerHTML = shown.map(item => {
+          const links = linkGroup('GitHub', '⌘', item.github) + linkGroup('Instagram', '◎', item.instagram) + linkGroup('YouTube', '▶', item.youtube) + linkGroup('Search', '⌕', item.search);
+          const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString(undefined, {day:'numeric', month:'short', year:'numeric'}) : '';
+          return `<article class="idea-card ${item.done ? 'done' : ''}" data-id="${escapeHtml(item.id)}">
+            <div class="card-top"><div class="idea-title">${escapeHtml(item.name)}</div></div>
+            <div class="card-meta"><span class="tag">${escapeHtml(item.when || 'Anytime')}</span>${item.done ? '<span class="tag done-tag">✓ Explored</span>' : '<span class="tag">To explore</span>'}</div>
+            <div class="card-links">${links || '<span class="link-chip empty">No links added yet</span>'}</div>
+            <div class="card-bottom"><span class="added-date">${date ? 'Saved ' + escapeHtml(date) : ''}</span><div class="card-actions">
+              <button class="small-btn complete" data-action="toggle" type="button">${item.done ? '↶ Reopen' : '✓ Done'}</button>
+              <button class="small-btn" data-action="edit" type="button">Edit</button>
+              <button class="small-btn delete" data-action="delete" type="button">Delete</button>
+            </div></div>
+          </article>`;
+        }).join('');
+      }
+
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const name = fields.name.value.trim();
+        if (!name) { fields.name.focus(); return; }
+        const data = {
+          name, when: fields.when.value,
+          github: parseLinks(fields.github.value), instagram: parseLinks(fields.instagram.value),
+          youtube: parseLinks(fields.youtube.value), search: parseLinks(fields.search.value)
+        };
+        if (editingId) {
+          const index = ideas.findIndex(x => x.id === editingId);
+          if (index !== -1) ideas[index] = {...ideas[index], ...data};
+          showToast('Idea updated');
+        } else {
+          ideas.unshift({id:createId(), ...data, done:false, createdAt:new Date().toISOString()});
+          showToast('Idea added to your shelf');
+        }
+        persist(); resetForm(); activeFilter = 'All'; updateFilterButtons(); render();
+      });
+      $('cancelEdit').addEventListener('click', resetForm);
+      $('ideaCards').addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]'); if (!button) return;
+        const card = event.target.closest('.idea-card'); if (!card) return;
+        const id = card.dataset.id; const action = button.dataset.action;
+        if (action === 'edit') beginEdit(id);
+        if (action === 'toggle') {
+          const item = ideas.find(x => x.id === id); if (!item) return;
+          item.done = !item.done; persist(); render(); showToast(item.done ? 'Marked as explored' : 'Moved back to your list');
+        }
+        if (action === 'delete') {
+          const item = ideas.find(x => x.id === id); if (!item) return;
+          if (!window.confirm(`Delete “${item.name}” from your saved ideas?`)) return;
+          ideas = ideas.filter(x => x.id !== id); if (editingId === id) resetForm();
+          persist(); render(); showToast('Idea deleted');
+        }
+      });
+      function updateFilterButtons() {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === activeFilter));
+      }
+      $('filterRow').addEventListener('click', event => {
+        const button = event.target.closest('.filter-btn'); if (!button) return;
+        activeFilter = button.dataset.filter; updateFilterButtons(); render();
+      });
+      $('searchInput').addEventListener('input', render);
+      $('clearFilters').addEventListener('click', () => {
+        activeFilter = 'All'; $('searchInput').value = ''; updateFilterButtons(); render();
+      });
+      $('exportBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(ideas, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob); const a = document.createElement('a');
+        a.href = url; a.download = 'explore-later-backup-' + new Date().toISOString().slice(0,10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('Backup downloaded');
+      });
+      $('importBtn').addEventListener('click', () => $('importFile').click());
+      $('importFile').addEventListener('change', async event => {
+        const file = event.target.files && event.target.files[0]; if (!file) return;
+        try {
+          const imported = JSON.parse(await file.text());
+          if (!Array.isArray(imported)) throw new Error('Backup must contain a list of ideas.');
+          const cleaned = imported.filter(x => x && typeof x.name === 'string').map(x => ({
+            id: String(x.id || createId()), name: x.name.slice(0,120), when: ['Weekend','Night','Leave Day','Anytime'].includes(x.when) ? x.when : 'Anytime',
+            github: Array.isArray(x.github) ? x.github.filter(v => typeof v === 'string') : [],
+            instagram: Array.isArray(x.instagram) ? x.instagram.filter(v => typeof v === 'string') : [],
+            youtube: Array.isArray(x.youtube) ? x.youtube.filter(v => typeof v === 'string') : [],
+            search: Array.isArray(x.search) ? x.search.filter(v => typeof v === 'string') : [],
+            done: Boolean(x.done), createdAt: x.createdAt || new Date().toISOString()
+          }));
+          if (!cleaned.length) throw new Error('No valid ideas were found in this backup.');
+          if (!window.confirm(`Import ${cleaned.length} idea(s)? This will replace the ideas currently saved in this browser.`)) return;
+          ideas = cleaned; persist(); resetForm(); activeFilter = 'All'; updateFilterButtons(); render(); showToast('Backup imported');
+        } catch (error) { window.alert('Could not import this file: ' + error.message); }
+        finally { event.target.value = ''; }
+      });
+      function syncThemeButton() {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        $('themeBtn').textContent = theme === 'dark' ? '☼' : '☾';
+        $('themeBtn').title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+        $('themeBtn').setAttribute('aria-label', $('themeBtn').title);
+      }
+      $('themeBtn').addEventListener('click', () => {
+        if (window.MaksoftTheme && typeof window.MaksoftTheme.toggle === 'function') {
+          window.MaksoftTheme.toggle();
+        } else {
+          document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        }
+        syncThemeButton();
+      });
+      document.addEventListener('maksoft-theme-change', syncThemeButton);
+      syncThemeButton();
+
+      updateCount(); updateFilterButtons(); render();
+    })();
+  </script>
+</body>
+</html>
