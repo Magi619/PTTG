@@ -24,6 +24,7 @@
 
   const pagePath = window.location.pathname.toLowerCase();
   if (pagePath.includes("/tools/bookmark-checker/")) tool = "bookmark-checker";
+  else if (pagePath.includes("/tools/explore-later/")) tool = "explore-later";
   else if (pagePath.includes("/tools/windows-post-install/")) tool = "windows-post-install";
   else if (pagePath.includes("/tools/windows-unattend-builder/")) tool = "windows-unattend-builder";
   else if (pagePath.includes("/tools/new-joiner-training/")) tool = "new-joiner-training";
