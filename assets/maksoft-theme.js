@@ -15,6 +15,29 @@
   icon.href = "https://magi619.github.io/PTTG/assets/maksoft-favicon.svg?v=1";
 
 
+
+  // Load the shared seasonal layer on every tool page that uses the Maksoft theme.
+  (() => {
+    const source = document.currentScript && document.currentScript.src;
+    if (!source) return;
+    const cssUrl = new URL("maksoft-seasonal.css?v=1", source).href;
+    if (!document.querySelector('link[data-maksoft-seasonal-style]')) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = cssUrl;
+      link.dataset.maksoftSeasonalStyle = "true";
+      document.head.appendChild(link);
+    }
+    const jsUrl = new URL("maksoft-seasonal.js?v=1", source).href;
+    if (!document.querySelector('script[data-maksoft-seasonal-script]')) {
+      const seasonalScript = document.createElement("script");
+      seasonalScript.src = jsUrl;
+      seasonalScript.async = false;
+      seasonalScript.dataset.maksoftSeasonalScript = "true";
+      document.head.appendChild(seasonalScript);
+    }
+  })();
+
   function getStoredTheme() {
     try {
       const value = localStorage.getItem(KEY);
