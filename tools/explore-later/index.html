@@ -243,12 +243,6 @@
         const toast = $('toast'); toast.textContent = message; toast.classList.add('show');
         clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
       }
-      function parseLinks(value) {
-        return String(value || '').split(/[\n,]+/).map(v => v.trim()).filter(Boolean).map(v => {
-          if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
-          return v;
-        });
-      }
       function safeUrl(value) {
         try {
           const url = new URL(value);
@@ -259,10 +253,6 @@
         return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
       }
       function updateCount() { $('totalCount').textContent = ideas.length; }
-      function showToast(message) {
-        const toast = $('toast'); toast.textContent = message; toast.classList.add('show');
-        clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-      }
       function linkGroup(label, icon, links) {
         const valid = (Array.isArray(links) ? links : []).map(safeUrl).filter(Boolean);
         if (!valid.length) return '';
