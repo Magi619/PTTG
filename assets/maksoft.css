@@ -690,3 +690,53 @@
 }
 
 @media (max-width: 650px) { .theme-toggle { flex-basis: 40px; width: 40px; min-width: 40px; height: 40px; } }
+
+
+/* Homepage navigation: preserve readable labels beside seasonal controls. */
+@media (min-width: 1051px) and (max-width: 1440px) {
+  .nav-wrap { padding-left: 22px; padding-right: 22px; gap: 16px; }
+  .brand { flex: 0 0 auto; gap: 7px; font-size: 17px; }
+  .main-nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+    gap: clamp(10px, 1.12vw, 15px);
+    font-size: 12px;
+  }
+  .main-nav a { white-space: nowrap; }
+  .nav-app-library { font-weight: 700; }
+  .nav-actions { flex: 0 0 auto; gap: 8px; }
+  .nav-cta { padding: 9px 12px; font-size: 11px; white-space: nowrap; }
+  .nav-cta span { margin-left: 5px; }
+  .theme-toggle { flex-basis: 38px; width: 38px; min-width: 38px; height: 38px; }
+  .nav-actions .mk-seasonal-toggle { min-height: 38px; padding: 0 10px; }
+}
+@media (max-width: 1050px) {
+  .site-header { height: 66px; }
+  .nav-wrap { position: relative; padding-left: 20px; padding-right: 20px; gap: 12px; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    z-index: 70;
+    padding: 20px 24px;
+    background: rgba(255,255,255,.98);
+    border-bottom: 1px solid #e5e7eb;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    box-shadow: 0 16px 28px rgba(20,30,45,.09);
+  }
+  .main-nav.open { display: flex; }
+  .main-nav a { white-space: nowrap; }
+  .nav-app-library { font-weight: 700; }
+  .menu-toggle { display: block; }
+  .nav-actions { gap: 8px; }
+}
+@media (max-width: 650px) {
+  .site-header { height: 62px; }
+  .main-nav { top: 61px; padding: 20px; }
+  .nav-cta { font-size: 10px; padding: 9px 10px; }
+}
