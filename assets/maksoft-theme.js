@@ -5,13 +5,14 @@
   const root = document.documentElement;
 
   // Shared Maksoft favicon: absolute URL works from every nested GitHub Pages tool path.
-  if (!document.querySelector('link[rel~="icon"]')) {
-    const icon = document.createElement("link");
+  let icon = document.querySelector('link[rel~="icon"]');
+  if (!icon) {
+    icon = document.createElement("link");
     icon.rel = "icon";
-    icon.type = "image/svg+xml";
-    icon.href = "https://magi619.github.io/PTTG/assets/maksoft-favicon.svg?v=1";
     document.head.appendChild(icon);
   }
+  icon.type = "image/svg+xml";
+  icon.href = "https://magi619.github.io/PTTG/assets/maksoft-favicon.svg?v=1";
 
 
   function getStoredTheme() {
