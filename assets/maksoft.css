@@ -740,3 +740,98 @@
   .main-nav { top: 61px; padding: 20px; }
   .nav-cta { font-size: 10px; padding: 9px 10px; }
 }
+
+
+/* Final header alignment: three clear zones (brand / links / controls). */
+@media (min-width: 1181px) {
+  .nav-wrap {
+    display: grid;
+    grid-template-columns: 145px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 22px;
+    justify-content: initial;
+    padding-left: clamp(22px, 2.1vw, 30px);
+    padding-right: clamp(22px, 2.1vw, 30px);
+  }
+  .nav-wrap > .brand {
+    width: max-content;
+    min-width: 0;
+    white-space: nowrap;
+    gap: 9px;
+    margin: 0;
+  }
+  .nav-wrap > .main-nav {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex: initial;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 1.15vw, 17px);
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .nav-wrap > .main-nav a {
+    display: inline-block;
+    flex: 0 0 auto;
+    min-width: max-content;
+    white-space: nowrap !important;
+    text-align: center;
+  }
+  .nav-wrap > .nav-actions {
+    display: flex;
+    width: max-content;
+    flex: initial;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .nav-wrap > .nav-actions .nav-cta {
+    white-space: nowrap;
+    padding: 10px 14px;
+  }
+  .nav-wrap > .nav-actions .theme-toggle {
+    flex: 0 0 40px;
+  }
+  .nav-wrap > .nav-actions .mk-seasonal-toggle {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 12px;
+  }
+  .nav-wrap > .nav-actions .menu-toggle {
+    display: none;
+  }
+}
+@media (max-width: 1180px) {
+  .nav-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav-wrap > .main-nav {
+    display: none;
+  }
+  .nav-wrap > .main-nav.open {
+    display: flex;
+  }
+  .nav-wrap > .nav-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-wrap > .nav-actions .menu-toggle {
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+  .nav-wrap { padding-left: 16px; padding-right: 16px; }
+  .nav-wrap > .nav-actions { gap: 6px; }
+  .nav-wrap > .nav-actions .nav-cta { padding: 8px 9px; }
+}
