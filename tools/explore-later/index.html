@@ -58,7 +58,6 @@
       transition:transform .15s ease, border-color .15s ease, background .15s ease;
     }
     .icon-btn:hover, .quiet-btn:hover, .filter-btn:hover, .small-btn:hover { border-color:var(--accent); transform:translateY(-1px); }
-    .icon-btn { width:40px; height:40px; display:grid; place-items:center; font-size:17px; }
     .quiet-btn { padding:10px 13px; color:var(--muted); font-size:13px; }
     .hero { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:24px; }
     .eyebrow { color:var(--accent-2); font-size:11px; font-weight:750; letter-spacing:.15em; text-transform:uppercase; margin-bottom:10px; }
@@ -127,7 +126,7 @@
       .count-pill strong { font-size:19px; }
       .count-pill span { font-size:9px; }
       .cards { grid-template-columns:1fr; }
-      .toolbar { flex-wrap:wrap; }
+      .toolbar { flex-wrap:wrap; } .toolbar-actions { margin-left:auto; }
       .toolbar .quiet-btn { flex:0 0 auto; }
         .brand-sub { letter-spacing:.07em; }
     }
@@ -135,19 +134,6 @@
   <link rel="stylesheet" href="../../assets/maksoft-theme.css?v=2">
 </head>
 <body data-maksoft-tool="explore-later">
-  <header class="topbar">
-    <div class="shell topbar-inner">
-      <a class="brand" href="../../index.html" aria-label="Maksoft tools home">
-        <span class="brand-mark" aria-hidden="true">M+</span>
-        <span class="brand-name">MAKSOFT<small>PTTG TOOL COLLECTION</small></span>
-      </a>
-      <div class="top-actions">
-        <a class="home-link" href="../../index.html"><span>←</span> All tools</a>
-        <button class="quiet-btn" id="exportBtn" type="button" title="Download a copy of this idea list">Export list</button>
-        <button class="icon-btn" id="themeBtn" type="button" title="Switch theme" aria-label="Switch theme">☼</button>
-      </div>
-    </div>
-  </header>
   <div class="shell">
     <section class="hero">
       <div>
@@ -165,7 +151,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.2 4.2"/></svg>
             <input id="searchInput" type="search" placeholder="Search your saved ideas..." aria-label="Search saved ideas" />
           </div>
-          <button class="quiet-btn" id="clearFilters" type="button">Clear filters</button>
+          <div class="toolbar-actions">
+            <button class="quiet-btn" id="clearFilters" type="button">Clear filters</button>
+            <button class="quiet-btn" id="exportBtn" type="button" title="Download a copy of this idea list">Export list</button>
+          </div>
         </div>
         <div class="filter-row" id="filterRow" aria-label="Filter by time">
           <button class="filter-btn active" data-filter="All" type="button">All ideas</button>
@@ -311,23 +300,6 @@
         a.href = url; a.download = 'explore-later-backup-' + new Date().toISOString().slice(0,10) + '.json';
         document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('Backup downloaded');
       });
-      function syncThemeButton() {
-        const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-        $('themeBtn').textContent = theme === 'dark' ? '☼' : '☾';
-        $('themeBtn').title = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
-        $('themeBtn').setAttribute('aria-label', $('themeBtn').title);
-      }
-      $('themeBtn').addEventListener('click', () => {
-        if (window.MaksoftTheme && typeof window.MaksoftTheme.toggle === 'function') {
-          window.MaksoftTheme.toggle();
-        } else {
-          document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        }
-        syncThemeButton();
-      });
-      document.addEventListener('maksoft-theme-change', syncThemeButton);
-      syncThemeButton();
-
       loadIdeas().catch(error => {
         console.error(error);
         $('ideaCards').innerHTML = '<div class="empty-state"><div class="empty-icon">!</div><h3>Could not load the shared list</h3><p>Refresh this page in a moment. New ideas are managed from this chat.</p></div>';
@@ -335,5 +307,6 @@
       });
     })();
   </script>
+  <script src="../../assets/maksoft-tool.js?v=2"></script>
 </body>
 </html>
