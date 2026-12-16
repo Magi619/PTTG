@@ -259,6 +259,54 @@
           <p class="hint">Installs PowerShell 7 alongside built-in Windows PowerShell 5.1. It does not uninstall or replace 5.1. Launch PowerShell 7 by running <code>pwsh</code>.</p>
         </article>
 
+        <article class="card full">
+          <div class="card-top">
+            <div class="app-info">
+              <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="m8 7 4 4 4-4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></span>
+              <div><h3>Windows Restart Options</h3><span class="sub">Advanced Startup · UEFI Firmware Settings</span></div>
+            </div>
+          </div>
+          <div class="command-group">
+            <div class="command-block">
+              <div class="command-label"><span>Restart to Advanced Startup</span><button class="copy-btn" data-copy="shutdown /r /o /t 0">Copy <span>↗</span></button></div>
+              <pre>shutdown /r /o /t 0</pre>
+              <p class="hint">Restarts Windows and opens the Advanced Startup / recovery options screen.</p>
+            </div>
+            <div class="command-block">
+              <div class="command-label"><span>Restart to UEFI Firmware</span><button class="copy-btn" data-copy="shutdown /r /fw /t 0">Copy <span>↗</span></button></div>
+              <pre>shutdown /r /fw /t 0</pre>
+              <p class="hint">Restarts directly into the UEFI firmware settings interface, when supported by the system firmware.</p>
+            </div>
+          </div>
+          <p class="risk-note"><strong>Before running:</strong> Both commands restart the PC immediately. Save your work and close open applications first.</p>
+        </article>
+        <article class="card full">
+          <div class="card-top">
+            <div class="app-info">
+              <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M4 10h16M8 4v3m8-3v3"/><path d="m8 15 2 2 5-5"/></svg></span>
+              <div><h3>Driver Backup & Restore</h3><span class="sub">Export installed drivers with DISM · restore with PnPUtil · Administrator required</span></div>
+            </div>
+          </div>
+          <div class="command-group">
+            <div class="command-block">
+              <div class="command-label"><span>1 · Create Backup Folder</span><button class="copy-btn" data-copy="mkdir D:\DriverBackup">Copy <span>↗</span></button></div>
+              <pre>mkdir D:\DriverBackup</pre>
+              <p class="hint">Creates the driver backup folder on the D: drive. Make sure D: exists and has enough free space.</p>
+            </div>
+            <div class="command-block">
+              <div class="command-label"><span>2 · Export Installed Drivers</span><button class="copy-btn" data-copy="dism /online /export-driver /destination:D:\DriverBackup">Copy <span>↗</span></button></div>
+              <pre>dism /online /export-driver /destination:D:\DriverBackup</pre>
+              <p class="hint">Exports third-party driver packages from the currently running Windows installation into the backup folder.</p>
+            </div>
+            <div class="command-block">
+              <div class="command-label"><span>3 · Restore Drivers</span><button class="copy-btn" data-copy="pnputil /add-driver &quot;D:\DriverBackup\*.inf&quot; /subdirs /install">Copy <span>↗</span></button></div>
+              <pre>pnputil /add-driver "D:\DriverBackup\*.inf" /subdirs /install</pre>
+              <p class="hint">Installs driver packages from the backup folder and its subfolders. Run this on the Windows installation where you want to restore the drivers.</p>
+            </div>
+          </div>
+          <p class="risk-note"><strong>Important:</strong> Run these commands in Terminal or Command Prompt as Administrator. Keep the backup on a drive or external disk that will not be erased during Windows reinstallation. The folder path is kept consistent as <code>D:\DriverBackup</code> for all three steps.</p>
+        </article>
+
       </div>
     </section>
 
@@ -457,6 +505,21 @@
       '',
       '# Install Microsoft PowerShell 7 (side-by-side with Windows PowerShell 5.1)',
       'winget install --id Microsoft.PowerShell --source winget',
+      '',
+      '# Restart to Advanced Startup (save work first; immediate restart)',
+      'shutdown /r /o /t 0',
+      '',
+      '# Restart to UEFI Firmware Settings (if supported)',
+      'shutdown /r /fw /t 0',
+      '',
+      '# Create driver backup folder (run as Administrator)',
+      'mkdir D:\\DriverBackup',
+      '',
+      '# Export installed third-party drivers (run as Administrator)',
+      'dism /online /export-driver /destination:D:\\DriverBackup',
+      '',
+      '# Restore drivers from the backup folder (run as Administrator)',
+      'pnputil /add-driver "D:\\DriverBackup\\*.inf" /subdirs /install',
       ''
     ].join('\n');
     const appGrid = document.querySelector('#apps .grid');
