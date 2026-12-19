@@ -125,6 +125,13 @@
     .toast { position:fixed; left:50%; bottom:22px; transform:translate(-50%, 15px); opacity:0; pointer-events:none; padding:10px 14px; border-radius:12px; border:1px solid rgba(167,227,107,.3); background:#172014; color:#e8f6d9; box-shadow:var(--shadow); font-size:12px; font-weight:750; transition:.22s ease; z-index:10; }
     .toast.show { transform:translate(-50%,0); opacity:1; }
     .risk-note { margin:10px 0 0; padding:10px 12px; border:1px solid rgba(238,184,93,.22); border-left:3px solid #eeb85d; border-radius:10px; background:rgba(238,184,93,.07); color:#d9c7a8; font-size:11px; }
+    .power-script-details { margin-top:12px; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.025); }
+    .power-script-details summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; color:#dfe6f0; font-size:12px; font-weight:750; cursor:pointer; list-style:none; user-select:none; }
+    .power-script-details summary::-webkit-details-marker { display:none; }
+    .power-script-details summary::after { content:"▾"; color:var(--accent); font-size:16px; transition:transform .2s ease; }
+    .power-script-details[open] summary::after { transform:rotate(180deg); }
+    .power-script-details summary:hover { color:var(--accent); background:var(--accent-soft); }
+    .power-script-details pre { max-height:70vh; overflow:auto; margin:0; border:0; border-top:1px solid var(--line); border-radius:0; }
     .project-link { display:inline-flex; margin-top:9px; color:var(--blue); font-size:11px; font-weight:750; }
     .project-link:hover { text-decoration:underline; }
     @media (max-width:720px) {
@@ -395,7 +402,10 @@
               <a class="copy-btn" href="./scripts/dark-hero-usb-pcie-power-optimization.ps1" download>Download .ps1 ↓</a>
             </div>
           </div>
-          <pre id="usbPciePowerPreview">Loading PowerShell script…</pre>
+          <details class="power-script-details">
+            <summary>View full PowerShell script</summary>
+            <pre id="usbPciePowerPreview">Loading PowerShell script…</pre>
+          </details>
           <p class="hint">Targets the active Windows power plan. It disables USB Selective Suspend, turns USB 3 Link Power Management off, and disables PCIe Link State Power Management for AC power. It does not change UEFI/BIOS settings.</p>
           <p class="risk-note"><strong>Use as an optional troubleshooting test:</strong> Disabling USB power saving can increase idle power use. Microsoft recommends keeping USB Selective Suspend enabled for normal operation, so restore your previous values if this makes no difference or causes unexpected behaviour. This is not a fix for CPU WHEA Cache Hierarchy errors or sudden system restarts.</p>
         </article>
