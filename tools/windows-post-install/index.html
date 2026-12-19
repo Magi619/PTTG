@@ -384,6 +384,21 @@
         </div>
       </div>
       <div class="grid">
+        <article class="card full">
+          <div class="card-top">
+            <div class="app-info">
+              <span class="app-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10H7z"/><path d="M4 10V4h6M20 14v6h-6M4 14v6h6M20 10V4h-6"/></svg></span>
+              <div><h3>USB &amp; PCIe Power Optimization</h3><span class="sub">PowerShell 7 · Administrator required · AC power settings</span></div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+              <button class="copy-btn" type="button" id="copyUsbPciePower">Copy PowerShell script ↗</button>
+              <a class="copy-btn" href="./scripts/dark-hero-usb-pcie-power-optimization.ps1" download>Download .ps1 ↓</a>
+            </div>
+          </div>
+          <pre id="usbPciePowerPreview">Loading PowerShell script…</pre>
+          <p class="hint">Targets the active Windows power plan. It disables USB Selective Suspend, turns USB 3 Link Power Management off, and disables PCIe Link State Power Management for AC power. It does not change UEFI/BIOS settings.</p>
+          <p class="risk-note"><strong>Use as an optional troubleshooting test:</strong> Disabling USB power saving can increase idle power use. Microsoft recommends keeping USB Selective Suspend enabled for normal operation, so restore your previous values if this makes no difference or causes unexpected behaviour. This is not a fix for CPU WHEA Cache Hierarchy errors or sudden system restarts.</p>
+        </article>
         <article class="card full audio-devices-card">
           <div class="card-top">
             <div class="app-info">
@@ -622,6 +637,33 @@
     document.getElementById('copyApps').addEventListener('click', () => copyText(updateSelectedApps().join('\n'), 'Selected app commands copied'));
     document.getElementById('copyWindows').addEventListener('click', () => copyText(windowsCommands, 'Windows commands copied'));
     document.getElementById('copyAudioDevices').addEventListener('click', () => copyText(audioDeviceSetupCommand, 'Audio device setup command copied'));
+
+    const usbPciePowerScriptUrl = './scripts/dark-hero-usb-pcie-power-optimization.ps1';
+    const usbPciePowerPreview = document.getElementById('usbPciePowerPreview');
+    const copyUsbPciePowerButton = document.getElementById('copyUsbPciePower');
+    let usbPciePowerScriptText = '';
+
+    async function loadUsbPciePowerScript() {
+      try {
+        const response = await fetch(usbPciePowerScriptUrl, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        usbPciePowerScriptText = await response.text();
+        usbPciePowerPreview.textContent = usbPciePowerScriptText;
+      } catch (error) {
+        usbPciePowerPreview.textContent = 'Could not load the script preview. Use Download .ps1 to get the file.';
+        copyUsbPciePowerButton.disabled = true;
+        showToast('Power script preview could not be loaded');
+      }
+    }
+
+    loadUsbPciePowerScript();
+    copyUsbPciePowerButton.addEventListener('click', async () => {
+      if (!usbPciePowerScriptText) await loadUsbPciePowerScript();
+      if (usbPciePowerScriptText) {
+        copyText(usbPciePowerScriptText, 'USB & PCIe Power script copied');
+      }
+    });
+
   </script>
 
 <script src="../../assets/maksoft-meta.js?v=1" data-tool-key="windows-post-install"></script>
