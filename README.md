@@ -28,6 +28,9 @@ https://magi619.github.io/PTTG/
 - Frame & Fix Photo Toolkit — browser image editor with layers and selection tools
 - Frame Tool — add solid or gradient image frames
 
+### Hardware
+- ARC Core Telemetry — live HWiNFO REST API dashboard for CPU, GPU, memory, framerate, fans and temperatures
+
 ### Utilities
 - INZONE Buds Battery Monitor — inspect supported earbud battery levels through WebHID
 - Windows Unattend Builder — review the original unattended Windows XML, configure settings with Yes/No controls, read examples and download a customised answer file
@@ -56,6 +59,7 @@ Excel Tools is reserved for a future collection.
     ├── VandingPage/
     ├── batch-stock/
     ├── frametool/
+    ├── arc-core-telemetry/
     ├── inzone-buds/
     ├── monthly_ahd/
     └── windows-unattend-builder/
