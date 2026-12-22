@@ -37,6 +37,12 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 @media(max-width:700px){.shell{padding:12px 10px 34px}.topbar{gap:10px;padding:11px}.brand{min-width:0}.brand-title{font-size:16px}.top-meta{gap:8px;margin-left:0;width:100%}.meta{min-width:58px}.meta strong{font-size:10px}.status{padding:7px 9px}.hero{grid-template-columns:1fr 1fr;gap:8px}.gauge-panel,.reactor-panel{min-height:210px;padding:9px}.gauge{width:125px;height:125px}.gauge-value{font-size:30px}.quick-panel{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.quick-panel .panel-head{grid-column:span 2}.quick-stat{padding:7px}.quick-stat strong{font-size:12px}.main-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cpuPanel,#gpuPanel,#memoryPanel,#vramPanel,#coolingPanel,#storagePanel,#thermalPanel,#explorerPanel{grid-column:span 2}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sensor-list,.fan-grid,.device-list{grid-template-columns:1fr}.panel-head{padding:10px 11px}.panel-body{padding:11px}.section-kicker{margin-top:17px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+/* Additional sensor cards */
+.memory-extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+.memory-extra .metric{padding:8px 7px}
+.memory-extra .metric .label{font-size:8px}
+.memory-extra .metric .value{font-size:14px}
+.memory-extra .metric .hint{font-size:8px}
 /* Landscape telemetry layout */
 .shell{width:min(1920px,100%);padding:12px 18px 24px}
 .section-kicker{margin:13px 2px 9px}
@@ -138,7 +144,12 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
       <article class="panel" id="memoryPanel">
         <div class="panel-head"><i class="bullet"></i><h2>System memory</h2><span class="small">32 GB DDR4</span></div>
         <div class="panel-body">
-          <div class="metric"><div class="label">Physical RAM used</div><div class="value" id="ramUsed">— / 32 GB</div><div class="hint" id="ramPercent">Waiting for memory readings</div><div class="bar"><i id="ramBar"></i></div></div>
+          <div class="metric"><div class="label">Physical RAM used</div><div class="value" id="ramUsed">Not exposed / 32 GB</div><div class="hint" id="ramPercent">Enable Physical Memory Load / Used in HWiNFO</div><div class="bar"><i id="ramBar"></i></div></div>
+          <div class="memory-extra">
+            <div class="metric"><div class="label">Memory clock</div><div class="value" id="ramClock">—</div><div class="hint">DDR4 clock</div></div>
+            <div class="metric"><div class="label">DRAM read</div><div class="value" id="dramRead">—</div><div class="hint">Memory bandwidth</div></div>
+            <div class="metric"><div class="label">DRAM write</div><div class="value" id="dramWrite">—</div><div class="hint">Memory bandwidth</div></div>
+          </div>
           <div class="sensor-list" id="ramSensorList"></div>
         </div>
       </article>
@@ -147,8 +158,10 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
         <div class="panel-head"><i class="bullet"></i><h2>Network // Live traffic</h2><span class="small" id="networkStatus">NIC TELEMETRY</span></div>
         <div class="panel-body">
           <div class="network-grid">
-            <div class="quick-stat"><span><span class="net-arrow up">↑</span> Upload</span><strong id="netUpload">—</strong></div>
-            <div class="quick-stat"><span><span class="net-arrow down">↓</span> Download</span><strong id="netDownload">—</strong></div>
+            <div class="quick-stat"><span><span class="net-arrow up">↑</span> Upload rate</span><strong id="netUpload">—</strong></div>
+            <div class="quick-stat"><span><span class="net-arrow down">↓</span> Download rate</span><strong id="netDownload">—</strong></div>
+            <div class="quick-stat"><span>Total uploaded</span><strong id="netTotalUpload">—</strong></div>
+            <div class="quick-stat"><span>Total downloaded</span><strong id="netTotalDownload">—</strong></div>
           </div>
           <div class="sensor-list" id="networkSensorList"><div class="empty">Waiting for network traffic sensors…</div></div>
           <div class="help">Rates appear when HWiNFO exposes NIC send / receive sensors.</div>
@@ -164,7 +177,7 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
     <div class="dashboard-center">
       <article class="panel reactor-panel">
         <div class="gauge-label">ARC REACTOR // THE HEART OF THE SYSTEM</div>
-        <img class="reactor-art" src="assets/arc-reactor-heart.webp" alt="Proof that Tony Stark has a heart — the arc reactor">
+        <img class="reactor-art" src="assets/arc-reactor-heart.svg" alt="Proof that Tony Stark has a heart — the arc reactor">
         <div class="reactor-caption">PROOF THAT TONY STARK HAS A HEART</div>
         <div class="reactor-sub">MARK IX // THE-DARK-HERO // X570 DARK HERO</div>
       </article>
@@ -337,15 +350,22 @@ function metrics(){
   gu:pick([/gpu core load/,/gpu utilization/,/gpu usage/,/3d engine usage/],{scope:gpu}),
   gt:pick([/gpu temperature/,/gpu core temperature/,/gpu edge temperature/],{scope:gpu,exclude:/hot spot|junction|memory/}),
   gh:pick([/gpu hot spot temperature/,/hot spot temperature/,/hotspot temperature/,/junction temperature/],{scope:gpu}),
-  gp:pick([/gpu total board power/,/gpu board power/,/gpu power/,/total graphics power/],{scope:gpu}),
+  gp:pick([/total graphics power/,/gpu total board power/,/gpu board power/,/gpu ppt/,/gpu power/],{scope:gpu}),
   gc:pick([/gpu clock/,/gpu core clock/,/core clock/],{scope:gpu,exclude:/memory/}),
   fps:pick([/framerate/,/frame rate/,/fps/],{prefer:/presentmon|display|framerate/i,exclude:/frame.?time|frametime|1.?% low|0.?1.?% low|latency|gpu busy|cpu busy/i}),
-  rl:pick([/physical memory load/,/memory load/,/memory utilization/,/memory usage/],{exclude:/gpu|vram|video|virtual/i}),
-  ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/,/memory used/,/used memory/,/physical memory allocated/],{exclude:/gpu|vram|video|virtual/i}),
-  rf:pick([/physical memory available/,/physical memory free/,/available physical memory/,/memory available/,/free physical memory/],{exclude:/gpu|vram|video|virtual/i}),
+  rl:pick([/physical memory load/,/system memory load/,/memory load/,/memory utilization/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
+  ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/,/system memory used/,/memory used/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
+  rf:pick([/physical memory available/,/physical memory free/,/available physical memory/,/system memory available/,/memory available/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
+  rclk:pick([/memory clock/],{exclude:/controller|fabric|gpu|ratio|effective/i}),
+  dramRead:pick([/dram read bandwidth/],{exclude:/gpu/i}),
+  dramWrite:pick([/dram write bandwidth/],{exclude:/gpu/i}),
+  vd:pick([/gpu d3d memory dedicated/,/dedicated gpu memory/],{scope:gpu}),
+  vdyn:pick([/gpu d3d memory dynamic/,/dynamic gpu memory/],{scope:gpu}),
   vu:pick([/gpu memory allocated/,/dedicated gpu memory used/,/gpu memory usage/,/video memory used/,/memory allocated/],{scope:gpu}),
-  nu:pick([/upload.*rate/,/transmit.*rate/,/sent.*rate/,/bytes sent.*sec/,/tx.*rate/,/send.*rate/,/upload/],{exclude:/download|receive|received|\brx\b|total|cumulative/i}),
-  nd:pick([/download.*rate/,/receive.*rate/,/received.*rate/,/bytes received.*sec/,/rx.*rate/,/download/],{exclude:/upload|transmit|sent|\btx\b|total|cumulative/i})
+  nu:pick([/current up rate/,/current upload rate/,/upload.*rate/,/transmit.*rate/,/sent.*rate/,/tx.*rate/],{exclude:/total|cumulative|download|receive|received|\\brx\\b|fps|framerate/i}),
+  nd:pick([/current dl rate/,/current download rate/,/download.*rate/,/receive.*rate/,/received.*rate/,/rx.*rate/],{exclude:/total|cumulative|upload|transmit|sent|\\btx\\b|fps|framerate/i}),
+  nuTotal:pick([/total up/],{exclude:/rate|download|receive|\\brx\\b/i}),
+  ndTotal:pick([/total dl/],{exclude:/rate|upload|transmit|\\btx\\b/i})
  };
 }
 function spark(id,arr,color){const c=$(id);if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(100,r.width),h=c.clientHeight||34;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);if(arr.length<2)return;const min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),range=max-min||1;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-4-((v-min)/range)*(h-9);if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=1.8;x.shadowColor=color;x.shadowBlur=7;x.stroke();x.shadowBlur=0}
@@ -362,25 +382,32 @@ function render(data){
  const totalComponentPower=m.cp&&m.gp&&m.cp.value!==null&&m.gp.value!==null?m.cp.value+m.gp.value:null;
  txt("totalPower",totalComponentPower===null?"— W":f(totalComponentPower,1)+" W");
  txt("totalPowerDetail",totalComponentPower===null?"Waiting for both CPU and GPU power readings":"CPU "+display(m.cp,"W")+" + GPU "+display(m.gp,"W")+" · component total only");
- txt("netUpload",m.nu?display(m.nu):"—");txt("netDownload",m.nd?display(m.nd):"—");
+ txt("netUpload",m.nu?display(m.nu,"KB/s"):"—");
+ txt("netDownload",m.nd?display(m.nd,"KB/s"):"—");
+ txt("netTotalUpload",m.nuTotal?display(m.nuTotal,"MB"):"—");
+ txt("netTotalDownload",m.ndTotal?display(m.ndTotal,"MB"):"—");
  txt("networkStatus",m.nu||m.nd?"LIVE RATE":"CHECK NIC SENSORS");
  if(m.fps&&m.fps.value!==null){const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;txt("fpsCurrent",f(v,1));txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v)}else{txt("fpsCurrent","—");txt("fpsSession","— / — / —")}
  const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|power|voltage|usage|ppt|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|power|clock|usage|load|memory|fan|voltage/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  list("cpuSensorList",cr,10);list("gpuSensorList",gr,10);
- const nr=rows.filter(r=>/network|ethernet|wi-?fi|wlan|adapter|realtek|intel.*(gbe|ethernet)/i.test(r.sensor+" "+r.path+" "+r.name)&&/send|receive|upload|download|tx|rx|traffic|throughput|speed|rate/i.test(r.sensor+" "+r.path+" "+r.name));
- list("networkSensorList",nr,6);
+ const nr=rows.filter(r=>/current (dl|up) rate|total (dl|up)/i.test(r.name+" "+r.path));
+ list("networkSensorList",nr,8);
  const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;
  let ramGB=gb(m.ru);
  if(ramGB===null&&m.rf&&gb(m.rf)!==null)ramGB=Math.max(0,32-gb(m.rf));
  if(ramGB===null&&ramPct!==null)ramGB=32*ramPct/100;
- const vramGB=gb(m.vu);
- txt("ramUsed",ramGB===null?"— / 32 GB":f(ramGB)+" / 32 GB");
- txt("ramPercent",ramPct===null?(ramGB===null?"No compatible physical RAM reading found":f(ramGB/32*100,0)+" % used"):f(ramPct,0)+" % used");
+ txt("ramUsed",ramGB===null?"Not exposed / 32 GB":f(ramGB)+" / 32 GB");
+ txt("ramPercent",ramPct===null?(ramGB===null?"CSV has no Physical Memory Used / Load sensor":f(ramGB/32*100,0)+" % used"):f(ramPct,0)+" % used");
  $("ramBar").style.width=(ramGB===null?0:Math.max(0,Math.min(100,ramGB/32*100)))+"%";
- list("ramSensorList",[m.ru,m.rl,m.rf].filter(Boolean),4);
- txt("vramUsed",vramGB===null?"— / 12 GB":f(vramGB)+" / 12 GB");txt("vramPercent",vramGB===null?"Waiting for VRAM sensor":f(vramGB/12*100,0)+" % allocated");$("vramBar").style.width=(vramGB===null?0:Math.max(0,Math.min(100,vramGB/12*100)))+"%";
- list("vramSensorList",rows.filter(r=>/gpu|radeon|rx 6700/i.test(r.sensor)&&/memory|vram/i.test(r.path)),4);
+ txt("ramClock",display(m.rclk,"MHz"));txt("dramRead",display(m.dramRead,"GB/s"));txt("dramWrite",display(m.dramWrite,"GB/s"));
+ list("ramSensorList",[m.ru,m.rl,m.rf,m.rclk,m.dramRead,m.dramWrite].filter(Boolean),8);
+ const dedicatedGB=gb(m.vd),dynamicGB=gb(m.vdyn);
+ const vramGB=dedicatedGB!==null||dynamicGB!==null?(dedicatedGB||0)+(dynamicGB||0):gb(m.vu);
+ txt("vramUsed",vramGB===null?"— / 12 GB":f(vramGB)+" / 12 GB");
+ txt("vramPercent",vramGB===null?"Waiting for VRAM sensor":f(vramGB/12*100,0)+" % allocated");
+ $("vramBar").style.width=(vramGB===null?0:Math.max(0,Math.min(100,vramGB/12*100)))+"%";
+ list("vramSensorList",[m.vd,m.vdyn,m.vu,...rows.filter(r=>/gpu|radeon|rx 6700/i.test(r.sensor)&&/memory junction|memory temperature|memory clock|memory controller/i.test(r.path))].filter(Boolean),8);
  const fans=rows.filter(r=>r.value!==null&&(r.type===3||/rpm/i.test(r.unit))&&/fan|pump/i.test(r.sensor+" "+r.path));txt("fanCount",fans.length+" FANS");
  $("fanGrid").innerHTML=fans.length?fans.slice(0,8).map(r=>'<div class="fan"><div class="name" title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+'</div><div class="rpm">'+f(r.value,0)+' <small>RPM</small></div></div>').join(""):'<div class="empty">No fan RPM sensors currently exposed.</div>';
  const temps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))).sort((a,b)=>b.value-a.value);
