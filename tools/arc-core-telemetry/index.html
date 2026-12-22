@@ -362,10 +362,10 @@ function metrics(){
   vd:pick([/gpu d3d memory dedicated/,/dedicated gpu memory/],{scope:gpu}),
   vdyn:pick([/gpu d3d memory dynamic/,/dynamic gpu memory/],{scope:gpu}),
   vu:pick([/gpu memory allocated/,/dedicated gpu memory used/,/gpu memory usage/,/video memory used/,/memory allocated/],{scope:gpu}),
-  nu:pick([/current up rate/,/current upload rate/,/upload.*rate/,/transmit.*rate/,/sent.*rate/,/tx.*rate/],{exclude:/total|cumulative|download|receive|received|\\brx\\b|fps|framerate/i}),
-  nd:pick([/current dl rate/,/current download rate/,/download.*rate/,/receive.*rate/,/received.*rate/,/rx.*rate/],{exclude:/total|cumulative|upload|transmit|sent|\\btx\\b|fps|framerate/i}),
-  nuTotal:pick([/total up/],{exclude:/rate|download|receive|\\brx\\b/i}),
-  ndTotal:pick([/total dl/],{exclude:/rate|upload|transmit|\\btx\\b/i})
+  nu:pick([/current up rate/,/current upload rate/,/upload.*rate/,/transmit.*rate/,/sent.*rate/,/tx.*rate/],{exclude:/total|cumulative|download|receive|received|\brx\b|fps|framerate/i}),
+  nd:pick([/current dl rate/,/current download rate/,/download.*rate/,/receive.*rate/,/received.*rate/,/rx.*rate/],{exclude:/total|cumulative|upload|transmit|sent|\btx\b|fps|framerate/i}),
+  nuTotal:pick([/total up/],{exclude:/rate|download|receive|\brx\b/i}),
+  ndTotal:pick([/total dl/],{exclude:/rate|upload|transmit|\btx\b/i})
  };
 }
 function spark(id,arr,color){const c=$(id);if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(100,r.width),h=c.clientHeight||34;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);if(arr.length<2)return;const min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),range=max-min||1;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-4-((v-min)/range)*(h-9);if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=1.8;x.shadowColor=color;x.shadowBlur=7;x.stroke();x.shadowBlur=0}
