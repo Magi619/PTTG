@@ -539,7 +539,7 @@ function render(data){
  list("cpuSensorList",cr,14);list("gpuSensorList",gr,16);
  const nr=rows.filter(r=>/current (dl|up) rate|total (dl|up)/i.test(r.name+" "+r.path));
  list("networkSensorList",nr,8);
- const br=rows.filter(r=>/nuvoton|asus rog|dark hero|motherboard|mainboard|chipset|\\bvrm\\b|mos|pch|super io/i.test(r.sensor+" "+r.path+" "+r.name)&&/temperature|voltage|fan|rpm|power|clock|usage|current/i.test(r.sensor+" "+r.path+" "+r.name)).sort((a,b)=>a.path.localeCompare(b.path));
+ const br=rows.filter(r=>/nuvoton|asus rog|dark hero|motherboard|mainboard|chipset|\bvrm\b|mos|pch|super io/i.test(r.sensor+" "+r.path+" "+r.name)&&/temperature|voltage|fan|rpm|power|clock|usage|current/i.test(r.sensor+" "+r.path+" "+r.name)).sort((a,b)=>a.path.localeCompare(b.path));
  list("boardSensorList",br,10);
  const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;
  let ramGB=gb(m.ru);
