@@ -104,6 +104,129 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 }
 
 
+
+/* Readability pass: use the monitor width and enlarge telemetry */
+.shell{
+ width:100%;max-width:2400px;margin:0 auto;
+ padding:16px clamp(12px,1.6vw,30px) 34px
+}
+.topbar{padding:16px 20px;gap:20px}
+.brand{min-width:270px;gap:14px}
+.brand-mark{width:48px;height:48px}
+.brand-title{font-size:20px;letter-spacing:.07em}
+.brand-sub{font-size:11px}
+.top-meta{gap:clamp(12px,1.6vw,26px)}
+.meta{min-width:82px}
+.meta span:first-child{font-size:10px}
+.meta strong{font-size:13px}
+.status{font-size:11px;padding:9px 13px}
+.iconbtn{width:44px;height:42px;font-size:19px}
+.home-link{font-size:11px;padding:8px 13px}
+.section-kicker{font-size:11px;margin:16px 2px 12px}
+#wideDashboard{
+ width:100%;
+ grid-template-columns:minmax(0,1.12fr) minmax(360px,.96fr) minmax(0,1.12fr);
+ gap:16px
+}
+.dashboard-side,.dashboard-center{gap:15px}
+.dashboard-center{top:14px}
+.panel{border-radius:14px}
+.panel-head{padding:13px 15px;gap:11px;min-height:50px}
+.panel-head h2{font-size:14px;letter-spacing:.025em}
+.panel-head .small{font-size:10px}
+.panel-icon{width:34px;height:34px;border-radius:10px}
+.panel-icon svg{width:25px;height:25px}
+.dashboard-side .panel-head{padding:12px 14px}
+.dashboard-side .panel-head h2{font-size:13px}
+.dashboard-side .panel-body{padding:14px 15px}
+.panel-body{padding:16px}
+#wideDashboard .metrics{
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px
+}
+#wideDashboard .metric{padding:11px 10px}
+#wideDashboard .metric .label{font-size:10px;letter-spacing:.045em}
+#wideDashboard .metric .value{font-size:clamp(17px,1.1vw,21px);margin-top:7px}
+#wideDashboard .metric .hint{font-size:9px;min-height:15px}
+#wideDashboard .sensor-list{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:7px;margin-top:12px
+}
+#wideDashboard .sensor-row{padding:9px 10px;gap:10px}
+#wideDashboard .sensor-row span{font-size:10px}
+#wideDashboard .sensor-row b{font-size:11px}
+.quick-stat{padding:10px 12px}
+.quick-stat span{font-size:10px}
+.quick-stat strong{font-size:15px}
+.quick-stat strong small{font-size:10px}
+.spark{height:42px;margin-top:10px}
+.memory-extra{gap:8px;margin-top:9px}
+.memory-extra .metric{padding:10px}
+.memory-extra .metric .label{font-size:9px}
+.memory-extra .metric .value{font-size:16px}
+.memory-extra .metric .hint{font-size:9px}
+.network-grid{gap:8px}
+.fan,.device{padding:12px}
+.fan .name,.device .name{font-size:10px}
+.fan .rpm,.device .temp{font-size:19px}
+.thermal-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:9px}
+.thermal{padding:11px}
+.thermal span{font-size:10px}
+.thermal b{font-size:18px}
+.reactor-art{width:min(100%,450px);height:clamp(320px,32vw,430px);padding:6px}
+.reactor-caption{font-size:14px}
+.reactor-sub{font-size:10px}
+.reactor-panel{padding:17px 18px 19px;gap:10px}
+.power-total{padding:16px 12px}
+.power-total strong{font-size:clamp(38px,3vw,52px)}
+.power-total span{font-size:10px}
+.power-split{gap:9px;margin-top:10px}
+.fps-layout{gap:12px}
+.fps-current,.fps-summary{padding:15px}
+.fps-current strong{font-size:clamp(40px,3.4vw,56px)}
+.fps-current span,.fps-summary span{font-size:9px}
+.fps-summary strong{font-size:18px}
+.fps-summary .fps-note{font-size:9px}
+.fps-spark{height:50px}
+.board-summary{padding:13px}
+.board-summary strong{font-size:13px}
+.board-summary span{font-size:9px}
+.help{font-size:10px;line-height:1.55}
+.secondary-grid{gap:16px;margin-top:16px}
+.explorer-tools input{font-size:13px;padding:12px}
+.action{font-size:10px;padding:11px 14px}
+th,td{font-size:11px;padding:10px 12px}
+.table-wrap{max-height:520px}
+.footer{font-size:10px;margin-top:20px}
+.banner{font-size:11px;line-height:1.65;padding:13px 15px}
+@media(max-width:1500px){
+ #wideDashboard{grid-template-columns:minmax(0,1fr) minmax(320px,.94fr) minmax(0,1fr);gap:12px}
+ #wideDashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+ #wideDashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .dashboard-center{grid-column:1/-1;position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard-center .reactor-panel{grid-row:span 2}
+}
+@media(max-width:760px){
+ .shell{padding:10px 9px 24px}
+ .topbar{padding:12px;gap:10px}
+ .brand{min-width:0}
+ .brand-mark{width:40px;height:40px}
+ .brand-title{font-size:17px}
+ .top-meta{gap:8px;width:100%;margin-left:0}
+ .meta{min-width:64px}
+ #wideDashboard{grid-template-columns:1fr;gap:10px}
+ .dashboard-center{grid-column:auto;display:flex;position:static}
+ .dashboard-center .reactor-panel{grid-row:auto}
+ #wideDashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #wideDashboard .sensor-list{grid-template-columns:1fr}
+ .secondary-grid{grid-template-columns:1fr}
+ .secondary-grid #thermalPanel,.secondary-grid #explorerPanel{grid-column:auto}
+ .reactor-art{height:280px}
+ .fps-layout{grid-template-columns:1fr 1fr}
+}
+
 /* Clean, readable hardware-monitor theme */
 :root{
  --bg:#edf2f7;--panel:#ffffff;--panel2:#f7f9fc;--line:#d7e0ea;
