@@ -388,9 +388,9 @@ function render(data){
  txt("netTotalDownload",m.ndTotal?display(m.ndTotal,"MB"):"—");
  txt("networkStatus",m.nu||m.nd?"LIVE RATE":"CHECK NIC SENSORS");
  if(m.fps&&m.fps.value!==null){const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;txt("fpsCurrent",f(v,1));txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v)}else{txt("fpsCurrent","—");txt("fpsSession","— / — / —")}
- const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|power|voltage|usage|ppt|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
- const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|power|clock|usage|load|memory|fan|voltage/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
- list("cpuSensorList",cr,10);list("gpuSensorList",gr,10);
+ const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|power|voltage|usage|ppt|tdie|tctl|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
+ const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|power|clock|usage|load|memory|fan|voltage|current|thermal|tdc|ppt/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
+ list("cpuSensorList",cr,14);list("gpuSensorList",gr,16);
  const nr=rows.filter(r=>/current (dl|up) rate|total (dl|up)/i.test(r.name+" "+r.path));
  list("networkSensorList",nr,8);
  const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;
