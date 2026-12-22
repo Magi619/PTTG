@@ -288,7 +288,7 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
       <div class="kpi-copy"><span class="kpi-label">Combined component draw</span><strong class="kpi-big" id="totalPower">— W</strong><span class="kpi-sub" id="totalPowerDetail">CPU package + GPU board power</span></div>
     </article>
     <article class="kpi-card fps-kpi">
-      <div class="kpi-copy"><span class="kpi-label">Framerate sensor</span><strong class="kpi-big" id="fpsCurrent">—</strong><span class="kpi-sub">FPS · session min / avg / peak<br><b id="fpsSession">— / — / —</b></span></div>
+      <div class="kpi-copy"><span class="kpi-label">Framerate sensor</span><strong class="kpi-big" id="fpsCurrent">—</strong><span class="kpi-sub">Live sensor sample<br>PresentMon frame statistics below</span></div>
     </article>
   </section>
 
@@ -315,6 +315,8 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
             <div class="quick-stat"><span>TDC</span><strong id="cpuTdc">—</strong></div>
             <div class="quick-stat"><span>EDC</span><strong id="cpuEdc">—</strong></div>
             <div class="quick-stat"><span>CCD1 / CCD2</span><strong><span id="cpuCcd1">—</span> / <span id="cpuCcd2">—</span></strong></div>
+            <div class="quick-stat"><span>PPT limit</span><strong id="cpuPptLimit">—</strong></div>
+            <div class="quick-stat"><span>TDC / EDC limit</span><strong><span id="cpuTdcLimit">—</span> / <span id="cpuEdcLimit">—</span></strong></div>
           </div>
         </div>
       </article>
@@ -355,6 +357,8 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
             <div class="quick-stat"><span>GPU fan</span><strong id="gpuFanSpeed">—</strong></div>
             <div class="quick-stat"><span>D3D usage</span><strong id="gpuD3D">—</strong></div>
             <div class="quick-stat"><span>PCIe link</span><strong id="pcieSpeed">—</strong></div>
+            <div class="quick-stat"><span>Memory controller</span><strong id="gpuMemController">—</strong></div>
+            <div class="quick-stat"><span>Fan PWM</span><strong id="gpuFanPwm">—</strong></div>
           </div>
         </div>
       </article>
@@ -587,9 +591,9 @@ function metrics(){
   ccd1:pick([/cpu ccd1 \(tdie\)/],{scope:cpu}),
   ccd2:pick([/cpu ccd2 \(tdie\)/],{scope:cpu}),
   cp:pick([/cpu package power/,/cpu ppt/,/cpu power/],{scope:cpu,exclude:/core #/}),
-  cpuPpt:pick([/^cpu ppt$/],{scope:cpu}),
-  cpuTdc:pick([/^cpu tdc$/],{scope:cpu}),
-  cpuEdc:pick([/^cpu edc$/],{scope:cpu}),
+  cpuPpt:pick([/cpu ppt/],{scope:cpu}),
+  cpuTdc:pick([/cpu tdc/],{scope:cpu}),
+  cpuEdc:pick([/cpu edc/],{scope:cpu}),
   cpuPptLimit:pick([/cpu ppt limit/],{scope:cpu}),
   cpuTdcLimit:pick([/cpu tdc limit/],{scope:cpu}),
   cpuEdcLimit:pick([/cpu edc limit/],{scope:cpu}),
@@ -621,16 +625,16 @@ function metrics(){
   rl:pick([/physical memory load/,/system memory load/,/memory load/,/memory utilization/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
   ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/,/system memory used/,/memory used/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
   rf:pick([/physical memory available/,/physical memory free/,/available physical memory/,/system memory available/,/memory available/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
-  rclk:pick([/^memory clock$/],{exclude:/controller|fabric|gpu|ratio|effective/i}),
+  rclk:pick([/memory clock/],{exclude:/controller|fabric|gpu|ratio|effective/i}),
   dramRead:pick([/dram read bandwidth/],{exclude:/gpu/i}),
   dramWrite:pick([/dram write bandwidth/],{exclude:/gpu/i}),
   vd:pick([/gpu d3d memory dedicated/,/dedicated gpu memory/],{scope:gpu}),
   vdyn:pick([/gpu d3d memory dynamic/,/dynamic gpu memory/],{scope:gpu}),
   vu:pick([/gpu memory allocated/,/dedicated gpu memory used/,/gpu memory usage/,/video memory used/,/memory allocated/],{scope:gpu}),
-  nu:pickMax([/^current up rate$/],{exclude:/fps|framerate|gpu/i}),
-  nd:pickMax([/^current dl rate$/],{exclude:/fps|framerate|gpu/i}),
-  nuTotal:pickMax([/^total up$/],{exclude:/fps|framerate|gpu/i}),
-  ndTotal:pickMax([/^total dl$/],{exclude:/fps|framerate|gpu/i})
+  nu:pickMax([/current up rate/],{exclude:/fps|framerate|gpu/i}),
+  nd:pickMax([/current dl rate/],{exclude:/fps|framerate|gpu/i}),
+  nuTotal:pickMax([/total up/],{exclude:/fps|framerate|gpu/i}),
+  ndTotal:pickMax([/total dl/],{exclude:/fps|framerate|gpu/i})
  };
 }
 function spark(id,arr,color){const c=$(id);if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(100,r.width),h=c.clientHeight||34;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);if(arr.length<2)return;const min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),range=max-min||1;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-4-((v-min)/range)*(h-9);if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=1.8;x.shadowColor=color;x.shadowBlur=7;x.stroke();x.shadowBlur=0}
@@ -653,6 +657,7 @@ function render(data){
  txt("gpuFanSpeed",display(m.gFan));txt("gpuFanPwm",display(m.gFanPWM));txt("pcieSpeed",display(m.pcie,"GT/s"));
  const totalComponentPower=m.cp&&m.gp&&m.cp.value!==null&&m.gp.value!==null?m.cp.value+m.gp.value:null;
  txt("totalPower",totalComponentPower===null?"— W":f(totalComponentPower,1)+" W");
+ txt("powerTotalMini",totalComponentPower===null?"— W":f(totalComponentPower,1)+" W");
  txt("totalPowerDetail",totalComponentPower===null?"Waiting for CPU and GPU power sensors":"CPU "+display(m.cp,"W")+" + GPU "+display(m.gp,"W")+" · component total only");
  txt("cpuPower",display(m.cp,"W"));txt("gpuPower",display(m.gp,"W"));
  txt("netUpload",m.nu?display(m.nu,"KB/s"):"—");txt("netDownload",m.nd?display(m.nd,"KB/s"):"—");
