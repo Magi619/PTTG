@@ -36,6 +36,67 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
 @media(max-width:1050px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}#cpuPanel,#gpuPanel{grid-column:span 6}#memoryPanel,#vramPanel,#coolingPanel{grid-column:span 4}}
 @media(max-width:700px){.shell{padding:12px 10px 34px}.topbar{gap:10px;padding:11px}.brand{min-width:0}.brand-title{font-size:16px}.top-meta{gap:8px;margin-left:0;width:100%}.meta{min-width:58px}.meta strong{font-size:10px}.status{padding:7px 9px}.hero{grid-template-columns:1fr 1fr;gap:8px}.gauge-panel,.reactor-panel{min-height:210px;padding:9px}.gauge{width:125px;height:125px}.gauge-value{font-size:30px}.quick-panel{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.quick-panel .panel-head{grid-column:span 2}.quick-stat{padding:7px}.quick-stat strong{font-size:12px}.main-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cpuPanel,#gpuPanel,#memoryPanel,#vramPanel,#coolingPanel,#storagePanel,#thermalPanel,#explorerPanel{grid-column:span 2}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sensor-list,.fan-grid,.device-list{grid-template-columns:1fr}.panel-head{padding:10px 11px}.panel-body{padding:11px}.section-kicker{margin-top:17px}.footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Landscape telemetry layout */
+.shell{width:min(1920px,100%);padding:12px 18px 24px}
+.section-kicker{margin:13px 2px 9px}
+#wideDashboard{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.92fr) minmax(0,1.12fr);gap:12px;align-items:start}
+.dashboard-side,.dashboard-center{display:flex;flex-direction:column;gap:11px;min-width:0}
+.dashboard-side .panel-body{padding:10px 11px}
+.dashboard-side .panel-head{padding:10px 11px}
+.dashboard-center{position:sticky;top:10px}
+#wideDashboard #cpuPanel,#wideDashboard #gpuPanel,#wideDashboard #memoryPanel,#wideDashboard #vramPanel,#wideDashboard #coolingPanel,#wideDashboard #storagePanel,#wideDashboard #networkPanel{grid-column:auto}
+#wideDashboard .metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#wideDashboard .metric{padding:8px 7px}
+#wideDashboard .metric .label{font-size:8px}
+#wideDashboard .metric .value{font-size:14px}
+#wideDashboard .metric .hint{font-size:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wideDashboard .sensor-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+#wideDashboard .sensor-row{padding:6px 7px}
+#wideDashboard .sensor-row span{font-size:8px}
+#wideDashboard .sensor-row b{font-size:9px}
+.reactor-panel{min-height:0;padding:14px 14px 16px;gap:8px;background:radial-gradient(ellipse at 50% 45%,#54232d55,transparent 62%),linear-gradient(145deg,#22181c,#100e10)}
+.reactor-art{display:block;width:min(100%,390px);height:310px;object-fit:contain;object-position:center;background:#fff;border:1px solid #76515a;border-radius:10px;padding:4px;box-shadow:0 0 28px #ff354d26;margin:4px auto}
+.reactor-caption{font-size:12px;letter-spacing:.14em}
+.reactor-sub{font-size:8px}
+.power-total{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 8px 13px;border:1px solid #59313a;border-radius:9px;background:radial-gradient(ellipse at 50% 0%,#79313a44,transparent 72%),#171216}
+.power-total strong{font:700 clamp(30px,3vw,44px) var(--mono);color:#ffe0bd;text-shadow:0 0 18px #ff8a4555}
+.power-total span{font:9px/1.5 var(--mono);color:#a98b90;margin-top:5px}
+.power-split{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.fps-layout{display:grid;grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr);gap:10px;align-items:stretch}
+.fps-current,.fps-summary{display:flex;flex-direction:column;justify-content:center;padding:12px;border:1px solid #493038;border-radius:8px;background:linear-gradient(135deg,#26191e,#171316);min-width:0}
+.fps-current strong{font:700 clamp(32px,3vw,46px) var(--mono);color:#ffc078;text-shadow:0 0 16px #ff9b4755;line-height:1.05}
+.fps-current span,.fps-summary span{font:8px var(--mono);letter-spacing:.12em;color:#a98b90;margin-top:7px}
+.fps-summary strong{font:700 16px var(--mono);color:#ffe2df;margin-top:7px;white-space:nowrap}
+.fps-summary .fps-note{font-size:8px;letter-spacing:0;line-height:1.4}
+.fps-spark{height:42px;margin:9px 0}
+.network-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.net-arrow{font-size:14px;color:var(--green);margin-right:3px}.net-arrow.down{color:var(--cyan)}
+#networkStatus{color:#7fcfd1}
+.secondary-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:12px}
+.secondary-grid #thermalPanel,.secondary-grid #explorerPanel{grid-column:auto}
+@media(max-width:1280px){
+ #wideDashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .dashboard-center{grid-column:1/-1;position:static;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+ .dashboard-center .reactor-panel{grid-row:span 2}
+ .reactor-art{height:290px}
+}
+@media(max-width:900px){
+ #wideDashboard{grid-template-columns:1fr}
+ .dashboard-center{grid-column:auto;display:flex;position:static}
+ .dashboard-center .reactor-panel{grid-row:auto}
+ .reactor-art{height:280px}
+ .secondary-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .shell{padding:12px 10px 30px}
+ #wideDashboard .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #wideDashboard .sensor-list{grid-template-columns:1fr}
+ .fps-layout{grid-template-columns:1fr 1fr}
+ .secondary-grid{grid-template-columns:1fr}
+ .reactor-art{height:245px}
+}
+
 </style>
 </head>
 <body>
@@ -56,43 +117,115 @@ button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
     </div>
   </header>
 
-  <div class="section-kicker">CORE SYSTEM // LIVE TELEMETRY</div>
-  <section class="hero">
-    <article class="panel gauge-panel">
-      <div class="gauge-label">CPU CORE LOAD</div>
-      <div class="gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb35e"/><stop offset=".45" stop-color="#ff4659"/><stop offset="1" stop-color="#a80e2d"/></linearGradient><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b4"/><stop offset=".5" stop-color="#ff9b47"/><stop offset="1" stop-color="#c13b34"/></linearGradient></defs><circle class="track" cx="50" cy="50" r="44"/><circle class="inner-ring" cx="50" cy="50" r="35"/><circle class="arc" id="cpuArc" cx="50" cy="50" r="44"/></svg><div class="gauge-center"><div class="gauge-value" id="cpuUsage">—<small>%</small></div><div class="gauge-caption">RYZEN 9 5900X</div></div></div>
-      <div class="gauge-foot"><span>TEMP <b id="cpuTempHero">—</b></span><span>CLOCK <b id="cpuClockHero">—</b></span></div>
-    </article>
-    <article class="panel reactor-panel"><div class="gauge-label">REACTOR POWER // SYSTEM CORE</div><div class="reactor"><div class="reactor-core"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9 61 34 88 23 68 47 91 61 62 64 57 91 45 66 18 79 34 55 9 39 38 38Z" fill="none" stroke="#ffe7c2" stroke-width="2.2"/><circle cx="50" cy="50" r="16" fill="none" stroke="#fff3d8" stroke-width="2"/></svg></div></div><div class="reactor-caption">THE-DARK-HERO</div><div class="reactor-sub">X570 DARK HERO // 12-CORE PLATFORM</div></article>
-    <article class="panel gauge-panel">
-      <div class="gauge-label">GPU GRAPHICS LOAD</div>
-      <div class="gauge gpu"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="44"/><circle class="inner-ring" cx="50" cy="50" r="35"/><circle class="arc" id="gpuArc" cx="50" cy="50" r="44"/></svg><div class="gauge-center"><div class="gauge-value" id="gpuUsage">—<small>%</small></div><div class="gauge-caption">RADEON RX 6700 XT</div></div></div>
-      <div class="gauge-foot"><span>TEMP <b id="gpuTempHero">—</b></span><span>HOTSPOT <b id="gpuHotHero">—</b></span></div>
-    </article>
-    <article class="panel quick-panel">
-      <div class="panel-head" style="margin:-12px -13px 2px"><i class="bullet"></i><h2>Power & telemetry</h2></div>
-      <div class="quick-stat"><span>CPU package</span><strong id="cpuPower">— <small>W</small></strong></div>
-      <div class="quick-stat"><span>GPU board</span><strong id="gpuPower">— <small>W</small></strong></div>
-      <div class="quick-stat"><span>CPU voltage</span><strong id="cpuVolt">— <small>V</small></strong></div>
-      <div class="quick-stat"><span>GPU clock</span><strong id="gpuClock">— <small>MHz</small></strong></div>
-      <div class="quick-stat"><span>Framerate // PresentMon</span><strong id="fpsCurrent">— <small>FPS</small></strong></div>
-      <div class="quick-stat"><span>FPS min / avg / peak</span><strong id="fpsSession">— / — / —</strong></div>
-      <canvas id="fpsSpark" class="spark" aria-label="Framerate history chart"></canvas>
-      <div class="quick-stat"><span>Refresh interval</span><strong id="refreshRate">2.0 <small>SEC</small></strong></div>
-    </article>
+  <div class="section-kicker">CORE SYSTEM // LANDSCAPE TELEMETRY</div>
+  <section class="hero" id="wideDashboard">
+    <div class="dashboard-side left-stack">
+      <article class="panel" id="cpuPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>CPU // Ryzen 9 5900X</h2><span class="small">12 CORES / 24 THREADS</span></div>
+        <div class="panel-body">
+          <div class="metrics">
+            <div class="metric"><div class="label">CPU load</div><div class="value" id="cpuLoadCard">—</div><div class="hint">Total processor usage</div></div>
+            <div class="metric"><div class="label">Temperature</div><div class="value" id="cpuTemp">—</div><div class="hint">Tctl / Tdie</div></div>
+            <div class="metric"><div class="label">Package power</div><div class="value" id="cpuPowerCard">—</div><div class="hint">CPU package / PPT</div></div>
+            <div class="metric"><div class="label">Effective clock</div><div class="value" id="cpuClock">—</div><div class="hint">Average effective clock</div></div>
+            <div class="metric"><div class="label">Core voltage</div><div class="value" id="cpuVolt">—</div><div class="hint">SVI2 TFN / core voltage</div></div>
+          </div>
+          <canvas id="cpuSpark" class="spark" aria-label="CPU usage history"></canvas>
+          <div class="sensor-list" id="cpuSensorList"><div class="empty">Waiting for CPU readings…</div></div>
+        </div>
+      </article>
+
+      <article class="panel" id="memoryPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>System memory</h2><span class="small">32 GB DDR4</span></div>
+        <div class="panel-body">
+          <div class="metric"><div class="label">Physical RAM used</div><div class="value" id="ramUsed">— / 32 GB</div><div class="hint" id="ramPercent">Waiting for memory readings</div><div class="bar"><i id="ramBar"></i></div></div>
+          <div class="sensor-list" id="ramSensorList"></div>
+        </div>
+      </article>
+
+      <article class="panel" id="networkPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>Network // Live traffic</h2><span class="small" id="networkStatus">NIC TELEMETRY</span></div>
+        <div class="panel-body">
+          <div class="network-grid">
+            <div class="quick-stat"><span><span class="net-arrow up">↑</span> Upload</span><strong id="netUpload">—</strong></div>
+            <div class="quick-stat"><span><span class="net-arrow down">↓</span> Download</span><strong id="netDownload">—</strong></div>
+          </div>
+          <div class="sensor-list" id="networkSensorList"><div class="empty">Waiting for network traffic sensors…</div></div>
+          <div class="help">Rates appear when HWiNFO exposes NIC send / receive sensors.</div>
+        </div>
+      </article>
+
+      <article class="panel" id="coolingPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>Cooling system</h2><span class="small" id="fanCount">— FANS</span></div>
+        <div class="panel-body"><div class="fan-grid" id="fanGrid"><div class="empty">Waiting for fan RPM readings…</div></div></div>
+      </article>
+    </div>
+
+    <div class="dashboard-center">
+      <article class="panel reactor-panel">
+        <div class="gauge-label">ARC REACTOR // THE HEART OF THE SYSTEM</div>
+        <img class="reactor-art" src="assets/arc-reactor-heart.webp" alt="Proof that Tony Stark has a heart — the arc reactor">
+        <div class="reactor-caption">PROOF THAT TONY STARK HAS A HEART</div>
+        <div class="reactor-sub">MARK IX // THE-DARK-HERO // X570 DARK HERO</div>
+      </article>
+
+      <article class="panel" id="powerPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>Total component power</h2><span class="small">CPU + GPU</span></div>
+        <div class="panel-body">
+          <div class="power-total"><strong id="totalPower">— W</strong><span id="totalPowerDetail">Waiting for CPU and GPU power sensors</span></div>
+          <div class="power-split">
+            <div class="quick-stat"><span>CPU package</span><strong id="cpuPower">—</strong></div>
+            <div class="quick-stat"><span>GPU board</span><strong id="gpuPower">—</strong></div>
+          </div>
+          <div class="help">Combined CPU package + GPU board power. This is not a wall-power reading and excludes the rest of the PC.</div>
+        </div>
+      </article>
+
+      <article class="panel" id="fpsPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>Framerate // Dedicated FPS monitor</h2><span class="small">PRESENTMON / HWiNFO</span></div>
+        <div class="panel-body">
+          <div class="fps-layout">
+            <div class="fps-current"><strong id="fpsCurrent">—</strong><span>FRAMES PER SECOND</span></div>
+            <div class="fps-summary"><span>SESSION MIN / AVG / PEAK</span><strong id="fpsSession">— / — / —</strong><span class="fps-note">Session statistics reset when this page is reloaded.</span></div>
+          </div>
+          <canvas id="fpsSpark" class="spark fps-spark" aria-label="Framerate history chart"></canvas>
+          <div class="quick-stat"><span>Refresh interval</span><strong id="refreshRate">2.0 SEC</strong></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="dashboard-side right-stack">
+      <article class="panel" id="gpuPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>GPU // Radeon RX 6700 XT</h2><span class="small">12 GB VRAM</span></div>
+        <div class="panel-body">
+          <div class="metrics">
+            <div class="metric"><div class="label">GPU load</div><div class="value" id="gpuLoadCard">—</div><div class="hint">Graphics engine usage</div></div>
+            <div class="metric"><div class="label">Temperature</div><div class="value" id="gpuTemp">—</div><div class="hint">Edge / core</div></div>
+            <div class="metric"><div class="label">Hotspot</div><div class="value" id="gpuHot">—</div><div class="hint">Junction temperature</div></div>
+            <div class="metric"><div class="label">Board power</div><div class="value" id="gpuPowerCard">—</div><div class="hint">Total board power</div></div>
+            <div class="metric"><div class="label">GPU clock</div><div class="value" id="gpuClock">—</div><div class="hint">Core clock</div></div>
+          </div>
+          <canvas id="gpuSpark" class="spark" aria-label="GPU usage history"></canvas>
+          <div class="sensor-list" id="gpuSensorList"><div class="empty">Waiting for GPU readings…</div></div>
+        </div>
+      </article>
+
+      <article class="panel" id="vramPanel">
+        <div class="panel-head"><i class="bullet"></i><h2>Graphics memory</h2><span class="small">12 GB VRAM</span></div>
+        <div class="panel-body">
+          <div class="metric"><div class="label">VRAM allocated</div><div class="value" id="vramUsed">— / 12 GB</div><div class="hint" id="vramPercent">Waiting for VRAM sensor</div><div class="bar"><i id="vramBar"></i></div></div>
+          <div class="sensor-list" id="vramSensorList"></div>
+        </div>
+      </article>
+
+      <article class="panel" id="storagePanel">
+        <div class="panel-head"><i class="bullet"></i><h2>Storage // SMART thermals</h2><span class="small" id="driveCount">— DRIVES</span></div>
+        <div class="panel-body"><div class="device-list" id="storageList"><div class="empty">Waiting for storage temperature readings…</div></div></div>
+      </article>
+    </div>
   </section>
 
-  <section class="main-grid">
-    <article class="panel" id="cpuPanel"><div class="panel-head"><i class="bullet"></i><h2>CPU // Ryzen 9 5900X</h2><span class="small">12 CORES / 24 THREADS</span></div><div class="panel-body">
-      <div class="metrics"><div class="metric"><div class="label">CPU temperature</div><div class="value" id="cpuTemp">—</div><div class="hint">Tctl / Tdie or best available</div></div><div class="metric"><div class="label">CPU package power</div><div class="value" id="cpuPowerCard">—</div><div class="hint">Package / PPT sensor</div></div><div class="metric"><div class="label">Effective clock</div><div class="value" id="cpuClock">—</div><div class="hint">Average effective clock</div></div></div><canvas id="cpuSpark" class="spark" aria-label="CPU usage history"></canvas><div class="sensor-list" id="cpuSensorList"><div class="empty">Waiting for CPU readings…</div></div>
-    </div></article>
-    <article class="panel" id="gpuPanel"><div class="panel-head"><i class="bullet"></i><h2>GPU // Radeon RX 6700 XT</h2><span class="small">12 GB VRAM</span></div><div class="panel-body">
-      <div class="metrics"><div class="metric"><div class="label">GPU temperature</div><div class="value" id="gpuTemp">—</div><div class="hint">Edge / core temperature</div></div><div class="metric"><div class="label">GPU hotspot</div><div class="value" id="gpuHot">—</div><div class="hint">Junction / hotspot</div></div><div class="metric"><div class="label">GPU board power</div><div class="value" id="gpuPowerCard">—</div><div class="hint">Total board power</div></div></div><canvas id="gpuSpark" class="spark" aria-label="GPU usage history"></canvas><div class="sensor-list" id="gpuSensorList"><div class="empty">Waiting for GPU readings…</div></div>
-    </div></article>
-    <article class="panel" id="memoryPanel"><div class="panel-head"><i class="bullet"></i><h2>System memory</h2><span class="small">32 GB DDR4</span></div><div class="panel-body"><div class="metric"><div class="label">Physical memory used</div><div class="value" id="ramUsed">— / 32 GB</div><div class="hint" id="ramPercent">— % used</div><div class="bar"><i id="ramBar"></i></div></div><div class="sensor-list" id="ramSensorList"></div></div></article>
-    <article class="panel" id="vramPanel"><div class="panel-head"><i class="bullet"></i><h2>Graphics memory</h2><span class="small">12 GB VRAM</span></div><div class="panel-body"><div class="metric"><div class="label">VRAM allocated</div><div class="value" id="vramUsed">— / 12 GB</div><div class="hint" id="vramPercent">Waiting for VRAM sensor</div><div class="bar"><i id="vramBar"></i></div></div><div class="sensor-list" id="vramSensorList"></div></div></article>
-    <article class="panel" id="coolingPanel"><div class="panel-head"><i class="bullet"></i><h2>Cooling system</h2><span class="small" id="fanCount">— FANS</span></div><div class="panel-body"><div class="fan-grid" id="fanGrid"><div class="empty">Waiting for fan RPM readings…</div></div></div></article>
-    <article class="panel" id="storagePanel"><div class="panel-head"><i class="bullet"></i><h2>Storage // SMART thermals</h2><span class="small" id="driveCount">— DRIVES</span></div><div class="panel-body"><div class="device-list" id="storageList"><div class="empty">Waiting for storage temperature readings…</div></div></div></article>
+  <section class="main-grid secondary-grid">
     <article class="panel" id="thermalPanel"><div class="panel-head"><i class="bullet"></i><h2>Thermal map</h2><span class="small" id="thermalCount">— SENSORS</span></div><div class="panel-body"><div class="thermal-grid" id="thermalGrid"><div class="empty">Temperature sensors will appear here.</div></div></div></article>
     <article class="panel" id="explorerPanel"><div class="panel-head"><i class="bullet"></i><h2>Sensor explorer</h2><span class="small" id="readingCount">ALL READINGS</span></div><div class="panel-body"><div class="explorer-tools"><input id="sensorSearch" type="search" placeholder="Filter by sensor, device or reading name…" autocomplete="off"><button class="action" id="showAllBtn">SHOW ALL</button></div><div class="table-wrap"><table><thead><tr><th>Device / sensor group</th><th>Reading</th><th>Current value</th><th>Unit</th></tr></thead><tbody id="sensorTable"><tr><td colspan="4">Waiting for HWiNFO sensor data…</td></tr></tbody></table></div></div></article>
   </section>
@@ -207,10 +340,12 @@ function metrics(){
   gp:pick([/gpu total board power/,/gpu board power/,/gpu power/,/total graphics power/],{scope:gpu}),
   gc:pick([/gpu clock/,/gpu core clock/,/core clock/],{scope:gpu,exclude:/memory/}),
   fps:pick([/framerate/,/frame rate/,/fps/],{prefer:/presentmon|display|framerate/i,exclude:/frame.?time|frametime|1.?% low|0.?1.?% low|latency|gpu busy|cpu busy/i}),
-  rl:pick([/physical memory load/,/memory load/,/memory usage/],{scope:/system|memory/i}),
-  ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/],{scope:/system|memory/i}),
-  rf:pick([/physical memory available/,/physical memory free/,/available physical memory/],{scope:/system|memory/i}),
-  vu:pick([/gpu memory allocated/,/dedicated gpu memory used/,/gpu memory usage/,/video memory used/,/memory allocated/],{scope:gpu})
+  rl:pick([/physical memory load/,/memory load/,/memory utilization/,/memory usage/],{exclude:/gpu|vram|video|virtual/i}),
+  ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/,/memory used/,/used memory/,/physical memory allocated/],{exclude:/gpu|vram|video|virtual/i}),
+  rf:pick([/physical memory available/,/physical memory free/,/available physical memory/,/memory available/,/free physical memory/],{exclude:/gpu|vram|video|virtual/i}),
+  vu:pick([/gpu memory allocated/,/dedicated gpu memory used/,/gpu memory usage/,/video memory used/,/memory allocated/],{scope:gpu}),
+  nu:pick([/upload.*rate/,/transmit.*rate/,/sent.*rate/,/bytes sent.*sec/,/tx.*rate/,/send.*rate/,/upload/],{exclude:/download|receive|received|\brx\b|total|cumulative/i}),
+  nd:pick([/download.*rate/,/receive.*rate/,/received.*rate/,/bytes received.*sec/,/rx.*rate/,/download/],{exclude:/upload|transmit|sent|\btx\b|total|cumulative/i})
  };
 }
 function spark(id,arr,color){const c=$(id);if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(100,r.width),h=c.clientHeight||34;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);if(arr.length<2)return;const min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),range=max-min||1;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-4-((v-min)/range)*(h-9);if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=1.8;x.shadowColor=color;x.shadowBlur=7;x.stroke();x.shadowBlur=0}
@@ -220,17 +355,30 @@ function list(id,arr,max){const el=$(id);if(!arr.length){el.innerHTML='<div clas
 function render(data){
  if(!data||data.Version!==1)throw new Error("Unsupported or missing HWiNFO sensor-read API version.");
  rows=flatten(data);sampleCount++;const m=metrics();
- gauge("cpuArc",m.cu);gauge("gpuArc",m.gu);
+ txt("cpuLoadCard",display(m.cu));txt("gpuLoadCard",display(m.gu));
  txt("cpuTempHero",display(m.ct));txt("cpuClockHero",display(m.cc));txt("gpuTempHero",display(m.gt));txt("gpuHotHero",display(m.gh));
  txt("cpuTemp",display(m.ct));txt("cpuPower",display(m.cp,"W"));txt("cpuPowerCard",display(m.cp,"W"));txt("cpuClock",display(m.cc,"MHz"));txt("cpuVolt",display(m.cv,"V"));
  txt("gpuTemp",display(m.gt));txt("gpuHot",display(m.gh));txt("gpuPower",display(m.gp,"W"));txt("gpuPowerCard",display(m.gp,"W"));txt("gpuClock",display(m.gc,"MHz"));
+ const totalComponentPower=m.cp&&m.gp&&m.cp.value!==null&&m.gp.value!==null?m.cp.value+m.gp.value:null;
+ txt("totalPower",totalComponentPower===null?"— W":f(totalComponentPower,1)+" W");
+ txt("totalPowerDetail",totalComponentPower===null?"Waiting for both CPU and GPU power readings":"CPU "+display(m.cp,"W")+" + GPU "+display(m.gp,"W")+" · component total only");
+ txt("netUpload",m.nu?display(m.nu):"—");txt("netDownload",m.nd?display(m.nd):"—");
+ txt("networkStatus",m.nu||m.nd?"LIVE RATE":"CHECK NIC SENSORS");
  if(m.fps&&m.fps.value!==null){const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;txt("fpsCurrent",f(v,1)+" FPS");txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v)}else{txt("fpsCurrent","— FPS");txt("fpsSession","— / — / —")}
  const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|power|voltage|usage|ppt|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|power|clock|usage|load|memory|fan|voltage/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
- list("cpuSensorList",cr,8);list("gpuSensorList",gr,8);
- const ramPct=m.rl?m.rl.value:(m.ru&&gb(m.ru)!==null?gb(m.ru)/32*100:null),ramGB=gb(m.ru),vramGB=gb(m.vu);
- txt("ramUsed",ramGB===null?"— / 32 GB":f(ramGB)+" / 32 GB");txt("ramPercent",ramPct===null?"— % used":f(ramPct,0)+" % used");$("ramBar").style.width=(ramPct===null?0:Math.max(0,Math.min(100,ramPct)))+"%";
- list("ramSensorList",[m.rl,m.ru,m.rf].filter(Boolean),4);
+ list("cpuSensorList",cr,10);list("gpuSensorList",gr,10);
+ const nr=rows.filter(r=>/network|ethernet|wi-?fi|wlan|adapter|realtek|intel.*(gbe|ethernet)/i.test(r.sensor+" "+r.path+" "+r.name)&&/send|receive|upload|download|tx|rx|traffic|throughput|speed|rate/i.test(r.sensor+" "+r.path+" "+r.name));
+ list("networkSensorList",nr,6);
+ const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;
+ let ramGB=gb(m.ru);
+ if(ramGB===null&&m.rf&&gb(m.rf)!==null)ramGB=Math.max(0,32-gb(m.rf));
+ if(ramGB===null&&ramPct!==null)ramGB=32*ramPct/100;
+ const vramGB=gb(m.vu);
+ txt("ramUsed",ramGB===null?"— / 32 GB":f(ramGB)+" / 32 GB");
+ txt("ramPercent",ramPct===null?(ramGB===null?"No compatible physical RAM reading found":f(ramGB/32*100,0)+" % used"):f(ramPct,0)+" % used");
+ $("ramBar").style.width=(ramGB===null?0:Math.max(0,Math.min(100,ramGB/32*100)))+"%";
+ list("ramSensorList",[m.ru,m.rl,m.rf].filter(Boolean),4);
  txt("vramUsed",vramGB===null?"— / 12 GB":f(vramGB)+" / 12 GB");txt("vramPercent",vramGB===null?"Waiting for VRAM sensor":f(vramGB/12*100,0)+" % allocated");$("vramBar").style.width=(vramGB===null?0:Math.max(0,Math.min(100,vramGB/12*100)))+"%";
  list("vramSensorList",rows.filter(r=>/gpu|radeon|rx 6700/i.test(r.sensor)&&/memory|vram/i.test(r.path)),4);
  const fans=rows.filter(r=>r.value!==null&&(r.type===3||/rpm/i.test(r.unit))&&/fan|pump/i.test(r.sensor+" "+r.path));txt("fanCount",fans.length+" FANS");
