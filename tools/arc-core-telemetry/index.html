@@ -727,11 +727,6 @@ function render(data){
  txt("temperatureCount",String(tempItems.length));txt("temperatureTabCount",tempItems.length+" SENSORS");
  const nr=rows.filter(r=>/^current (dl|up) rate$|^total (dl|up)$/i.test(r.name));
  list("networkSensorList",nr,12);
- txt("thermalCount",temps.length+" SENSORS");
- $("thermalGrid").innerHTML=temps.length?temps.slice(0,30).map(r=>{const heat=r.value>=85?"#fb7185":r.value>=70?"#f59e0b":"#38bdf8",w=Math.max(4,Math.min(100,r.value));return '<div class="thermal" style="--w:'+w+'%;--heat:'+heat+'"><span title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+'</span><b>'+f(r.value)+" °C</b></div>"}).join(""):'<div class="empty">No temperature readings exposed.</div>';
-
- const query=$("sensorSearch").value.trim().toLowerCase(),shown=rows.filter(r=>!query||(r.sensor+" "+r.path+" "+r.name).toLowerCase().includes(query)).slice(0,1000);
- $("sensorTable").innerHTML=shown.length?shown.map(r=>"<tr><td>"+esc(r.sensor)+"</td><td>"+esc(r.path||r.name)+"</td><td>"+esc(r.display)+"</td><td>"+esc(r.unit||"—")+"</td></tr>").join(""):'<tr><td colspan="4">No matching readings.</td></tr>';
  txt("sensorCount",String(rows.length));txt("readingCount",rows.length+" READINGS");txt("lastUpdate",new Date().toLocaleTimeString());
  addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);
  spark("cpuSpark",history.cpu,"#68a8ff");spark("gpuSpark",history.gpu,"#b49aff");spark("fpsSpark",history.fps,"#65d7f2");
