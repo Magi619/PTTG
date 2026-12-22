@@ -37,7 +37,19 @@ body:after{
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:inherit}
-.shell{position:relative;z-index:1;width:min(2200px,100%);margin:0 auto;padding:20px clamp(12px,1.7vw,32px) 34px}
+.shell{position:relative;z-index:1;width:1920px;min-width:1920px;min-height:1080px;margin:0 auto;padding:20px 28px 34px}
+.tab-bar{display:flex;gap:10px;margin:18px 0 4px;padding:8px;border:1px solid rgba(177,200,235,.18);border-radius:15px;background:rgba(12,24,43,.76);backdrop-filter:blur(16px)}
+.tab-button{display:flex;align-items:center;gap:10px;padding:13px 20px;border:1px solid rgba(157,184,225,.18);border-radius:11px;background:rgba(18,34,57,.7);color:#b8c9e2;font:700 11px var(--mono);letter-spacing:.09em}
+.tab-button.active{color:#fff;border-color:rgba(104,168,255,.65);background:linear-gradient(110deg,rgba(55,104,170,.45),rgba(85,66,150,.32));box-shadow:0 0 22px rgba(104,168,255,.12)}
+.tab-button span{font-size:9px;color:#9eb6d8}.tab-page{display:none}.tab-page.active{display:block}
+.temperature-summary{display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:10px 15px;border:1px solid rgba(255,130,156,.25);border-radius:12px;background:rgba(90,23,43,.18)}
+.temperature-summary strong{font:800 23px var(--mono);color:#ffb0c0}.temperature-summary span{font:9px var(--mono);color:#b9a6b5;letter-spacing:.1em}
+.temperature-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.temperature-group{--accent:var(--rose)}.temperature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.temperature-card{padding:12px;border:1px solid rgba(165,191,230,.14);border-radius:11px;background:rgba(7,17,32,.48);min-width:0}
+.temperature-card span{display:block;font:9px var(--mono);color:#a8bad4;line-height:1.4}.temperature-card strong{display:block;margin-top:7px;font:750 19px var(--mono);color:#f5f7ff}
+.temperature-card small{display:block;margin-top:4px;font:8px var(--mono);color:#8196b6;overflow-wrap:anywhere}
+@media(max-width:1919px){body{overflow-x:auto}.shell{margin-left:0;margin-right:0}}
 .app-header{
  display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 18px;
  border:1px solid rgba(190,213,247,.22);border-radius:20px;
@@ -92,7 +104,7 @@ a{color:inherit}
 #networkPanel{--accent:var(--cyan);--icon-bg:rgba(101,215,242,.13)}
 #boardPanel{--accent:var(--amber);--icon-bg:rgba(255,189,115,.14)}
 #coolingPanel{--accent:#66d8c2;--icon-bg:rgba(102,216,194,.13)}
-#storagePanel{--accent:#a9b9d4;--icon-bg:rgba(169,185,212,.13)}
+
 #fpsPanel{--accent:var(--cyan);--icon-bg:rgba(101,215,242,.13)}
 #thermalPanel{--accent:var(--rose);--icon-bg:rgba(255,130,156,.13)}
 #explorerPanel{--accent:#a9b9d4;--icon-bg:rgba(169,185,212,.13)}
@@ -268,6 +280,8 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
     </div>
   </header>
 
+  <nav class="tab-bar" aria-label="Telemetry views"><button class="tab-button active" type="button" data-tab="dashboardTab">◈ MAIN DASHBOARD</button><button class="tab-button" type="button" data-tab="temperatureTab">♨ ALL TEMPERATURES <span id="temperatureTabCount">WAITING</span></button></nav>
+  <div class="tab-page active" id="dashboardTab">
   <section class="section-head" id="overview">
     <div><div class="section-kicker">SYSTEM OVERVIEW</div><h1>Hardware at a glance</h1><p>Live readings from HWiNFO · refreshed every 2 seconds</p></div>
     <nav class="nav-links" aria-label="Dashboard sections">
@@ -422,10 +436,6 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
       <div class="panel-body"><div class="fan-grid" id="fanGrid"><div class="empty">Waiting for fan RPM readings…</div></div></div>
     </article>
 
-    <article class="panel" id="storagePanel">
-      <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="4"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/><path d="M16 10v4m0 4v4"/></svg></span><h2>Storage health</h2><span class="small" id="driveCount">— DRIVES</span></div>
-      <div class="panel-body"><div class="device-list" id="storageList"><div class="empty">Waiting for SSD / NVMe temperature readings…</div></div></div>
-    </article>
   </section>
 
   <section class="section-head" id="fpsPanel">
@@ -447,23 +457,9 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
     </div>
   </article>
 
-  <section class="section-head" id="details">
-    <div><div class="section-kicker">DIAGNOSTICS</div><h2>Thermals and complete sensor list</h2><p>Detailed readings remain available below the overview.</p></div>
-  </section>
-  <section class="detail-grid">
-    <article class="panel" id="thermalPanel">
-      <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 19V7a4 4 0 0 1 8 0v12a7 7 0 1 1-8 0z"/><path d="M16 10v13"/><circle cx="16" cy="24" r="3" fill="currentColor" stroke="none"/></svg></span><h2>Thermal map</h2><span class="small" id="thermalCount">— SENSORS</span></div>
-      <div class="panel-body"><div class="thermal-grid" id="thermalGrid"><div class="empty">Temperature sensors will appear here.</div></div></div>
-    </article>
-    <article class="panel" id="explorerPanel">
-      <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="m19 19 8 8M9 13h8m-4-4v8"/></svg></span><h2>Sensor explorer</h2><span class="small" id="readingCount">ALL READINGS</span></div>
-      <div class="panel-body">
-        <div class="explorer-tools"><input id="sensorSearch" type="search" placeholder="Search sensor, component, reading or device…" autocomplete="off"><button class="action" id="showAllBtn">CLEAR FILTER</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Sensor group</th><th>Reading</th><th>Current value</th><th>Unit</th></tr></thead><tbody id="sensorTable"><tr><td colspan="4">Waiting for HWiNFO sensor data…</td></tr></tbody></table></div>
-      </div>
-    </article>
-  </section>
 
+  </div>
+  <section class="tab-page" id="temperatureTab"><section class="section-head"><div><div class="section-kicker">COMPLETE THERMAL INVENTORY</div><h1>All temperature sensors</h1><p>All unique temperature readings exposed by HWiNFO, grouped by component.</p></div><div class="temperature-summary"><strong id="temperatureCount">WAITING</strong><span>UNIQUE TEMPERATURE READINGS</span></div></section><div class="temperature-groups" id="temperatureGroups"><article class="panel"><div class="panel-body empty">Waiting for HWiNFO temperature readings…</div></article></div></section>
   <div class="banner" id="errorBanner" role="status"></div>
   <footer class="footer"><span>ARC CORE TELEMETRY · MAKSOFT HARDWARE TOOL</span><span>LOCAL HWiNFO REST API · READ-ONLY SENSOR DISPLAY</span></footer>
 </div>
@@ -708,12 +704,27 @@ function render(data){
  txt("fanCount",fans.length+" FANS");
  $("fanGrid").innerHTML=fans.length?fans.slice(0,8).map(r=>'<div class="fan"><div class="name" title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+" · "+esc(r.sensor)+'</div><div class="rpm">'+f(r.value,0)+' <small>RPM</small></div></div>').join(""):'<div class="empty">No fan RPM readings exposed by HWiNFO.</div>';
 
- const temps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))).sort((a,b)=>b.value-a.value);
- const drives=temps.filter(r=>/ssd|nvme|hdd|drive|storage|sn7100/i.test(r.sensor+" "+r.path+" "+r.name));
- const groups=new Map();drives.forEach(r=>{if(!groups.has(r.sensor))groups.set(r.sensor,[]);groups.get(r.sensor).push(r)});
- txt("driveCount",groups.size+" DRIVES");
- $("storageList").innerHTML=groups.size?[...groups.entries()].slice(0,6).map(([name,arr])=>{const hot=arr.reduce((a,b)=>a.value>b.value?a:b);return '<div class="device"><div class="name" title="'+esc(name)+'">'+esc(name)+'</div><div class="temp">'+f(hot.value)+" °C</div><div class=\"sub\">"+arr.length+" temperature reading(s)</div></div>"}).join(""):'<div class="empty">No SSD/NVMe temperature sensor found in this capture.</div>';
-
+ const rawTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit)));
+ const uniqueTemps=new Map();
+ for(const r of rawTemps){
+  const clean=String(r.name||r.path||"Temperature").replace(/\.\d+$/,"").trim(),key=clean.toLowerCase();
+  if(!uniqueTemps.has(key))uniqueTemps.set(key,{...r,displayName:clean});
+ }
+ const tempItems=[...uniqueTemps.values()];
+ const specs=[
+  ["CPU · PACKAGE & CCD",r=>/cpu|ryzen|processor/i.test(r.sensor+" "+r.path+" "+r.name)&&!/core\s*\d+|l3 cache/i.test(r.name+" "+r.path)],
+  ["CPU · INDIVIDUAL CORES & CACHE",r=>/core\s*\d+|l3 cache|core temperatures/i.test(r.name+" "+r.path)],
+  ["CPU · I/O & INTERNAL",r=>/iod|tsi0|cpu i\/o/i.test(r.name+" "+r.path)],
+  ["MOTHERBOARD · CHIPSET & VRM",r=>/motherboard|chipset|vrm|pch|temp9|tsi1/i.test(r.sensor+" "+r.path+" "+r.name)],
+  ["GPU · CORE & HOTSPOT",r=>/gpu|radeon|graphics/i.test(r.sensor+" "+r.path+" "+r.name)&&!/memory|a0|a1|b0|b1|c0|c1|d0|d1|e0|e1|f0|f1/i.test(r.name+" "+r.path)],
+  ["GPU · MEMORY & VRAM",r=>/gpu|radeon|graphics/i.test(r.sensor+" "+r.path+" "+r.name)&&/memory|a0|a1|b0|b1|c0|c1|d0|d1|e0|e1|f0|f1/i.test(r.name+" "+r.path)]
+ ];
+ const assigned=new Set();
+ const cards=items=>items.map(r=>'<div class="temperature-card"><span>'+esc(r.displayName)+'</span><strong>'+esc(display(r))+'</strong><small>'+esc(r.sensor+(r.path?' / '+r.path:''))+'</small></div>').join("");
+ const html=specs.map(([title,test])=>{const items=tempItems.filter(r=>!assigned.has(r)&&test(r));items.forEach(r=>assigned.add(r));return items.length?'<article class="panel temperature-group"><div class="panel-head"><span class="panel-icon">♨</span><h2>'+esc(title)+'</h2><span class="small">'+items.length+' READINGS</span></div><div class="panel-body"><div class="temperature-grid">'+cards(items)+'</div></div></article>':""}).join("");
+ const rest=tempItems.filter(r=>!assigned.has(r));
+ $("temperatureGroups").innerHTML=html+(rest.length?'<article class="panel temperature-group"><div class="panel-head"><span class="panel-icon">♨</span><h2>OTHER TEMPERATURE READINGS</h2><span class="small">'+rest.length+' READINGS</span></div><div class="panel-body"><div class="temperature-grid">'+cards(rest)+'</div></div></article>':"")||'<article class="panel"><div class="panel-body empty">No temperature readings exposed by HWiNFO.</div></article>';
+ txt("temperatureCount",String(tempItems.length));txt("temperatureTabCount",tempItems.length+" SENSORS");
  const nr=rows.filter(r=>/^current (dl|up) rate$|^total (dl|up)$/i.test(r.name));
  list("networkSensorList",nr,12);
  txt("thermalCount",temps.length+" SENSORS");
@@ -740,8 +751,7 @@ function closeSettings(){$("settingsModal").classList.remove("open")}
 $("settingsBtn").addEventListener("click",openSettings);$("closeSettings").addEventListener("click",closeSettings);$("cancelSettings").addEventListener("click",closeSettings);$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))closeSettings()});
 $("saveSettings").addEventListener("click",()=>{autoDetect=$("autoDetect").checked;lanHost=cleanHost($("lanHost").value);if(!lanHost){error("Enter the gaming PC LAN IP or hostname.",true);return}pollMs=Number($("pollMs").value)||2000;const manual=$("baseUrl").value.trim().replace(/\/$/,"");if(!autoDetect&&!/^https?:\/\//i.test(manual)){error("Enter a full http:// or https:// HWiNFO URL.",true);return}if(!autoDetect)baseUrl=manual;put("arc_hwi_auto",autoDetect?"1":"0");put("arc_hwi_lan_host",lanHost);put("arc_hwi_poll",String(pollMs));if(!autoDetect)put("arc_hwi_base",baseUrl);closeSettings();connect()});
 $("openApiBtn").addEventListener("click",()=>{let target;if(autoDetect){const h=lanHost||"127.0.0.1",s=location.protocol==="https:"?"https://":"http://";target=s+h+":8080"}else target=$("baseUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(target)){error("Set a valid API base URL first.",true);return}window.open(target+"/api/ping","_blank","noopener")});
-$("refreshBtn").addEventListener("click",()=>autoDetect?connect():poll());$("sensorSearch").addEventListener("input",()=>{const q=$("sensorSearch").value.trim().toLowerCase(),shown=rows.filter(r=>!q||(r.sensor+" "+r.path+" "+r.name).toLowerCase().includes(q)).slice(0,500);$("sensorTable").innerHTML=shown.length?shown.map(r=>"<tr><td>"+esc(r.sensor)+"</td><td>"+esc(r.path||r.name)+"</td><td>"+esc(r.display)+"</td><td>"+esc(r.unit||"—")+"</td></tr>").join(""):'<tr><td colspan="4">No matching readings.</td></tr>'});
-$("showAllBtn").addEventListener("click",()=>{$("sensorSearch").value="";$("sensorSearch").dispatchEvent(new Event("input"))});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});window.addEventListener("resize",()=>{spark("cpuSpark",history.cpu,"#68a8ff");spark("gpuSpark",history.gpu,"#b49aff");spark("fpsSpark",history.fps,"#65d7f2")});
+$("refreshBtn").addEventListener("click",()=>autoDetect?connect():poll());document.querySelectorAll(".tab-button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab-button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".tab-page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));}));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});window.addEventListener("resize",()=>{spark("cpuSpark",history.cpu,"#68a8ff");spark("gpuSpark",history.gpu,"#b49aff");spark("fpsSpark",history.fps,"#65d7f2")});
 txt("hostName",location.hostname&&location.hostname!=="magi619.github.io"?location.hostname.toUpperCase():"THE-DARK-HERO");txt("baseUrl",baseUrl);$("baseUrl").value=baseUrl;$("lanHost").value=lanHost;$("autoDetect").checked=autoDetect;$("pollMs").value=String(pollMs);
 connect();
 })();
