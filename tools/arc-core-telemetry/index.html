@@ -788,7 +788,7 @@ function render(data){
  txt("fps1Low",display(m.fps1Low,"FPS"));txt("fps01Low",display(m.fps01Low,"FPS"));
  txt("frameTime",display(m.frameTime,"ms"));txt("gpuBusy",display(m.gpuBusy,"ms"));txt("cpuBusy",display(m.cpuBusy,"ms"));
 
- const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|voltage|usage|tdie|tctl|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)&&!/power|ppt/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
+ const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|voltage|usage|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)&&!/power|ppt|temperature|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/clock|usage|load|memory|fan|voltage|current|pcie|computing|video decode/i.test(r.path)&&!/power|tgp|asic|temperature|hot spot|hotspot/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  list("cpuSensorList",cr,18);list("gpuSensorList",gr,20);
 
@@ -811,7 +811,7 @@ function render(data){
  $("vramBar").style.width=(vramGB===null?0:Math.max(0,Math.min(100,vramGB/12*100)))+"%";
  list("vramSensorList",[m.vd,m.vdyn,m.vu,m.gmemClock].filter(Boolean),8);
 
- const br=rows.filter(r=>/nuvoton|asus rog|dark hero|motherboard|mainboard|chipset|\bvrm\b|mos|pch|super io|\bec\b/i.test(r.sensor+" "+r.path+" "+r.name)&&/temperature|voltage|fan|rpm|power|clock|usage|current/i.test(r.sensor+" "+r.path+" "+r.name)).sort((a,b)=>a.path.localeCompare(b.path));
+ const br=rows.filter(r=>/nuvoton|asus rog|dark hero|motherboard|mainboard|chipset|\bvrm\b|mos|pch|super io|\bec\b/i.test(r.sensor+" "+r.path+" "+r.name)&&/voltage|fan|rpm|power|clock|usage|current/i.test(r.sensor+" "+r.path+" "+r.name)&&!(r.type===1||/°c|celsius/i.test(r.unit))).sort((a,b)=>a.path.localeCompare(b.path));
  const boardTemps=br.filter(r=>r.type===1||/°c|celsius/i.test(r.unit));
  const boardVolts=br.filter(r=>r.type===2||/volt/i.test(r.unit));
  const boardFans=br.filter(r=>r.type===3||/rpm/i.test(r.unit));
