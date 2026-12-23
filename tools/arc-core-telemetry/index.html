@@ -418,6 +418,31 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
  .network-grid.network-rates{grid-template-columns:1fr 1fr}
  .hot-temperature-chip{min-width:140px;flex:1 1 140px}
 }
+
+/* Permanent vertical hot-temperature column */
+.hot-temps-panel[hidden]{display:block!important}
+.hot-temperature-strip{
+ display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;
+ gap:7px;overflow:visible;padding:0
+}
+.hot-temperature-chip{
+ width:100%;max-width:none;min-width:0;flex:none;
+ display:grid;grid-template-columns:68px minmax(0,1fr) minmax(84px,auto);
+ align-items:center;gap:12px;padding:8px 12px;border-radius:9px
+}
+.hot-temperature-chip .source{text-align:center;font-size:8px}
+.hot-temperature-chip .name{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+.hot-temperature-chip .value{font-size:13px;justify-self:end}
+.hot-temperature-empty{
+ width:100%;padding:10px 12px;border:1px dashed rgba(165,191,230,.2);
+ border-radius:9px;background:rgba(7,17,32,.28);
+ color:#9db0cb;font:10px var(--mono)
+}
+@media(max-width:720px){
+ .hot-temperature-chip{grid-template-columns:54px minmax(0,1fr) auto;gap:8px;padding:8px 9px}
+ .hot-temperature-chip .name{font-size:9px}
+ .hot-temperature-chip .value{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -462,7 +487,7 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
     </article>
   </section>
 
-  <section class="panel hot-temps-panel" id="hotTempsPanel" hidden aria-live="polite">
+  <section class="panel hot-temps-panel" id="hotTempsPanel" aria-live="polite">
     <div class="panel-head">
       <span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 19V7a4 4 0 0 1 8 0v12a7 7 0 1 1-8 0z"/><path d="M16 10v13"/><circle cx="16" cy="24" r="3" fill="currentColor" stroke="none"/></svg></span>
       <h2>Hot temperatures · above 70°C</h2>
@@ -823,9 +848,9 @@ function render(data){
   const severity=r.value>=85?"critical":r.value>=75?"warm":"";
   return '<div class="hot-temperature-chip '+group+' '+severity+'" title="'+esc(r.sensor+" / "+r.path+" / "+name)+'"><span class="source">'+source+'</span><span class="name">'+esc(name)+'</span><strong class="value">'+f(r.value,1)+'°C</strong></div>';
  }).join("");
- strip.innerHTML=hotHtml;
+ strip.innerHTML=hotHtml||'<div class="hot-temperature-empty">No temperature readings above 70°C right now.</div>';
  strip.scrollLeft=scrollPos;
- $("hotTempsPanel").hidden=hotTemps.length===0;
+ $("hotTempsPanel").hidden=false;
  txt("hotTempCount",hotTemps.length+" READINGS");
  txt("sensorCount",String(rows.length));txt("readingCount",rows.length+" READINGS");txt("lastUpdate",new Date().toLocaleTimeString());
  addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);
