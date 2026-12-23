@@ -396,6 +396,28 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
  .hot-temperature-chip{min-width:175px}
 }
 
+
+/* Compact network / cooling cards and 70°C thermal alert list */
+.network-grid.network-rates{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#networkPanel .panel-body,#coolingPanel .panel-body{padding:11px 13px}
+#networkPanel .panel-head,#coolingPanel .panel-head{padding:10px 13px;min-height:44px}
+#networkPanel .quick-stat{padding:8px 10px}
+#networkPanel .quick-stat span{font-size:9px}
+#networkPanel .quick-stat strong{font-size:12px}
+#coolingPanel .fan-grid{gap:7px}
+#coolingPanel .fan{padding:9px 10px}
+#coolingPanel .fan .name{font-size:8px}
+#coolingPanel .fan .rpm{font-size:16px;margin-top:5px}
+.hot-temperature-strip{flex-wrap:wrap;overflow:visible;gap:7px;padding:0}
+.hot-temperature-chip{min-width:155px;max-width:210px;padding:8px 10px;gap:7px}
+.hot-temperature-chip .source{font-size:7px;padding:4px 6px}
+.hot-temperature-chip .name{font-size:9px}
+.hot-temperature-chip .value{font-size:13px}
+@media(max-width:720px){
+ #networkPanel .panel-body,#coolingPanel .panel-body{padding:10px}
+ .network-grid.network-rates{grid-template-columns:1fr 1fr}
+ .hot-temperature-chip{min-width:140px;flex:1 1 140px}
+}
 </style>
 </head>
 <body>
@@ -419,7 +441,7 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
   <section class="section-head" id="overview">
     <div><div class="section-kicker">SYSTEM OVERVIEW</div><h1>Hardware at a glance</h1><p>Live readings from HWiNFO · refreshed every 2 seconds</p></div>
     <nav class="nav-links" aria-label="Dashboard sections">
-      <a href="#hardware">Hardware</a><a href="#subsystems">Subsystems</a><a href="#fpsPanel">Performance</a><a href="#hotTempsPanel">Hot temperatures</a>
+      <a href="#hardware">Hardware</a><a href="#subsystems">Subsystems</a><a href="#hotTempsPanel">Hot temperatures</a>
     </nav>
   </section>
 
@@ -436,14 +458,14 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
       <div class="kpi-copy"><span class="kpi-label">Overall power</span><strong class="kpi-big" id="totalPower">— W</strong><span class="kpi-sub" id="totalPowerDetail">CPU package + GPU board power</span></div>
     </article>
     <article class="kpi-card fps-kpi">
-      <div class="kpi-copy"><span class="kpi-label">Framerate sensor</span><strong class="kpi-big" id="fpsCurrent">—</strong><span class="kpi-sub">Live sensor sample<br>PresentMon frame statistics below</span></div>
+      <div class="kpi-copy"><span class="kpi-label">Framerate sensor</span><strong class="kpi-big" id="fpsCurrent">—</strong><span class="kpi-sub">Current live FPS reading</span></div>
     </article>
   </section>
 
   <section class="panel hot-temps-panel" id="hotTempsPanel" hidden aria-live="polite">
     <div class="panel-head">
       <span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 19V7a4 4 0 0 1 8 0v12a7 7 0 1 1-8 0z"/><path d="M16 10v13"/><circle cx="16" cy="24" r="3" fill="currentColor" stroke="none"/></svg></span>
-      <h2>Hot temperatures · above 60°C</h2>
+      <h2>Hot temperatures · above 70°C</h2>
       <span class="small" id="hotTempCount">0 READINGS</span>
     </div>
     <div class="panel-body"><div class="hot-temperature-strip" id="hotTempStrip"></div></div>
@@ -543,14 +565,10 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
     <article class="panel" id="networkPanel">
       <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12a18 18 0 0 1 24 0M8 16a12 12 0 0 1 16 0m-12 4a6 6 0 0 1 8 0"/><circle cx="16" cy="24" r="1.8" fill="currentColor" stroke="none"/></svg></span><h2>Network traffic</h2><span class="small" id="networkStatus">NIC TELEMETRY</span></div>
       <div class="panel-body">
-        <div class="network-grid">
-          <div class="quick-stat"><span><span class="net-arrow up">↑</span> Upload rate</span><strong id="netUpload">—</strong></div>
-          <div class="quick-stat"><span><span class="net-arrow down">↓</span> Download rate</span><strong id="netDownload">—</strong></div>
-          <div class="quick-stat"><span>Total uploaded</span><strong id="netTotalUpload">—</strong></div>
-          <div class="quick-stat"><span>Total downloaded</span><strong id="netTotalDownload">—</strong></div>
+        <div class="network-grid network-rates">
+          <div class="quick-stat"><span><span class="net-arrow up">↑</span> Upload</span><strong id="netUpload">—</strong></div>
+          <div class="quick-stat"><span><span class="net-arrow down">↓</span> Download</span><strong id="netDownload">—</strong></div>
         </div>
-        <div class="sensor-list" id="networkSensorList"></div>
-        <div class="help">Totals and rates are reported by the active HWiNFO network-interface sensors.</div>
       </div>
     </article>
 
@@ -560,26 +578,6 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
     </article>
 
   </section>
-
-  <section class="section-head" id="fpsPanel">
-    <div><div class="section-kicker">GAMING PERFORMANCE</div><h2>Framerate and frame timing</h2><p>PresentMon readings are shown separately from the raw live framerate sensor.</p></div>
-  </section>
-  <article class="panel" id="fpsDetailPanel">
-    <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24V8m0 16h24"/><path d="m7 20 6-7 5 4 7-9 3 2"/></svg></span><h2>PresentMon performance</h2><span class="small">LIVE SAMPLE + CAPTURE AVERAGES</span></div>
-    <div class="panel-body">
-      <div class="fps-panel-grid">
-        <div class="fps-live"><strong id="fpsPresented">—</strong><span>PRESENTED AVG FPS</span></div>
-        <div class="fps-stat"><span>Displayed avg</span><strong id="fpsDisplayed">—</strong></div>
-        <div class="fps-stat"><span>Presented 1% low</span><strong id="fps1Low">—</strong></div>
-        <div class="fps-stat"><span>Presented 0.1% low</span><strong id="fps01Low">—</strong></div>
-        <div class="fps-stat"><span>Avg frame time</span><strong id="frameTime">—</strong></div>
-        <div class="fps-stat"><span>GPU busy</span><strong id="gpuBusy">—</strong></div>
-        <div class="fps-stat"><span>CPU busy</span><strong id="cpuBusy">—</strong></div>
-      </div>
-      <div class="fps-chart-row"><canvas id="fpsSpark" class="spark fps-spark" aria-label="Raw framerate history"></canvas><div class="fps-session">Raw sensor session min / avg / peak<br><strong id="fpsSession">— / — / —</strong><br><span id="refreshRate">2.0 SEC</span> refresh</div></div>
-    </div>
-  </article>
-
 
   <div class="banner" id="errorBanner" role="status"></div>
   <footer class="footer"><span>ARC CORE TELEMETRY · MAKSOFT HARDWARE TOOL</span><span>LOCAL HWiNFO REST API · READ-ONLY SENSOR DISPLAY</span></footer>
@@ -731,14 +729,6 @@ function metrics(){
   gFanPWM:pick([/gpu fan pwm/],{scope:gpu}),
   pcie:pick([/pcie link speed/],{scope:gpu}),
   fps:pickName(/^framerate$/i),
-  fpsPresented:pickName(/^framerate presented \(avg\)$/i),
-  fpsDisplayed:pickName(/^framerate displayed \(avg\)$/i),
-  fps1Low:pickName(/^framerate presented \(1% low\)$/i),
-  fps01Low:pickName(/^framerate presented \(0\.1% low\)$/i),
-  fpsDisplayed1Low:pickName(/^framerate displayed \(1% low\)$/i),
-  frameTime:pickName(/^frame time presented \(avg\)$/i),
-  gpuBusy:pickName(/^gpu busy \(avg\)$/i),
-  cpuBusy:pickName(/^cpu busy \(avg\)$/i),
   systemPower:rows.find(r=>r.value!==null&&/(system power|psu.*power|power supply.*power|wall power|ac input power)/i.test(r.sensor+" "+r.path+" "+r.name)&&!/cpu|gpu|core|soc|memory/i.test(r.sensor+" "+r.path+" "+r.name))||null,
   rl:pick([/physical memory load/,/system memory load/,/memory load/,/memory utilization/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
   ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/,/system memory used/,/memory used/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
@@ -751,8 +741,6 @@ function metrics(){
   vu:pick([/gpu memory allocated/,/dedicated gpu memory used/,/gpu memory usage/,/video memory used/,/memory allocated/],{scope:gpu}),
   nu:pickMax([/current up rate/],{exclude:/fps|framerate|gpu/i}),
   nd:pickMax([/current dl rate/],{exclude:/fps|framerate|gpu/i}),
-  nuTotal:pickMax([/total up/],{exclude:/fps|framerate|gpu/i}),
-  ndTotal:pickMax([/total dl/],{exclude:/fps|framerate|gpu/i})
  };
 }
 function spark(id,arr,color){const c=$(id);if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(100,r.width),h=c.clientHeight||34;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);if(arr.length<2)return;const min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),range=max-min||1;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-4-((v-min)/range)*(h-9);if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=1.8;x.shadowColor=color;x.shadowBlur=7;x.stroke();x.shadowBlur=0}
@@ -778,15 +766,12 @@ function render(data){
  txt("totalPower",overallPower===null?"— W":f(overallPower,1)+" W");
  txt("totalPowerDetail",m.systemPower?"Measured whole-system / PSU power from HWiNFO":"CPU package + GPU board subtotal; this capture has no whole-PC / PSU power sensor");
  txt("netUpload",m.nu?display(m.nu,"KB/s"):"—");txt("netDownload",m.nd?display(m.nd,"KB/s"):"—");
- txt("netTotalUpload",m.nuTotal?display(m.nuTotal,"MB"):"—");txt("netTotalDownload",m.ndTotal?display(m.ndTotal,"MB"):"—");
  txt("networkStatus",m.nu||m.nd?"LIVE RATE":"CHECK NIC SENSORS");
  if(m.fps&&m.fps.value!==null){
   const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;
   txt("fpsCurrent",f(v,1));txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v);
  }else{txt("fpsCurrent","—");txt("fpsSession","— / — / —")}
- txt("fpsPresented",display(m.fpsPresented,"FPS"));txt("fpsDisplayed",display(m.fpsDisplayed,"FPS"));
- txt("fps1Low",display(m.fps1Low,"FPS"));txt("fps01Low",display(m.fps01Low,"FPS"));
- txt("frameTime",display(m.frameTime,"ms"));txt("gpuBusy",display(m.gpuBusy,"ms"));txt("cpuBusy",display(m.cpuBusy,"ms"));
+
 
  const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|voltage|usage|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)&&!/power|ppt|temperature|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/clock|usage|load|memory|fan|voltage|current|pcie|computing|video decode/i.test(r.path)&&!/power|tgp|asic|temperature|hot spot|hotspot/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
@@ -826,7 +811,7 @@ function render(data){
  $("fanGrid").innerHTML=fans.length?fans.slice(0,8).map(r=>'<div class="fan"><div class="name" title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+" · "+esc(r.sensor)+'</div><div class="rpm">'+f(r.value,0)+' <small>RPM</small></div></div>').join(""):'<div class="empty">No fan RPM readings exposed by HWiNFO.</div>';
 
  const seenHot=new Set();
- const hotTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&r.value>60)
+ const hotTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&r.value>70)
   .filter(r=>{const key=r.sensor+"|"+r.path+"|"+r.name;if(seenHot.has(key))return false;seenHot.add(key);return true;})
   .sort((a,b)=>b.value-a.value);
  const strip=$("hotTempStrip"),scrollPos=strip.scrollLeft;
@@ -842,8 +827,6 @@ function render(data){
  strip.scrollLeft=scrollPos;
  $("hotTempsPanel").hidden=hotTemps.length===0;
  txt("hotTempCount",hotTemps.length+" READINGS");
- const nr=rows.filter(r=>/^current (dl|up) rate$|^total (dl|up)$/i.test(r.name));
- list("networkSensorList",nr,12);
  txt("sensorCount",String(rows.length));txt("readingCount",rows.length+" READINGS");txt("lastUpdate",new Date().toLocaleTimeString());
  addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);
  spark("cpuSpark",history.cpu,"#68a8ff");spark("gpuSpark",history.gpu,"#b49aff");spark("fpsSpark",history.fps,"#65d7f2");
