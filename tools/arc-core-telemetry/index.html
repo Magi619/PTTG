@@ -336,7 +336,7 @@ body:before,body:after{display:none}
 <article class="card" id="ramCard"><div class="card-head"><span class="card-icon">▤</span><h2>System memory</h2><span class="minor">32 GB DDR4</span></div><div class="card-body"><div class="metric-box"><div class="label">Physical RAM used</div><div class="value" id="ramUsed">Not exposed / 32 GB</div><div class="hint" id="ramPercent">Awaiting HWiNFO memory usage sensor</div><div class="bar"><i id="ramBar"></i></div></div><div class="quick-grid"><div class="quick-stat"><span>Memory clock</span><strong id="ramClock">—</strong></div><div class="quick-stat"><span>DRAM read</span><strong id="dramRead">—</strong></div><div class="quick-stat"><span>DRAM write</span><strong id="dramWrite">—</strong></div></div><details class="advanced"><summary>Advanced memory sensors</summary><div class="advanced-content"><div class="sensor-list" id="ramSensorList"></div></div></details></div></article>
 <article class="card" id="vramCard"><div class="card-head"><span class="card-icon">▤</span><h2>Graphics memory</h2><span class="minor">12 GB GDDR6</span></div><div class="card-body"><div class="metric-box"><div class="label">VRAM allocated</div><div class="value" id="vramUsed">— / 12 GB</div><div class="hint" id="vramPercent">Waiting for VRAM sensor</div><div class="bar"><i id="vramBar"></i></div></div><details class="advanced"><summary>Advanced VRAM sensors</summary><div class="advanced-content"><div class="sensor-list" id="vramSensorList"></div></div></details></div></article>
 <article class="card" id="boardCard"><div class="card-head"><span class="card-icon">▦</span><h2>Motherboard</h2><span class="minor">X570 · AM4</span></div><div class="card-body"><div class="board-summary"><strong>ASUS ROG CROSSHAIR VIII DARK HERO</strong><span>AMD X570 CHIPSET · AM4 PLATFORM</span></div><div class="board-temps" id="boardTemps"></div><details class="advanced"><summary>Motherboard sensors</summary><div class="advanced-content"><div class="sensor-list" id="boardSensorList"></div></div></details></div></article>
-<article class="card" id="networkCard"><div class="card-head"><span class="card-icon">⌁</span><h2>Network traffic</h2><span class="minor" id="networkStatus">WAITING</span></div><div class="card-body"><div class="network-rates"><div class="quick-stat"><span>↑ Upload</span><strong id="netUpload">—</strong><canvas id="upSpark" class="net-spark" aria-label="Upload history"></canvas></div><div class="quick-stat"><span>↓ Download</span><strong id="netDownload">—</strong><canvas id="downSpark" class="net-spark" aria-label="Download history"></canvas></div></div></div></article>
+<article class="card" id="networkCard"><div class="card-head"><span class="card-icon">⌁</span><h2>Network traffic</h2><span class="minor" id="networkStatus">WAITING</span></div><div class="card-body"><div class="network-rates"><div class="quick-stat"><span>↑ Upload</span><strong id="netUpload">—</strong><canvas id="upSpark" class="net-spark spark" aria-label="Upload history"></canvas></div><div class="quick-stat"><span>↓ Download</span><strong id="netDownload">—</strong><canvas id="downSpark" class="net-spark spark" aria-label="Download history"></canvas></div></div></div></article>
 <article class="card" id="coolingCard"><div class="card-head"><span class="card-icon">✥</span><h2>Cooling system</h2><span class="minor" id="fanCount">— FANS</span></div><div class="card-body"><div class="fan-grid" id="fanGrid"><div class="hot-temperature-empty">Waiting for fan RPM readings…</div></div></div></article>
 <article class="card" id="storageCard"><div class="card-head"><span class="card-icon">▣</span><h2>Storage thermals</h2><span class="minor" id="driveCount">— DRIVES</span></div><div class="card-body"><div class="device-list" id="storageList"><div class="hot-temperature-empty">Waiting for NVMe temperature readings…</div></div></div></article>
 </section>
@@ -359,6 +359,7 @@ body:before,body:after{display:none}
 <div class="help">Home Assistant must be reachable over HTTPS and allow CORS from https://magi619.github.io. Add that origin under Settings → System → Network → HTTP server → CORS allowed origins.</div>
 <div class="modal-actions"><button class="action" id="openApiBtn">OPEN HWiNFO API</button><button class="action" id="testHaPowerBtn">TEST POWER SENSOR</button><button class="action" id="cancelSettings">CANCEL</button><button class="action primary" id="saveSettings">SAVE & CONNECT</button></div>
 </div></div></div><script>
+
 
 
 
@@ -540,7 +541,7 @@ function coreReadings(){
  const cores=new Map();
  for(const r of rows){
   if(r.value===null||!/cpu|ryzen|processor/i.test(r.sensor))continue;
-  const hit=/(?:^|\\s)core\\s*#?\\s*(\\d+)(?:\\s+t\\d)?\\s+(usage|utility|clock)\\b/i.exec(r.path.replace(/\\//g," "));
+  const hit=/(?:^|\s)core\s*#?\s*(\d+)(?:\s+t\d)?\s+(usage|utility|clock)\b/i.exec(r.path.replace(/\//g," "));
   if(!hit)continue;
   const id=Number(hit[1]),core=cores.get(id)||{id,usage:[],utility:[],clock:[]};
   core[hit[2].toLowerCase()].push(r.value);cores.set(id,core);
@@ -663,6 +664,7 @@ if(!haPowerUrl||!haPowerEntity||!haPowerToken)showWholePower(null,"Connect a wal
 buildCores();
 connect();
 })();
+
 
 
 
