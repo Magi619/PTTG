@@ -426,11 +426,11 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
   <section class="kpi-grid" aria-label="System overview metrics">
     <article class="kpi-card cpu-kpi">
       <div class="kpi-gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="44"/><circle class="gauge-arc" id="cpuArc" cx="50" cy="50" r="44"/></svg><div class="kpi-value" id="cpuUsage">—%</div></div>
-      <div class="kpi-copy"><span class="kpi-label">Processor load</span><strong class="kpi-name">Ryzen 9 5900X</strong><span class="kpi-sub">Temp <b id="cpuTempHero">—</b><br>Effective clock <b id="cpuClockHero">—</b></span></div>
+      <div class="kpi-copy"><span class="kpi-label">Processor load</span><strong class="kpi-name">Ryzen 9 5900X</strong><span class="kpi-sub">12-core processor<br>Effective clock <b id="cpuClockHero">—</b></span></div>
     </article>
     <article class="kpi-card gpu-kpi">
       <div class="kpi-gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="44"/><circle class="gauge-arc" id="gpuArc" cx="50" cy="50" r="44"/></svg><div class="kpi-value" id="gpuUsage">—%</div></div>
-      <div class="kpi-copy"><span class="kpi-label">Graphics load</span><strong class="kpi-name">Radeon RX 6700 XT</strong><span class="kpi-sub">Edge <b id="gpuTempHero">—</b><br>Hotspot <b id="gpuHotHero">—</b></span></div>
+      <div class="kpi-copy"><span class="kpi-label">Graphics load</span><strong class="kpi-name">Radeon RX 6700 XT</strong><span class="kpi-sub">12 GB GDDR6<br>Dedicated graphics processor</span></div>
     </article>
     <article class="kpi-card power-kpi">
       <div class="kpi-copy"><span class="kpi-label">Overall power</span><strong class="kpi-big" id="totalPower">— W</strong><span class="kpi-sub" id="totalPowerDetail">CPU package + GPU board power</span></div>
@@ -458,12 +458,12 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
         <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="3"/><rect x="12" y="12" width="8" height="8" rx="1"/><path d="M12 3v5m4-5v5m4-5v5M12 24v5m4-5v5m4-5v5M3 12h5m-5 4h5m-5 4h5m16-8h5m-5 4h5m-5 4h5"/></svg></span><h2>CPU · Ryzen 9 5900X</h2><span class="small">12C / 24T</span></div>
         <div class="panel-body">
           <div class="metrics">
-            <div class="metric"><div class="label">Temperature</div><div class="value" id="cpuTemp">—</div><div class="hint">Tctl / Tdie</div></div>
+            
             
             <div class="metric"><div class="label">Effective clock</div><div class="value" id="cpuClock">—</div><div class="hint">Average</div></div>
             <div class="metric"><div class="label">Core voltage</div><div class="value" id="cpuVolt">—</div><div class="hint">SVI2 TFN</div></div>
             <div class="metric"><div class="label">CPU load</div><div class="value" id="cpuLoadCard">—</div><div class="hint">Total CPU usage</div></div>
-            <div class="metric"><div class="label">Die average</div><div class="value" id="cpuDie">—</div><div class="hint">Thermal sensor</div></div>
+            
           </div>
           <canvas id="cpuSpark" class="spark" aria-label="CPU load history"></canvas>
           <div class="sensor-list" id="cpuSensorList"><div class="empty">Waiting for CPU sensors…</div></div>
@@ -484,12 +484,12 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
         <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="22" height="16" rx="3"/><circle cx="12" cy="16" r="4"/><circle cx="12" cy="16" r="1"/><path d="M25 12h4v8h-4M7 24v3m12-3v3"/></svg></span><h2>GPU · Radeon RX 6700 XT</h2><span class="small">12 GB GDDR6</span></div>
         <div class="panel-body">
           <div class="metrics">
-            <div class="metric"><div class="label">Temperature</div><div class="value" id="gpuTemp">—</div><div class="hint">Edge</div></div>
-            <div class="metric"><div class="label">Hotspot</div><div class="value" id="gpuHot">—</div><div class="hint">Junction</div></div>
+            
+            
             undefined
             <div class="metric"><div class="label">GPU load</div><div class="value" id="gpuLoadCard">—</div><div class="hint">Utilization</div></div>
             <div class="metric"><div class="label">Core clock</div><div class="value" id="gpuClock">—</div><div class="hint">GPU clock</div></div>
-            <div class="metric"><div class="label">Memory temp</div><div class="value" id="gpuMemoryTemp">—</div><div class="hint">Junction</div></div>
+            
           </div>
           <canvas id="gpuSpark" class="spark" aria-label="GPU load history"></canvas>
           <div class="sensor-list" id="gpuSensorList"><div class="empty">Waiting for GPU sensors…</div></div>
@@ -535,11 +535,7 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
       <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><rect x="11" y="11" width="10" height="10" rx="1"/><path d="M2 10h3m-3 6h3m-3 6h3m24-12h-3m3 6h-3m3 6h-3M10 2v3m6-3v3m6-3v3m-12 24v-3m6 3v-3m6 3v-3"/></svg></span><h2>Motherboard</h2><span class="small">X570 / AM4</span></div>
       <div class="panel-body">
         <div class="board-summary"><strong>ASUS ROG CROSSHAIR VIII DARK HERO</strong><span>AMD X570 CHIPSET · AM4 PLATFORM</span></div>
-        <div class="memory-extra">
-          <div class="metric"><div class="label">Board temp</div><div class="value" id="boardTemp">—</div><div class="hint">Motherboard</div></div>
-          <div class="metric"><div class="label">VRM temp</div><div class="value" id="boardVrm">—</div><div class="hint">Power delivery</div></div>
-          <div class="metric"><div class="label">Chipset</div><div class="value" id="boardChipset">—</div><div class="hint">PCH / X570</div></div>
-        </div>
+        
         <div class="sensor-list" id="boardSensorList"><div class="empty">Waiting for motherboard sensors…</div></div>
       </div>
     </article>
@@ -793,7 +789,7 @@ function render(data){
  txt("frameTime",display(m.frameTime,"ms"));txt("gpuBusy",display(m.gpuBusy,"ms"));txt("cpuBusy",display(m.cpuBusy,"ms"));
 
  const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|voltage|usage|tdie|tctl|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)&&!/power|ppt/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
- const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|clock|usage|load|memory|fan|voltage|current|thermal|pcie|computing|video decode/i.test(r.path)&&!/power|tgp|asic/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
+ const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/clock|usage|load|memory|fan|voltage|current|pcie|computing|video decode/i.test(r.path)&&!/power|tgp|asic|temperature|hot spot|hotspot/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  list("cpuSensorList",cr,18);list("gpuSensorList",gr,20);
 
  const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;
@@ -813,7 +809,7 @@ function render(data){
  txt("vramUsed",vramGB===null?"— / 12 GB":f(vramGB)+" / 12 GB");
  txt("vramPercent",vramGB===null?"Waiting for VRAM sensor":f(vramGB/12*100,0)+" % allocated");
  $("vramBar").style.width=(vramGB===null?0:Math.max(0,Math.min(100,vramGB/12*100)))+"%";
- list("vramSensorList",[m.vd,m.vdyn,m.vu,m.gmt,m.gmemClock].filter(Boolean),8);
+ list("vramSensorList",[m.vd,m.vdyn,m.vu,m.gmemClock].filter(Boolean),8);
 
  const br=rows.filter(r=>/nuvoton|asus rog|dark hero|motherboard|mainboard|chipset|\bvrm\b|mos|pch|super io|\bec\b/i.test(r.sensor+" "+r.path+" "+r.name)&&/temperature|voltage|fan|rpm|power|clock|usage|current/i.test(r.sensor+" "+r.path+" "+r.name)).sort((a,b)=>a.path.localeCompare(b.path));
  const boardTemps=br.filter(r=>r.type===1||/°c|celsius/i.test(r.unit));
