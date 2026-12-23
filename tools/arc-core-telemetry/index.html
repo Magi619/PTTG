@@ -370,6 +370,32 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+/* Requested cleanup: no reactor tile, one combined power KPI, one-line hot-temperature strip */
+.hardware-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.hot-temps-panel{--accent:var(--rose);margin:0 0 18px}
+.hot-temps-panel[hidden]{display:none!important}
+.hot-temps-panel .panel-head{padding:11px 15px}
+.hot-temperature-strip{display:flex;flex-wrap:nowrap;align-items:stretch;gap:9px;overflow-x:auto;overflow-y:hidden;padding:1px 1px 7px;scrollbar-width:thin;scrollbar-color:rgba(137,171,220,.45) transparent;overscroll-behavior-x:contain}
+.hot-temperature-chip{flex:0 0 auto;min-width:190px;max-width:255px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(165,191,230,.17);border-radius:11px;background:rgba(7,17,32,.52)}
+.hot-temperature-chip .source{font:800 8px var(--mono);letter-spacing:.08em;padding:5px 7px;border-radius:6px;background:rgba(104,168,255,.14);color:#9fc7ff}
+.hot-temperature-chip.gpu .source{background:rgba(180,154,255,.15);color:#c7b7ff}
+.hot-temperature-chip.board .source{background:rgba(255,189,115,.15);color:#ffcf93}
+.hot-temperature-chip.storage .source{background:rgba(91,214,174,.14);color:#8be9c7}
+.hot-temperature-chip .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 10px var(--mono);color:#dce8f8}
+.hot-temperature-chip .value{font:800 15px var(--mono);color:#ffcf93;white-space:nowrap}
+.hot-temperature-chip.warm .value{color:#ffd08a}
+.hot-temperature-chip.critical .value{color:#ff8da3}
+#cpuPanel .metrics,#gpuPanel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1050px){
+ .hardware-grid{grid-template-columns:1fr}
+ #cpuPanel .metrics,#gpuPanel .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ #cpuPanel .metrics,#gpuPanel .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hot-temperature-chip{min-width:175px}
+}
+
 </style>
 </head>
 <body>
@@ -390,12 +416,10 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
     </div>
   </header>
 
-  <nav class="tab-bar" aria-label="Telemetry views"><button class="tab-button active" type="button" data-tab="dashboardTab">◈ MAIN DASHBOARD</button><button class="tab-button" type="button" data-tab="temperatureTab">♨ ALL TEMPERATURES <span id="temperatureTabCount">WAITING</span></button></nav>
-  <div class="tab-page active" id="dashboardTab">
   <section class="section-head" id="overview">
     <div><div class="section-kicker">SYSTEM OVERVIEW</div><h1>Hardware at a glance</h1><p>Live readings from HWiNFO · refreshed every 2 seconds</p></div>
     <nav class="nav-links" aria-label="Dashboard sections">
-      <a href="#hardware">Hardware</a><a href="#subsystems">Subsystems</a><a href="#fpsPanel">Performance</a><a href="#details">Sensors</a>
+      <a href="#hardware">Hardware</a><a href="#subsystems">Subsystems</a><a href="#fpsPanel">Performance</a><a href="#hotTempsPanel">Hot temperatures</a>
     </nav>
   </section>
 
@@ -409,11 +433,20 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
       <div class="kpi-copy"><span class="kpi-label">Graphics load</span><strong class="kpi-name">Radeon RX 6700 XT</strong><span class="kpi-sub">Edge <b id="gpuTempHero">—</b><br>Hotspot <b id="gpuHotHero">—</b></span></div>
     </article>
     <article class="kpi-card power-kpi">
-      <div class="kpi-copy"><span class="kpi-label">Combined component draw</span><strong class="kpi-big" id="totalPower">— W</strong><span class="kpi-sub" id="totalPowerDetail">CPU package + GPU board power</span></div>
+      <div class="kpi-copy"><span class="kpi-label">Overall power</span><strong class="kpi-big" id="totalPower">— W</strong><span class="kpi-sub" id="totalPowerDetail">CPU package + GPU board power</span></div>
     </article>
     <article class="kpi-card fps-kpi">
       <div class="kpi-copy"><span class="kpi-label">Framerate sensor</span><strong class="kpi-big" id="fpsCurrent">—</strong><span class="kpi-sub">Live sensor sample<br>PresentMon frame statistics below</span></div>
     </article>
+  </section>
+
+  <section class="panel hot-temps-panel" id="hotTempsPanel" hidden aria-live="polite">
+    <div class="panel-head">
+      <span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 19V7a4 4 0 0 1 8 0v12a7 7 0 1 1-8 0z"/><path d="M16 10v13"/><circle cx="16" cy="24" r="3" fill="currentColor" stroke="none"/></svg></span>
+      <h2>Hot temperatures · above 60°C</h2>
+      <span class="small" id="hotTempCount">0 READINGS</span>
+    </div>
+    <div class="panel-body"><div class="hot-temperature-strip" id="hotTempStrip"></div></div>
   </section>
 
   <section class="section-head" id="hardware">
@@ -426,7 +459,7 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
         <div class="panel-body">
           <div class="metrics">
             <div class="metric"><div class="label">Temperature</div><div class="value" id="cpuTemp">—</div><div class="hint">Tctl / Tdie</div></div>
-            <div class="metric"><div class="label">Package power</div><div class="value" id="cpuPowerCard">—</div><div class="hint">CPU package</div></div>
+            
             <div class="metric"><div class="label">Effective clock</div><div class="value" id="cpuClock">—</div><div class="hint">Average</div></div>
             <div class="metric"><div class="label">Core voltage</div><div class="value" id="cpuVolt">—</div><div class="hint">SVI2 TFN</div></div>
             <div class="metric"><div class="label">CPU load</div><div class="value" id="cpuLoadCard">—</div><div class="hint">Total CPU usage</div></div>
@@ -446,22 +479,6 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
       </article>
     </div>
 
-    <div class="hardware-column reactor-column">
-      <article class="panel reactor-panel">
-        <div class="reactor-label">THE-DARK-HERO // SYSTEM CORE</div>
-        <img class="reactor-art" src="assets/arc-reactor-heart.svg" alt="Vector arc reactor — Proof that Tony Stark has a heart">
-        <div class="reactor-caption">PROOF THAT TONY STARK HAS A HEART</div>
-        <div class="reactor-sub">ASUS ROG CROSSHAIR VIII DARK HERO · X570</div>
-      </article>
-      <article class="panel" id="powerPanel">
-        <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 3 7 18h8l-1 11 11-16h-8z"/></svg></span><h2>Component power</h2><span class="small">CPU + GPU</span></div>
-        <div class="panel-body">
-          <div class="power-total"><strong id="powerTotalMini">— W</strong><span>CPU package + GPU board · not wall power</span></div>
-          <div class="power-split"><div class="quick-stat"><span>CPU</span><strong id="cpuPower">—</strong></div><div class="quick-stat"><span>GPU</span><strong id="gpuPower">—</strong></div></div>
-        </div>
-      </article>
-    </div>
-
     <div class="hardware-column">
       <article class="panel" id="gpuPanel">
         <div class="panel-head"><span class="panel-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="22" height="16" rx="3"/><circle cx="12" cy="16" r="4"/><circle cx="12" cy="16" r="1"/><path d="M25 12h4v8h-4M7 24v3m12-3v3"/></svg></span><h2>GPU · Radeon RX 6700 XT</h2><span class="small">12 GB GDDR6</span></div>
@@ -469,7 +486,7 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
           <div class="metrics">
             <div class="metric"><div class="label">Temperature</div><div class="value" id="gpuTemp">—</div><div class="hint">Edge</div></div>
             <div class="metric"><div class="label">Hotspot</div><div class="value" id="gpuHot">—</div><div class="hint">Junction</div></div>
-            <div class="metric"><div class="label">Board power</div><div class="value" id="gpuPowerCard">—</div><div class="hint">TGP</div></div>
+            undefined
             <div class="metric"><div class="label">GPU load</div><div class="value" id="gpuLoadCard">—</div><div class="hint">Utilization</div></div>
             <div class="metric"><div class="label">Core clock</div><div class="value" id="gpuClock">—</div><div class="hint">GPU clock</div></div>
             <div class="metric"><div class="label">Memory temp</div><div class="value" id="gpuMemoryTemp">—</div><div class="hint">Junction</div></div>
@@ -568,8 +585,6 @@ tbody tr:hover{background:rgba(104,168,255,.08)}
   </article>
 
 
-  </div>
-  <section class="tab-page" id="temperatureTab"><section class="section-head"><div><div class="section-kicker">COMPLETE THERMAL INVENTORY</div><h1>All temperature sensors</h1><p>All unique temperature readings exposed by HWiNFO, grouped by component.</p></div><div class="temperature-summary"><strong id="temperatureCount">WAITING</strong><span>UNIQUE TEMPERATURE READINGS</span></div></section><div class="temperature-groups" id="temperatureGroups"><article class="panel"><div class="panel-body empty">Waiting for HWiNFO temperature readings…</div></article></div></section>
   <div class="banner" id="errorBanner" role="status"></div>
   <footer class="footer"><span>ARC CORE TELEMETRY · MAKSOFT HARDWARE TOOL</span><span>LOCAL HWiNFO REST API · READ-ONLY SENSOR DISPLAY</span></footer>
 </div>
@@ -728,6 +743,7 @@ function metrics(){
   frameTime:pickName(/^frame time presented \(avg\)$/i),
   gpuBusy:pickName(/^gpu busy \(avg\)$/i),
   cpuBusy:pickName(/^cpu busy \(avg\)$/i),
+  systemPower:rows.find(r=>r.value!==null&&/(system power|psu.*power|power supply.*power|wall power|ac input power)/i.test(r.sensor+" "+r.path+" "+r.name)&&!/cpu|gpu|core|soc|memory/i.test(r.sensor+" "+r.path+" "+r.name))||null,
   rl:pick([/physical memory load/,/system memory load/,/memory load/,/memory utilization/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
   ru:pick([/physical memory used/,/physical memory usage/,/used physical memory/,/system memory used/,/memory used/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
   rf:pick([/physical memory available/,/physical memory free/,/available physical memory/,/system memory available/,/memory available/],{exclude:/gpu|vram|video|virtual|dedicated/i}),
@@ -754,18 +770,17 @@ function render(data){
  txt("cpuTempHero",display(m.ct));txt("cpuClockHero",display(m.cc));
  txt("gpuTempHero",display(m.gt));txt("gpuHotHero",display(m.gh));
  txt("cpuLoadCard",display(m.cu));txt("gpuLoadCard",display(m.gu));
- txt("cpuTemp",display(m.ct));txt("cpuPowerCard",display(m.cp,"W"));txt("cpuClock",display(m.cc,"MHz"));txt("cpuVolt",display(m.cv,"V"));
+ txt("cpuTemp",display(m.ct));txt("cpuClock",display(m.cc,"MHz"));txt("cpuVolt",display(m.cv,"V"));
  txt("cpuDie",display(m.cpuDie));txt("cpuCcd1",display(m.ccd1));txt("cpuCcd2",display(m.ccd2));
  txt("cpuPpt",display(m.cpuPpt,"W"));txt("cpuTdc",display(m.cpuTdc,"A"));txt("cpuEdc",display(m.cpuEdc,"A"));
  txt("cpuPptLimit",display(m.cpuPptLimit,"%"));txt("cpuTdcLimit",display(m.cpuTdcLimit,"%"));txt("cpuEdcLimit",display(m.cpuEdcLimit,"%"));
- txt("gpuTemp",display(m.gt));txt("gpuHot",display(m.gh));txt("gpuMemoryTemp",display(m.gmt));txt("gpuPowerCard",display(m.gp,"W"));txt("gpuClock",display(m.gc,"MHz"));
+ txt("gpuTemp",display(m.gt));txt("gpuHot",display(m.gh));txt("gpuMemoryTemp",display(m.gmt));txt("gpuClock",display(m.gc,"MHz"));
  txt("gpuMemoryClock",display(m.gmemClock,"MHz"));txt("gpuD3D",display(m.gD3D));txt("gpuMemController",display(m.gMemController));
  txt("gpuFanSpeed",display(m.gFan));txt("gpuFanPwm",display(m.gFanPWM));txt("pcieSpeed",display(m.pcie,"GT/s"));
- const totalComponentPower=m.cp&&m.gp&&m.cp.value!==null&&m.gp.value!==null?m.cp.value+m.gp.value:null;
- txt("totalPower",totalComponentPower===null?"— W":f(totalComponentPower,1)+" W");
- txt("powerTotalMini",totalComponentPower===null?"— W":f(totalComponentPower,1)+" W");
- txt("totalPowerDetail",totalComponentPower===null?"Waiting for CPU and GPU power sensors":"CPU "+display(m.cp,"W")+" + GPU "+display(m.gp,"W")+" · component total only");
- txt("cpuPower",display(m.cp,"W"));txt("gpuPower",display(m.gp,"W"));
+ const cpuGpuSubtotal=m.cp&&m.gp&&m.cp.value!==null&&m.gp.value!==null?m.cp.value+m.gp.value:null;
+ const overallPower=m.systemPower&&m.systemPower.value!==null?m.systemPower.value:cpuGpuSubtotal;
+ txt("totalPower",overallPower===null?"— W":f(overallPower,1)+" W");
+ txt("totalPowerDetail",m.systemPower?"Measured whole-system / PSU power from HWiNFO":"CPU package + GPU board subtotal; this capture has no whole-PC / PSU power sensor");
  txt("netUpload",m.nu?display(m.nu,"KB/s"):"—");txt("netDownload",m.nd?display(m.nd,"KB/s"):"—");
  txt("netTotalUpload",m.nuTotal?display(m.nuTotal,"MB"):"—");txt("netTotalDownload",m.ndTotal?display(m.ndTotal,"MB"):"—");
  txt("networkStatus",m.nu||m.nd?"LIVE RATE":"CHECK NIC SENSORS");
@@ -777,8 +792,8 @@ function render(data){
  txt("fps1Low",display(m.fps1Low,"FPS"));txt("fps01Low",display(m.fps01Low,"FPS"));
  txt("frameTime",display(m.frameTime,"ms"));txt("gpuBusy",display(m.gpuBusy,"ms"));txt("cpuBusy",display(m.cpuBusy,"ms"));
 
- const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|power|voltage|usage|ppt|tdie|tctl|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
- const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|power|clock|usage|load|memory|fan|voltage|current|thermal|tdc|ppt|pcie|computing|video decode/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
+ const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|temperature|voltage|usage|tdie|tctl|tdc|edc|current|throttl|residency|bandwidth/i.test(r.path)&&!/power|ppt/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
+ const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/temperature|hot spot|hotspot|clock|usage|load|memory|fan|voltage|current|thermal|pcie|computing|video decode/i.test(r.path)&&!/power|tgp|asic/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  list("cpuSensorList",cr,18);list("gpuSensorList",gr,20);
 
  const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;
@@ -814,27 +829,23 @@ function render(data){
  txt("fanCount",fans.length+" FANS");
  $("fanGrid").innerHTML=fans.length?fans.slice(0,8).map(r=>'<div class="fan"><div class="name" title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+" · "+esc(r.sensor)+'</div><div class="rpm">'+f(r.value,0)+' <small>RPM</small></div></div>').join(""):'<div class="empty">No fan RPM readings exposed by HWiNFO.</div>';
 
- const rawTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit)));
- const uniqueTemps=new Map();
- for(const r of rawTemps){
-  const clean=String(r.name||r.path||"Temperature").replace(/\.\d+$/,"").trim(),key=clean.toLowerCase();
-  if(!uniqueTemps.has(key))uniqueTemps.set(key,{...r,displayName:clean});
- }
- const tempItems=[...uniqueTemps.values()];
- const specs=[
-  ["CPU · PACKAGE & CCD",r=>/cpu|ryzen|processor/i.test(r.sensor+" "+r.path+" "+r.name)&&!/core\s*\d+|l3 cache/i.test(r.name+" "+r.path)],
-  ["CPU · INDIVIDUAL CORES & CACHE",r=>/core\s*\d+|l3 cache|core temperatures/i.test(r.name+" "+r.path)],
-  ["CPU · I/O & INTERNAL",r=>/iod|tsi0|cpu i\/o/i.test(r.name+" "+r.path)],
-  ["MOTHERBOARD · CHIPSET & VRM",r=>/motherboard|chipset|vrm|pch|temp9|tsi1/i.test(r.sensor+" "+r.path+" "+r.name)],
-  ["GPU · CORE & HOTSPOT",r=>/gpu|radeon|graphics/i.test(r.sensor+" "+r.path+" "+r.name)&&!/memory|a0|a1|b0|b1|c0|c1|d0|d1|e0|e1|f0|f1/i.test(r.name+" "+r.path)],
-  ["GPU · MEMORY & VRAM",r=>/gpu|radeon|graphics/i.test(r.sensor+" "+r.path+" "+r.name)&&/memory|a0|a1|b0|b1|c0|c1|d0|d1|e0|e1|f0|f1/i.test(r.name+" "+r.path)]
- ];
- const assigned=new Set();
- const cards=items=>items.map(r=>'<div class="temperature-card"><span>'+esc(r.displayName)+'</span><strong>'+esc(display(r))+'</strong><small>'+esc(r.sensor+(r.path?' / '+r.path:''))+'</small></div>').join("");
- const html=specs.map(([title,test])=>{const items=tempItems.filter(r=>!assigned.has(r)&&test(r));items.forEach(r=>assigned.add(r));return items.length?'<article class="panel temperature-group"><div class="panel-head"><span class="panel-icon">♨</span><h2>'+esc(title)+'</h2><span class="small">'+items.length+' READINGS</span></div><div class="panel-body"><div class="temperature-grid">'+cards(items)+'</div></div></article>':""}).join("");
- const rest=tempItems.filter(r=>!assigned.has(r));
- $("temperatureGroups").innerHTML=html+(rest.length?'<article class="panel temperature-group"><div class="panel-head"><span class="panel-icon">♨</span><h2>OTHER TEMPERATURE READINGS</h2><span class="small">'+rest.length+' READINGS</span></div><div class="panel-body"><div class="temperature-grid">'+cards(rest)+'</div></div></article>':"")||'<article class="panel"><div class="panel-body empty">No temperature readings exposed by HWiNFO.</div></article>';
- txt("temperatureCount",String(tempItems.length));txt("temperatureTabCount",tempItems.length+" SENSORS");
+ const seenHot=new Set();
+ const hotTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&r.value>60)
+  .filter(r=>{const key=r.sensor+"|"+r.path+"|"+r.name;if(seenHot.has(key))return false;seenHot.add(key);return true;})
+  .sort((a,b)=>b.value-a.value);
+ const strip=$("hotTempStrip"),scrollPos=strip.scrollLeft;
+ const hotHtml=hotTemps.map(r=>{
+  const context=(r.sensor+" "+r.path+" "+r.name).toLowerCase();
+  const group=/cpu|ryzen|processor/.test(context)?"cpu":/gpu|radeon|graphics|rx 6700/.test(context)?"gpu":/nvme|ssd|storage|drive/.test(context)?"storage":/motherboard|dark hero|nuvoton|chipset|pch|vrm/.test(context)?"board":"system";
+  const source=group==="cpu"?"CPU":group==="gpu"?"GPU":group==="board"?"BOARD":group==="storage"?"SSD":"SYSTEM";
+  const name=r.name||r.path||"Temperature";
+  const severity=r.value>=85?"critical":r.value>=75?"warm":"";
+  return '<div class="hot-temperature-chip '+group+' '+severity+'" title="'+esc(r.sensor+" / "+r.path+" / "+name)+'"><span class="source">'+source+'</span><span class="name">'+esc(name)+'</span><strong class="value">'+f(r.value,1)+'°C</strong></div>';
+ }).join("");
+ strip.innerHTML=hotHtml;
+ strip.scrollLeft=scrollPos;
+ $("hotTempsPanel").hidden=hotTemps.length===0;
+ txt("hotTempCount",hotTemps.length+" READINGS");
  const nr=rows.filter(r=>/^current (dl|up) rate$|^total (dl|up)$/i.test(r.name));
  list("networkSensorList",nr,12);
  txt("sensorCount",String(rows.length));txt("readingCount",rows.length+" READINGS");txt("lastUpdate",new Date().toLocaleTimeString());
@@ -856,7 +867,7 @@ function closeSettings(){$("settingsModal").classList.remove("open")}
 $("settingsBtn").addEventListener("click",openSettings);$("closeSettings").addEventListener("click",closeSettings);$("cancelSettings").addEventListener("click",closeSettings);$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))closeSettings()});
 $("saveSettings").addEventListener("click",()=>{autoDetect=$("autoDetect").checked;lanHost=cleanHost($("lanHost").value);if(!lanHost){error("Enter the gaming PC LAN IP or hostname.",true);return}pollMs=Number($("pollMs").value)||2000;const manual=$("baseUrl").value.trim().replace(/\/$/,"");if(!autoDetect&&!/^https?:\/\//i.test(manual)){error("Enter a full http:// or https:// HWiNFO URL.",true);return}if(!autoDetect)baseUrl=manual;put("arc_hwi_auto",autoDetect?"1":"0");put("arc_hwi_lan_host",lanHost);put("arc_hwi_poll",String(pollMs));if(!autoDetect)put("arc_hwi_base",baseUrl);closeSettings();connect()});
 $("openApiBtn").addEventListener("click",()=>{let target;if(autoDetect){const h=lanHost||"127.0.0.1",s=location.protocol==="https:"?"https://":"http://";target=s+h+":8080"}else target=$("baseUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(target)){error("Set a valid API base URL first.",true);return}window.open(target+"/api/ping","_blank","noopener")});
-$("refreshBtn").addEventListener("click",()=>autoDetect?connect():poll());document.querySelectorAll(".tab-button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab-button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".tab-page").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));}));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});window.addEventListener("resize",()=>{spark("cpuSpark",history.cpu,"#68a8ff");spark("gpuSpark",history.gpu,"#b49aff");spark("fpsSpark",history.fps,"#65d7f2")});
+$("refreshBtn").addEventListener("click",()=>autoDetect?connect():poll());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});window.addEventListener("resize",()=>{spark("cpuSpark",history.cpu,"#68a8ff");spark("gpuSpark",history.gpu,"#b49aff");spark("fpsSpark",history.fps,"#65d7f2")});
 txt("hostName",location.hostname&&location.hostname!=="magi619.github.io"?location.hostname.toUpperCase():"THE-DARK-HERO");txt("baseUrl",baseUrl);$("baseUrl").value=baseUrl;$("lanHost").value=lanHost;$("autoDetect").checked=autoDetect;$("pollMs").value=String(pollMs);
 connect();
 })();
