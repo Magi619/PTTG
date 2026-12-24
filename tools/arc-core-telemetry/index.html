@@ -41,7 +41,12 @@ svg{display:block}
 
 .banner{display:none;align-items:center;justify-content:space-between;gap:14px;margin-bottom:var(--gap);padding:12px 14px;border:1px solid #ff547066;border-radius:10px;background:#3a1a24;color:#ffd0d8}
 .banner.show{display:flex}.banner p{max-width:110ch}
-.banner.info{border-color:#ffc45766;background:#35290f;color:#ffe6b3}.banner.info .action{display:none}
+.banner.info{border-color:#ffc45766;background:#35290f;color:#ffe6b3}.banner.info .banner-actions{display:none}
+.banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.switch{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--well)}
+.switch button{padding:5px 12px;border:0;border-radius:7px;background:none;color:var(--muted);font-weight:650;white-space:nowrap}
+.switch button:hover{color:var(--text)}
+.switch button[aria-pressed="true"]{background:var(--cpu);color:#08131f}
 .action{padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:650;white-space:nowrap}
 .action.primary{background:var(--cpu);border-color:var(--cpu);color:#08131f}
 .action.primary:hover{background:#79c5ff}
@@ -187,8 +192,6 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .field label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
 .field input:not([type=checkbox]),.field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--well)}
 .help{margin-top:5px;color:var(--dim);font-size:11.5px}
-.auto-toggle{display:flex!important;align-items:center;gap:8px;margin:0!important;color:var(--text)!important;cursor:pointer}
-.auto-toggle input{width:16px;height:16px;accent-color:var(--cpu)}
 .note{margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--well);color:var(--muted);font-size:12px}
 .modal-error{display:none;margin-top:12px;color:#ffd0d8;font-size:12px}.modal-error.show{display:block}
 .modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -197,7 +200,7 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 @media(max-width:1300px){.row-live{grid-template-columns:repeat(2,minmax(0,1fr))}.row-platform{grid-template-columns:repeat(2,minmax(0,1fr))}.row-platform>:first-child{grid-column:1/-1}.fan-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
 @media(max-width:1180px){.board{grid-template-columns:minmax(0,1fr)}.main-col{display:contents}.row-chips{order:1}.rail{order:2;position:static;max-height:none}.row-live{order:3}.row-platform{order:4}.hot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 22px}}
 @media(max-width:900px){.row-chips{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.shell{width:calc(100% - 20px)}.topmeta{width:100%;margin-left:0;gap:8px 12px}.topmeta .extra{display:none}.topmeta .iconbtn:first-of-type{margin-left:auto}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live,.row-platform{grid-template-columns:minmax(0,1fr)}.panel{padding:12px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:4px}.banner.show{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){.shell{width:calc(100% - 20px)}.topmeta{width:100%;margin-left:0;gap:8px 12px}.topmeta .extra{display:none}.topmeta .switch button{padding:5px 9px}.topmeta .iconbtn:first-of-type{margin-left:auto}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live,.row-platform{grid-template-columns:minmax(0,1fr)}.panel{padding:12px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:4px}.banner.show{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.rotor g{animation:none!important}}
 </style>
 </head>
@@ -210,16 +213,18 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
   </div>
   <a class="home-link" href="../../index.html">Back to Maksoft tools</a>
   <div class="topmeta">
+    <div class="switch" id="modeSwitch" role="group" aria-label="Connection method"><button type="button" data-mode="local" aria-pressed="false">This PC</button><button type="button" data-mode="lan" aria-pressed="false">LAN</button></div>
     <span class="status busy" id="connectionStatus"><i class="dot"></i><span id="statusText">Connecting</span></span>
+    <span class="extra">Address <b id="activeHost">—</b></span>
     <span class="extra"><b id="sensorCount">—</b> readings</span>
     <span class="extra">Every <b id="refreshRate">—</b></span>
-    <span>Updated <b id="lastUpdate">—</b></span>
+    <span class="extra">Updated <b id="lastUpdate">—</b></span>
     <button class="iconbtn" id="refreshBtn" title="Refresh sensors" aria-label="Refresh sensors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
     <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
 </header>
 
-<div class="banner" id="errorBanner" role="status"><p id="errorText"></p><button class="action" id="bannerSettings">Open settings</button></div>
+<div class="banner" id="errorBanner" role="status"><p id="errorText"></p><div class="banner-actions"><button class="action" id="bannerTest">Test address</button><button class="action" id="bannerSettings">Open settings</button></div></div>
 <nav class="jump" aria-label="Jump to section"><a href="#cpuCard">Processor</a><a href="#gpuCard">Graphics</a><a href="#hotTempsPanel">Hot temperatures</a><a href="#ramCard">Memory</a><a href="#coolingCard">Cooling</a></nav>
 
 <main class="board">
@@ -327,9 +332,9 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal">
 <div class="modal-head"><h3 id="settingsTitle">Dashboard settings</h3><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div>
 <div class="modal-body"><h4>HWiNFO connection</h4>
-<div class="field"><label class="auto-toggle"><input id="autoDetect" type="checkbox" checked><span>Find the HWiNFO server automatically</span></label><div class="help">This HTTPS dashboard needs HWiNFO REST API HTTPS enabled and its certificate trusted in this browser.</div></div>
+<div class="field"><label id="modeLabel">Connection method</label><div class="switch" id="modeDraft" role="group" aria-labelledby="modeLabel"><button type="button" data-mode="local" aria-pressed="false">This PC</button><button type="button" data-mode="lan" aria-pressed="false">LAN</button></div><div class="help" id="modeHelp"></div></div>
 <div class="field"><label for="lanHost">Gaming PC LAN IP or hostname</label><input id="lanHost" type="text" inputmode="url" spellcheck="false" value="192.168.0.152"></div>
-<div class="field"><label for="baseUrl">Manual HWiNFO API URL</label><input id="baseUrl" type="url" spellcheck="false" placeholder="https://192.168.0.152:8080"></div>
+<div class="field"><label for="apiPort">HWiNFO port</label><input id="apiPort" type="number" min="1" max="65535" value="8080"></div>
 <div class="field"><label for="pollMs">Refresh interval</label><select id="pollMs"><option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000" selected>2 seconds</option><option value="3000">3 seconds</option><option value="5000">5 seconds</option></select></div>
 <h4 class="later">Whole-PC power meter</h4>
 <p class="note">For actual whole-PC watts, plug the PC into a power meter that reports live watts to Home Assistant. CPU and GPU power are not added together as a stand-in. Keep the PC as the only load on that outlet.</p>
@@ -346,8 +351,10 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 const $=id=>document.getElementById(id),get=(key)=>{try{return localStorage.getItem(key)}catch(e){return null}},put=(key,value)=>{try{localStorage.setItem(key,value)}catch(e){}};
 const pageHost=location.protocol!=="file:"?location.hostname:"";
 const savedLan=get("arc_hwi_lan_host")||"192.168.0.152";
-const schemeDefault=location.protocol==="https:"?"https://":"http://";
-let lanHost=savedLan,autoDetect=get("arc_hwi_auto")!=="0",baseUrl=get("arc_hwi_base")||schemeDefault+lanHost+":8080",pollMs=Number(get("arc_hwi_poll"))||2000;
+// carry over a manual URL saved by the earlier version
+const earlier=(()=>{if(get("arc_hwi_mode")||get("arc_hwi_auto")!=="0")return null;try{const u=new URL(get("arc_hwi_base")),here=loopback(u.hostname);return{mode:here?"local":"lan",host:here?"":u.hostname,port:Number(u.port)||8080}}catch(e){return null}})();
+let connMode=get("arc_hwi_mode")||(earlier&&earlier.mode)||"lan",draftMode=connMode,lanHost=(earlier&&earlier.host)||savedLan,apiPort=Number(get("arc_hwi_port"))||(earlier&&earlier.port)||8080;
+let baseUrl="",connectRun=0,pollMs=Number(get("arc_hwi_poll"))||2000;
 let haPowerUrl=get("arc_power_ha_url")||"",haPowerEntity=get("arc_power_ha_entity")||"",haPowerToken="";
 try{haPowerToken=sessionStorage.getItem("arc_power_ha_token")||""}catch(e){}
 let haPowerInFlight=false,pollTimer=null,inFlight=false,paused=false,rows=[],unitMap=new Map(),sampleCount=0,fpsMin=null,fpsMax=null,fpsSum=0,fpsN=0;
@@ -363,25 +370,39 @@ function cleanHost(v){return String(v||"").trim().replace(/^https?:\/\//i,"").sp
 function loopback(h){return !h||h==="localhost"||h==="127.0.0.1"||h==="::1"}
 function privateHost(h){return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)||h.endsWith(".local")||loopback(h)}
 function candidates(){
- const hosts=[],add=h=>{h=cleanHost(h);if(h&&!hosts.includes(h))hosts.push(h)};
- if(pageHost&&privateHost(pageHost))add(pageHost);
- add(lanHost);
- if(pageHost&&!/github\.io$/i.test(pageHost))add(pageHost);
- add("127.0.0.1");add("localhost");
- try{const old=new URL(baseUrl).hostname;if(!loopback(old))add(old)}catch(e){}
- const schemes=location.protocol==="https:"?["https:"]:["http:","https:"];
- return hosts.flatMap(h=>schemes.map(s=>s+"//"+(h.includes(":")?"["+h+"]":h)+":8080"));
+ const secure=location.protocol==="https:",list=[],lanSchemes=secure?["https:","http:"]:["http:","https:"];
+ const add=(h,schemes)=>{h=cleanHost(h)||(h==="::1"?h:"");if(!h)return;for(const s of schemes){const u=s+"//"+(h.includes(":")?"["+h+"]":h)+":"+apiPort;if(!list.includes(u))list.push(u)}};
+ if(connMode==="local"){add("127.0.0.1",["http:","https:"]);add("localhost",["http:","https:"]);add(lanHost,lanSchemes)}
+ else{add(lanHost,lanSchemes);if(pageHost&&privateHost(pageHost)&&!loopback(pageHost))add(pageHost,lanSchemes)}
+ return list;
 }
 function url(path,origin){return (origin||baseUrl).replace(/\/$/,"")+path}
 async function jsonAt(origin,path,timeout){
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout||4500);
  try{const r=await fetch(url(path,origin),{cache:"no-store",mode:"cors",credentials:"omit",signal:ctl.signal});const body=await r.text();if(!r.ok){let msg=body;try{msg=JSON.parse(body).error||body}catch(e){}throw new Error("HTTP "+r.status+(msg?": "+msg:""))}try{return JSON.parse(body)}catch(e){throw new Error("HWiNFO returned invalid JSON from "+path)}}finally{clearTimeout(timer)}
 }
-async function pingAt(origin){const p=await jsonAt(origin,"/api/ping",1800);if(p.pong!==true)throw new Error("Unexpected HWiNFO ping response");return p}
-async function autoConnect(){
- const list=candidates(),failed=[];setStatus("busy","Finding your PC");
- for(const candidate of list){try{await pingAt(candidate);baseUrl=candidate;put("arc_hwi_base",baseUrl);$("baseUrl").value=baseUrl;return candidate}catch(e){failed.push(candidate)}}
- throw new Error("No HWiNFO server responded. Tried: "+failed.join(", ")+". For this HTTPS Maksoft page, enable HTTPS in HWiNFO, bind the REST API to "+lanHost+", and trust its certificate on this device.");
+async function pingAt(origin,timeout){const p=await jsonAt(origin,"/api/ping",timeout||1800);if(p.pong!==true)throw new Error("Unexpected HWiNFO ping response");return p}
+// Chrome and Edge ask before a website may reach devices on your network
+async function networkPermission(origin){
+ const host=new URL(origin).hostname;
+ for(const name of [loopback(host)?"loopback-network":"local-network","local-network-access"]){try{return(await navigator.permissions.query({name})).state}catch(e){}}
+ return "";
+}
+function connectionHelp(blocked,failed){
+ if(blocked)return "This browser is blocking local network access for this site. Click the icon left of the address bar, open the site settings, allow Local network access, then reload.";
+ const cert=" If HTTPS is ticked, use Test address and accept the certificate. Tried: "+failed.join(", ")+".";
+ if(connMode==="local")return "Couldn't reach HWiNFO on this PC. In HWiNFO, open Remote Center, set the IP address to 127.0.0.1 or "+lanHost+", and click Start."+cert;
+ return "Couldn't reach HWiNFO at "+lanHost+":"+apiPort+". Check that Remote Center shows Running on that address and that Windows Firewall allows it."+cert;
+}
+async function findServer(run){
+ const failed=[];let blocked=false;
+ for(const candidate of candidates()){
+  const state=await networkPermission(candidate);if(run!==connectRun)return null;
+  // leave time to answer the browser's permission prompt
+  try{await pingAt(candidate,state==="prompt"?20000:1800);return candidate}
+  catch(e){failed.push(candidate);if(await networkPermission(candidate)==="denied")blocked=true;if(run!==connectRun)return null}
+ }
+ throw new Error(connectionHelp(blocked,failed));
 }
 function isObj(v){return !!v&&typeof v==="object"&&!Array.isArray(v)}
 function fallbackUnit(type){return ({1:"°C",2:"V",3:"RPM",4:"A",5:"W",6:"MHz",7:"%",8:""})[type]||""}
@@ -611,18 +632,23 @@ function render(data){
  txt("temperatureReadingCount",tempCount+" temperature readings");txt("sensorCount",String(rows.length));txt("lastUpdate",new Date().toLocaleTimeString());
  addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);drawHistory();
 }
-async function connect(){
- if(pollTimer)clearInterval(pollTimer);setStatus("busy",autoDetect?"Finding your PC":"Connecting");clearError();
+async function connect(retry){
+ const run=++connectRun;clearTimeout(pollTimer);clearInterval(pollTimer);setStatus("busy","Connecting");txt("activeHost","—");if(retry!==true)clearError();
  try{
-  if(autoDetect)await autoConnect();else await pingAt(baseUrl);
+  const found=await findServer(run);if(run!==connectRun)return;baseUrl=found;
   try{const sdb=await jsonAt(baseUrl,"/api/sensors/sdb",4000);if(sdb.Version===1)makeUnitMap(sdb)}catch(e){}
-  const data=await jsonAt(baseUrl,"/api/sensors/read",5000);render(data);await refreshHomeAssistantPower();setStatus("live","Live");
-  pollTimer=setInterval(poll, pollMs);txt("refreshRate",pollMs/1000+" s");
- }catch(e){setStatus("error","Offline");error("HWiNFO connection failed: "+e.message+" On this hosted HTTPS page, use HWiNFO HTTPS and visit the API trust link on this device. If HTTPS is disabled, use the local LAN launcher over HTTP.");pollTimer=setInterval(connect,10000)}
+  const data=await jsonAt(baseUrl,"/api/sensors/read",5000);if(run!==connectRun)return;
+  render(data);await refreshHomeAssistantPower();if(run!==connectRun)return;
+  clearError();setStatus("live","Live");txt("activeHost",new URL(baseUrl).hostname);
+  pollTimer=setInterval(poll,pollMs);txt("refreshRate",pollMs/1000+" s");
+ }catch(e){if(run!==connectRun)return;setStatus("error","Offline");error(e.message);pollTimer=setTimeout(()=>connect(true),10000)}
 }
-async function poll(){if(inFlight||paused)return;inFlight=true;try{const data=await jsonAt(baseUrl,"/api/sensors/read",5000);render(data);await refreshHomeAssistantPower();setStatus("live","Live");clearError()}catch(e){setStatus("error","Read error");error("Sensor read failed: "+e.message)}finally{inFlight=false}}
+async function poll(){if(inFlight||paused)return;const run=connectRun;inFlight=true;try{const data=await jsonAt(baseUrl,"/api/sensors/read",5000);if(run!==connectRun)return;render(data);await refreshHomeAssistantPower();if(run!==connectRun)return;setStatus("live","Live");clearError()}catch(e){if(run!==connectRun)return;setStatus("error","Read error");error("Sensor read failed: "+e.message)}finally{inFlight=false}}
+function showMode(id,mode){for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode))}
+function draft(mode){draftMode=mode;showMode("modeDraft",mode);txt("modeHelp",mode==="local"?"For the browser on the gaming PC itself. Tries 127.0.0.1 first, then the LAN IP.":"For phones, tablets and other computers on the same network.")}
+function testAddress(mode,host,port){window.open((location.protocol==="https:"?"https://":"http://")+(mode==="local"?"127.0.0.1":host)+":"+port+"/api/ping","_blank","noopener")}
 function openSettings(){
- $("lanHost").value=lanHost;$("baseUrl").value=baseUrl;$("autoDetect").checked=autoDetect;$("pollMs").value=String(pollMs);
+ draft(connMode);$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
  $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;$("haPowerToken").value="";
  $("haPowerToken").placeholder=haPowerToken?"Saved for this browser tab · leave blank to keep":"Long-Lived Access Token";
  $("modalError").classList.remove("show");$("settingsModal").classList.add("open");$("closeSettings").focus();
@@ -636,24 +662,29 @@ async function testHomeAssistantPower(){
 }
 $("settingsBtn").addEventListener("click",openSettings);$("closeSettings").addEventListener("click",closeSettings);$("cancelSettings").addEventListener("click",closeSettings);$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))closeSettings()});
 $("saveSettings").addEventListener("click",()=>{
- autoDetect=$("autoDetect").checked;lanHost=cleanHost($("lanHost").value);if(!lanHost){error("Enter the gaming PC LAN IP or hostname.",true);return}
- pollMs=Number($("pollMs").value)||2000;const manual=$("baseUrl").value.trim().replace(/\/$/,"");
- if(!autoDetect&&!/^https?:\/\//i.test(manual)){error("Enter a full http:// or https:// HWiNFO URL.",true);return}if(!autoDetect)baseUrl=manual;
+ const host=cleanHost($("lanHost").value),port=Number($("apiPort").value);
+ if(!host){error("Enter the gaming PC LAN IP or hostname.",true);return}
+ if(!Number.isInteger(port)||port<1||port>65535){error("Enter a port between 1 and 65535.",true);return}
+ pollMs=Number($("pollMs").value)||2000;
  haPowerUrl=$("haPowerUrl").value.trim().replace(/\/+$/,"");haPowerEntity=$("haPowerEntity").value.trim();const typedToken=$("haPowerToken").value.trim();if(typedToken)haPowerToken=typedToken;
  if(haPowerUrl||haPowerEntity||haPowerToken){
   if(!haPowerUrl||!haPowerEntity||!haPowerToken){error("For whole-PC power, provide the HTTPS URL, power entity ID and access token.",true);return}
   try{if(new URL(haPowerUrl).protocol!=="https:"){error("Home Assistant must be reachable over HTTPS from this hosted dashboard.",true);return}}catch(e){error("Enter a valid Home Assistant HTTPS URL.",true);return}
   try{sessionStorage.setItem("arc_power_ha_token",haPowerToken)}catch(e){}
  }else{try{sessionStorage.removeItem("arc_power_ha_token")}catch(e){}}
- put("arc_hwi_auto",autoDetect?"1":"0");put("arc_hwi_lan_host",lanHost);put("arc_hwi_poll",String(pollMs));if(!autoDetect)put("arc_hwi_base",baseUrl);
+ connMode=draftMode;lanHost=host;apiPort=port;showMode("modeSwitch",connMode);
+ put("arc_hwi_mode",connMode);put("arc_hwi_lan_host",lanHost);put("arc_hwi_port",String(apiPort));put("arc_hwi_poll",String(pollMs));
  put("arc_power_ha_url",haPowerUrl);put("arc_power_ha_entity",haPowerEntity);closeSettings();connect();refreshHomeAssistantPower();
 });
 $("testHaPowerBtn").addEventListener("click",testHomeAssistantPower);
-$("openApiBtn").addEventListener("click",()=>{let target;if(autoDetect){const h=lanHost||"127.0.0.1",scheme=location.protocol==="https:"?"https://":"http://";target=scheme+h+":8080"}else target=$("baseUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(target)){error("Set a valid HWiNFO API URL first.",true);return}window.open(target+"/api/ping","_blank","noopener")});
-$("refreshBtn").addEventListener("click",()=>autoDetect?connect():poll());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
+$("openApiBtn").addEventListener("click",()=>{const host=cleanHost($("lanHost").value)||lanHost;testAddress(draftMode,host,Number($("apiPort").value)||apiPort)});
+$("bannerTest").addEventListener("click",()=>testAddress(connMode,lanHost,apiPort));
+$("modeSwitch").addEventListener("click",e=>{const mode=e.target.dataset.mode;if(!mode)return;connMode=mode;put("arc_hwi_mode",mode);showMode("modeSwitch",mode);connect()});
+$("modeDraft").addEventListener("click",e=>{if(e.target.dataset.mode)draft(e.target.dataset.mode)});
+$("refreshBtn").addEventListener("click",()=>connect());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 window.addEventListener("resize",drawHistory);$("bannerSettings").addEventListener("click",openSettings);$("setupMeter").addEventListener("click",openSettings);buildCores();
 txt("hostName",location.hostname&&location.hostname!=="magi619.github.io"?location.hostname.toUpperCase():"THE-DARK-HERO");
-$("baseUrl").value=baseUrl;$("lanHost").value=lanHost;$("autoDetect").checked=autoDetect;$("pollMs").value=String(pollMs);
+showMode("modeSwitch",connMode);draft(connMode);$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
 $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;
 if(!haPowerUrl||!haPowerEntity||!haPowerToken)showWholePower(null,"Connect a wall-side meter for actual whole-PC AC input.",false);
 connect();
