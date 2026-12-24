@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="https://magi619.github.io/PTTG/assets/maksoft-favicon.svg?v=1">
+<link rel="stylesheet" href="../../assets/maksoft-theme.css?v=2">
+<link rel="stylesheet" href="../../assets/maksoft-tool.css?v=10">
+<script src="../../assets/maksoft-theme.js?v=2"></script>
 <meta name="theme-color" content="#0f1724">
 <title>SKU Grid Viewer — Laithwaites</title>
 <style>
@@ -43,13 +47,36 @@ textarea{width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px s
 #themeToggle{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:22px;margin-left:10px}
 @media(max-width:650px){.controls>div{min-width:100%!important}.controls>div[style]{width:100%!important}}
 </style>
+
+<style id="sku-meta-style">
+.mh-meta-footer{max-width:1200px;margin:28px auto 18px;padding:16px 10px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:12px;line-height:1.8}
+.mh-meta-credit{color:var(--text);font-weight:750}
+.mh-meta-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:9px}
+.mh-meta-sep{opacity:.65}
+.mh-meta-action{appearance:none;border:0!important;background:transparent!important;color:var(--accent)!important;padding:0!important;margin:0!important;font:inherit!important;font-weight:700!important;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mh-meta-backdrop{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,23,.78)}
+.mh-meta-backdrop[hidden]{display:none!important}
+.mh-meta-dialog{width:min(100%,650px);max-height:min(82vh,760px);overflow:auto;padding:24px;border:1px solid #334155;border-radius:16px;background:#111827;color:#e5e7eb;box-shadow:0 24px 70px rgba(0,0,0,.48);font:14px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+.mh-meta-dialog:focus{outline:none}
+.mh-meta-dialog-header{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:6px}
+.mh-meta-dialog h2{margin:0;color:#f472b6;font-size:21px;line-height:1.3}
+.mh-meta-dialog h3{margin:0 0 6px;color:#e2e8f0;font-size:15px}
+.mh-meta-intro{margin:8px 0 16px;color:#cbd5e1;font-size:14px;line-height:1.65}
+.mh-meta-close{flex:0 0 auto;border:1px solid #475569!important;border-radius:9px!important;background:#1e293b!important;color:#f8fafc!important;padding:5px 10px!important;font-size:20px!important;cursor:pointer}
+.mh-meta-section{margin-top:13px;padding:15px 16px;border:1px solid #334155;border-left:3px solid #cf004f;border-radius:10px;background:#0f172a}
+.mh-meta-section ul{margin:7px 0 0;padding-left:20px;color:#cbd5e1;line-height:1.7}
+.mh-meta-section li+li{margin-top:4px}
+.mh-meta-date{margin:3px 0 9px;color:#94a3b8;font-size:12px}
+body.mh-meta-modal-open{overflow:hidden}
+@media(max-width:600px){.mh-meta-dialog{padding:18px}.mh-meta-footer{margin-top:18px}}
+</style>
 </head>
 <body>
 <div class="container">
 <header>
   <div style="display:flex;align-items:center;gap:10px">
     <h1>SKU Grid Viewer — Laithwaites</h1>
-    <button id="themeToggle" aria-label="Toggle theme">☀️</button>
+    
   </div>
   <div class="meta">
     <div id="lineCount" class="chip">Lines: 0</div>
@@ -80,6 +107,48 @@ textarea{width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px s
 </section>
 <div class="grid-wrap"><div id="grid" class="grid"></div></div>
 </div>
+
+<footer class="mh-meta-footer">
+  <div class="mh-meta-credit">Created by Mahendran Selvaraj</div>
+  <div class="mh-meta-links">
+    <button type="button" class="mh-meta-action" id="mhOpenInfo" aria-haspopup="dialog" aria-controls="mhInfoModal">Info</button>
+    <span class="mh-meta-sep" aria-hidden="true">|</span>
+    <span>Version 1.1</span>
+    <span class="mh-meta-sep" aria-hidden="true">|</span>
+    <button type="button" class="mh-meta-action" id="mhOpenPatch" aria-haspopup="dialog" aria-controls="mhPatchModal">Patch Notes</button>
+  </div>
+</footer>
+<div class="mh-meta-backdrop" id="mhInfoModal" hidden>
+  <section class="mh-meta-dialog" role="dialog" aria-modal="true" aria-labelledby="mhInfoTitle" aria-describedby="mhInfoIntro" tabindex="-1">
+    <div class="mh-meta-dialog-header"><h2 id="mhInfoTitle">SKU Grid Viewer — How to Use</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close information">×</button></div>
+    <p class="mh-meta-intro" id="mhInfoIntro">Paste Laithwaites SKUs from Excel, run a batch check, review the two product images and export the results.</p>
+    <article class="mh-meta-section"><h3>Run a check</h3><ul><li>Paste one SKU per line and select Process SKUs.</li><li>Repeated SKU lines are skipped automatically; the first occurrence is retained.</li><li>Both product images must load for a SKU to be marked Available.</li><li>Use 7D to pad each pasted SKU to seven digits.</li></ul></article>
+    <article class="mh-meta-section"><h3>Understand the statuses</h3><ul><li>Checking — a request is in progress.</li><li>Available — both image variants loaded successfully.</li><li>Missing — the server confirmed HTTP 404 or 410 for a failed image.</li><li>Error — a timeout, network/CORS restriction or unverified failure prevented a reliable result.</li></ul></article>
+    <article class="mh-meta-section"><h3>Recheck and export</h3><ul><li>Only one processing session can run at a time.</li><li>Recheck 404 retries both Missing and Error results.</li><li>Each image is retried up to two times after the first attempt.</li><li>CSV export includes status, attempts, diagnostic reason and image/product URLs.</li></ul></article>
+  </section>
+</div>
+<div class="mh-meta-backdrop" id="mhPatchModal" hidden>
+  <section class="mh-meta-dialog" role="dialog" aria-modal="true" aria-labelledby="mhPatchTitle" aria-describedby="mhPatchIntro" tabindex="-1">
+    <div class="mh-meta-dialog-header"><h2 id="mhPatchTitle">Patch Notes &amp; History</h2><button type="button" class="mh-meta-close" data-mh-close aria-label="Close patch notes">×</button></div>
+    <p class="mh-meta-intro" id="mhPatchIntro">Version history and interface updates for SKU Grid Viewer — Laithwaites.</p>
+    <article class="mh-meta-section"><h3>Version 1.1 — Maksoft integration</h3><div class="mh-meta-date">24 December 2026</div><ul><li>Added the Maksoft home navigation and shared wordmark.</li><li>Restored the Maksoft favicon and shared light/dark theme preference.</li><li>Enabled the shared seasonal theme and its on/off control.</li><li>Added Info and Patch Notes panels, plus a Created by footer.</li><li>Gave the SKU Grid Viewer its own catalogue artwork.</li></ul></article>
+    <article class="mh-meta-section"><h3>Version 1.0 — Initial release</h3><div class="mh-meta-date">24 December 2026</div><ul><li>Added Checking, Available, Missing and Error states.</li><li>Added duplicate SKU handling and single-run protection.</li><li>Added automatic retries, request timeouts and CSV export details.</li></ul></article>
+  </section>
+</div>
+<script id="sku-meta-panel-script">
+(() => {
+  const info=$('mhInfoModal'),patch=$('mhPatchModal');
+  const openInfo=$('mhOpenInfo'),openPatch=$('mhOpenPatch');
+  if(!info||!patch||!openInfo||!openPatch)return;
+  let active=null,previous=null;
+  function open(modal){if(active)close(active,false);previous=document.activeElement;active=modal;modal.hidden=false;document.body.classList.add('mh-meta-modal-open');modal.querySelector('.mh-meta-dialog').focus();}
+  function close(modal,restore=true){modal.hidden=true;active=null;document.body.classList.remove('mh-meta-modal-open');if(restore&&previous&&previous.focus)previous.focus();}
+  openInfo.addEventListener('click',()=>open(info));
+  openPatch.addEventListener('click',()=>open(patch));
+  [info,patch].forEach(modal=>modal.addEventListener('click',event=>{if(event.target===modal||event.target.closest('[data-mh-close]'))close(modal);}));
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&active)close(active);});
+})();
+</script>
 <button id="scrollTopBtn" aria-label="Scroll to top">↑</button>
 <script>
 (() => {
@@ -87,7 +156,7 @@ textarea{width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px s
   const inputEl=$('skuInput'),processBtn=$('processBtn'),recheckBtn=$('recheckBtn'),sevenDBtn=$('sevenDBtn');
   const grid=$('grid'),progressBar=$('progressBar'),filterSelect=$('filterSelect');
   const lineCountEl=$('lineCount'),availableCountEl=$('availableCount'),missingCountEl=$('missingCount'),errorCountEl=$('errorCount');
-  const clearBtn=$('clearBtn'),downloadCsv=$('downloadCsv'),scrollTopBtn=$('scrollTopBtn'),themeToggle=$('themeToggle');
+  const clearBtn=$('clearBtn'),downloadCsv=$('downloadCsv'),scrollTopBtn=$('scrollTopBtn');
   const CONFIG={batchSize:8,maxRetries:2,imageTimeoutMs:7000,statusCheckTimeoutMs:3500,retryDelayMs:650};
   let items=[],isProcessing=false,requestSequence=0,renderVersion=0;
 
@@ -267,18 +336,11 @@ textarea{width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px s
     download('sku-status.csv',csv(rows));
   };
   inputEl.oninput=updateInputCount;filterSelect.onchange=render;
-  const root=document.documentElement;
-  function applyTheme(theme){
-    root.setAttribute('data-theme',theme);
-    try{localStorage.setItem('theme',theme)}catch{}
-    themeToggle.textContent=theme==='light'?'🌙':'☀️';
-  }
-  themeToggle.onclick=()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
-  let savedTheme='dark';try{savedTheme=localStorage.getItem('theme')||'dark'}catch{}
-  applyTheme(savedTheme);updateInputCount();markCounts();
+  updateInputCount();markCounts();
   window.addEventListener('scroll',()=>{scrollTopBtn.style.display=window.scrollY>400?'flex':'none'});
   scrollTopBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 })();
 </script>
+<script src="../../assets/maksoft-tool.js?v=10"></script>
 </body>
 </html>
