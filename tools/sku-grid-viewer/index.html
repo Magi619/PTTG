@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1724">
+<title>SKU Grid Viewer — Laithwaites</title>
+<style>
+:root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#cf004f;--danger:#ef4444;--warn:#f59e0b;--ok:#10b981;--text:#e6eef6;--line:rgba(255,255,255,.1)}
+[data-theme=light]{--bg:#f9fafb;--card:#fff;--muted:#555;--text:#222;--line:#e3e3e3}
+*{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);padding:24px;overflow-y:scroll}
+.container{max-width:1200px;margin:auto}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:20px;margin:0}
+.meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.chip{padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.controls{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+textarea{width:100%;min-height:120px;padding:12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;resize:vertical}
+[data-theme=light] textarea{background:#fff;border-color:#ddd;color:#222}
+.btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}
+[data-theme=light] .btn.ghost{border-color:#ccc;color:#555}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.small{font-size:13px;padding:6px 10px}
+.progress-container{height:8px;background:#1e293b;border-radius:4px;overflow:hidden;margin-top:8px}
+[data-theme=light] .progress-container{background:#e5e7eb}
+.progress-bar{height:100%;width:0;background:var(--accent);transition:width .3s}
+.grid-wrap{margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:992px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){body{padding:14px}.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);padding:8px;border-radius:8px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.error{border-color:rgba(245,158,11,.4)}.card.warn{border-color:rgba(239,68,68,.35)}
+.images{display:flex;gap:6px;align-items:center}.images img{width:100%;height:96px;object-fit:contain;background:#081424;border-radius:6px;min-width:0}
+[data-theme=light] .images img{background:#f3f4f6}
+.sku{font-weight:700;font-size:13px;cursor:pointer;position:relative;user-select:none;overflow-wrap:anywhere}
+.status{font-size:12px;color:var(--muted)}.status.ok{color:var(--ok)}.status.checking{color:var(--muted)}.status.missing{color:var(--danger)}.status.err{color:var(--warn)}
+.card-footer{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#scrollTopBtn{position:fixed;bottom:24px;right:24px;background:var(--accent);color:#fff;border:0;border-radius:50%;width:48px;height:48px;cursor:pointer;font-size:18px;display:none}
+#themeToggle{background:transparent;border:0;color:var(--muted);cursor:pointer;font-size:22px;margin-left:10px}
+@media(max-width:650px){.controls>div{min-width:100%!important}.controls>div[style]{width:100%!important}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <h1>SKU Grid Viewer — Laithwaites</h1>
+    <button id="themeToggle" aria-label="Toggle theme">☀️</button>
+  </div>
+  <div class="meta">
+    <div id="lineCount" class="chip">Lines: 0</div>
+    <div id="availableCount" class="chip">Available: 0</div>
+    <div id="missingCount" class="chip">404: 0</div>
+    <div id="errorCount" class="chip">Error: 0</div>
+  </div>
+</header>
+<section class="controls">
+  <div style="flex:1;min-width:320px">
+    <label style="display:block;margin-bottom:8px;font-size:13px;color:var(--muted)">Paste SKUs from Excel</label>
+    <textarea id="skuInput" placeholder="SKU1&#10;SKU2&#10;..."></textarea>
+    <div class="progress-container"><div id="progressBar" class="progress-bar"></div></div>
+  </div>
+  <div style="width:260px;display:flex;flex-direction:column;gap:8px">
+    <button id="processBtn" class="btn">Process SKUs</button>
+    <button id="recheckBtn" class="btn small">Recheck 404</button>
+    <button id="sevenDBtn" class="btn small">7D (Pad to 7 Digits)</button>
+    <button id="clearBtn" class="btn ghost small">Clear</button>
+    <button id="downloadCsv" class="btn small">Download CSV (SKU,Status)</button>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:8px">
+      <label style="font-size:13px;color:var(--muted)" for="filterSelect">Filter:</label>
+      <select id="filterSelect" class="small">
+        <option value="all">All</option><option value="available">Available</option><option value="missing">Missing</option><option value="error">Error</option><option value="checking">Checking</option>
+      </select>
+    </div>
+  </div>
+</section>
+<div class="grid-wrap"><div id="grid" class="grid"></div></div>
+</div>
+<button id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const inputEl=$('skuInput'),processBtn=$('processBtn'),recheckBtn=$('recheckBtn'),sevenDBtn=$('sevenDBtn');
+  const grid=$('grid'),progressBar=$('progressBar'),filterSelect=$('filterSelect');
+  const lineCountEl=$('lineCount'),availableCountEl=$('availableCount'),missingCountEl=$('missingCount'),errorCountEl=$('errorCount');
+  const clearBtn=$('clearBtn'),downloadCsv=$('downloadCsv'),scrollTopBtn=$('scrollTopBtn'),themeToggle=$('themeToggle');
+  const CONFIG={batchSize:8,maxRetries:2,imageTimeoutMs:7000,statusCheckTimeoutMs:3500,retryDelayMs:650};
+  let items=[],isProcessing=false,requestSequence=0,renderVersion=0;
+
+  function normalizeLines(text){return text.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)}
+  function getUniqueSkus(lines){
+    const seen=new Set(),unique=[];let duplicates=0;
+    for(const sku of lines){if(seen.has(sku)){duplicates++;continue}seen.add(sku);unique.push(sku)}
+    return {unique,duplicates,entered:lines.length};
+  }
+  function updateInputCount(){
+    const result=getUniqueSkus(normalizeLines(inputEl.value));
+    lineCountEl.textContent='Lines: '+result.unique.length;
+    lineCountEl.title=result.duplicates?result.entered+' entered • '+result.unique.length+' unique • '+result.duplicates+' duplicate(s) skipped':result.unique.length+' unique SKU(s)';
+  }
+  function buildUrls(sku){
+    const base='https://www.laithwaites.com.au/images/au/en/product/';
+    return {imgA:base+encodeURIComponent(sku)+'.png',imgB:base+encodeURIComponent(sku)+'b.png',product:'https://www.laithwaites.com.au/product/'+encodeURIComponent(sku)};
+  }
+  function markCounts(){
+    lineCountEl.textContent='Lines: '+items.length;
+    availableCountEl.textContent='Available: '+items.filter(x=>x.status==='available').length;
+    missingCountEl.textContent='404: '+items.filter(x=>x.status==='missing').length;
+    errorCountEl.textContent='Error: '+items.filter(x=>x.status==='error').length;
+  }
+  function setBusy(busy){
+    isProcessing=busy;
+    [processBtn,recheckBtn,sevenDBtn,clearBtn,inputEl].forEach(el=>el.disabled=busy);
+    processBtn.setAttribute('aria-busy',String(busy));
+  }
+  function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+  function cacheBuster(url,attempt){
+    requestSequence++;
+    return url+(url.includes('?')?'&':'?')+'_sku_check='+Date.now()+'_'+requestSequence+'_'+attempt;
+  }
+  async function fetchStatus(url,method){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),CONFIG.statusCheckTimeoutMs);
+    try{
+      const response=await fetch(url,{method,cache:'no-store',signal:controller.signal});
+      if(response.body&&method==='GET')response.body.cancel().catch(()=>{});
+      return response;
+    }finally{clearTimeout(timeout)}
+  }
+  async function classifyFailure(url){
+    if(navigator.onLine===false)return {result:'error',reason:'Browser reports offline'};
+    try{
+      let response=await fetchStatus(url,'HEAD');
+      if(response.status===405||response.status===501)response=await fetchStatus(url,'GET');
+      if(response.status===404||response.status===410)return {result:'missing',reason:'HTTP '+response.status};
+      if(!response.ok)return {result:'error',reason:'Could not verify image (HTTP '+response.status+')'};
+      return {result:'error',reason:'Image failed to load although server responded successfully'};
+    }catch(error){
+      return {result:'error',reason:error&&error.name==='AbortError'?'HTTP status verification timed out':'Could not verify HTTP status (possible CORS or network restriction)'};
+    }
+  }
+  function checkImage(url,attempt){
+    return new Promise(resolve=>{
+      const image=new Image();let settled=false;
+      const timeout=setTimeout(()=>finish({result:'error',reason:'Image request timed out'}),CONFIG.imageTimeoutMs);
+      function finish(result){
+        if(settled)return;settled=true;clearTimeout(timeout);image.onload=null;image.onerror=null;resolve(result);
+      }
+      image.onload=()=>finish({result:'loaded',reason:''});
+      image.onerror=async()=>{
+        if(settled)return;
+        clearTimeout(timeout);
+        const classification=await classifyFailure(url);
+        finish(classification);
+      };
+      image.src=cacheBuster(url,attempt);
+    });
+  }
+  async function checkSku(sku){
+    const urls=buildUrls(sku);let last=[];
+    for(let attempt=0;attempt<=CONFIG.maxRetries;attempt++){
+      const attemptNo=attempt+1;
+      last=await Promise.all([checkImage(urls.imgA,attemptNo),checkImage(urls.imgB,attemptNo)]);
+      if(last.every(x=>x.result==='loaded'))return {sku,status:'available',urls,attempts:attemptNo,reason:''};
+      if(attempt<CONFIG.maxRetries)await sleep(CONFIG.retryDelayMs*(attempt+1));
+    }
+    const hasError=last.some(x=>x.result==='error');
+    const status=hasError?'error':'missing';
+    const reason=last.filter(x=>x.result!=='loaded').map(x=>x.reason).filter(Boolean).join(' • ');
+    return {sku,status,urls,attempts:CONFIG.maxRetries+1,reason};
+  }
+  async function processItems(targetItems){
+    if(isProcessing||!targetItems.length)return;
+    setBusy(true);progressBar.style.width='0%';
+    const total=targetItems.length;let completed=0;
+    try{
+      for(let start=0;start<total;start+=CONFIG.batchSize){
+        const chunk=targetItems.slice(start,start+CONFIG.batchSize);
+        chunk.forEach(item=>{item.status='checking';item.reason=''});
+        markCounts();render();
+        const results=await Promise.all(chunk.map(item=>checkSku(item.sku)));
+        const bySku=new Map(results.map(result=>[result.sku,result]));
+        chunk.forEach(item=>{
+          const result=bySku.get(item.sku);if(!result)return;
+          item.status=result.status;item.reason=result.reason;item.attempts=result.attempts;item.checkedAt=new Date().toISOString();
+        });
+        completed+=chunk.length;
+        progressBar.style.width=Math.round(completed/total*100)+'%';
+        markCounts();render();
+      }
+    }catch(error){
+      targetItems.forEach(item=>{if(item.status==='checking'){item.status='error';item.reason='Unexpected processing error'}});
+      console.error('SKU processing error:',error);markCounts();render();
+      alert('Some SKUs could not be processed. You can recheck them.');
+    }finally{
+      progressBar.style.width='100%';markCounts();render();setBusy(false);
+    }
+  }
+  function render(){
+    const current=++renderVersion;grid.innerHTML='';
+    const filter=filterSelect.value;
+    const filtered=items.filter(item=>filter==='all'||item.status===filter);
+    let index=0;
+    function chunk(){
+      if(current!==renderVersion)return;
+      const batch=filtered.slice(index,index+60);
+      batch.forEach(item=>{
+        const card=document.createElement('div');
+        card.className='card'+(item.status==='missing'?' warn':item.status==='error'?' error':'');
+        const images=document.createElement('div');images.className='images';
+        const a=document.createElement('img');a.src=item.urls.imgA;a.alt=item.sku+' product image';
+        const b=document.createElement('img');b.src=item.urls.imgB;b.alt=item.sku+' secondary image';
+        images.append(a,b);
+        const skuEl=document.createElement('div');skuEl.className='sku';skuEl.textContent=item.sku;skuEl.title='Click to copy SKU';
+        skuEl.onclick=async()=>{try{await navigator.clipboard.writeText(item.sku);skuEl.title='Copied!'}catch{skuEl.title='Clipboard access blocked by browser'}};
+        const status=document.createElement('div');status.className='status '+(item.status==='available'?'ok':item.status==='missing'?'missing':item.status==='checking'?'checking':'err');
+        status.textContent=item.status==='available'?'Available':item.status==='missing'?'Missing':item.status==='checking'?'Checking…':'Error';
+        status.title=item.reason||(item.attempts?'Attempts: '+item.attempts:'');
+        const open=document.createElement('button');open.className='btn small';open.textContent='Open';open.onclick=()=>window.open(item.urls.product,'_blank','noopener');
+        const footer=document.createElement('div');footer.className='card-footer';footer.append(skuEl,status,open);
+        card.append(images,footer);grid.append(card);
+      });
+      index+=60;if(index<filtered.length)requestAnimationFrame(chunk);
+    }
+    requestAnimationFrame(chunk);
+  }
+  function csv(rows){
+    return rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  }
+  function download(name,content){
+    const blob=new Blob([content],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');
+    a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  processBtn.onclick=async()=>{
+    if(isProcessing)return;
+    const entered=normalizeLines(inputEl.value);
+    if(!entered.length)return alert('Paste SKUs first');
+    const result=getUniqueSkus(entered);
+    items=result.unique.map(sku=>({sku,status:'checking',urls:buildUrls(sku),reason:'',attempts:0}));
+    updateInputCount();
+    if(result.duplicates)lineCountEl.title=result.entered+' entered • '+result.unique.length+' unique • '+result.duplicates+' duplicate(s) skipped';
+    markCounts();render();await processItems(items.slice());
+  };
+  recheckBtn.onclick=async()=>{
+    if(isProcessing)return;
+    const targets=items.filter(item=>item.status==='missing'||item.status==='error');
+    if(!targets.length)return alert('No Missing or Error items to recheck');
+    await processItems(targets);
+  };
+  sevenDBtn.onclick=()=>{
+    if(isProcessing)return;
+    const lines=normalizeLines(inputEl.value);if(!lines.length)return alert('Paste SKUs first');
+    inputEl.value=lines.map(value=>value.padStart(7,'0')).join('\n');updateInputCount();
+  };
+  clearBtn.onclick=()=>{
+    if(isProcessing)return;
+    inputEl.value='';items=[];progressBar.style.width='0%';updateInputCount();markCounts();render();
+  };
+  downloadCsv.onclick=()=>{
+    const rows=[['SKU','Status','Attempts','Reason','Checked At','Image A','Image B','Product URL'],
+      ...items.map(x=>[x.sku,x.status,x.attempts||0,x.reason||'',x.checkedAt||'',x.urls.imgA,x.urls.imgB,x.urls.product])];
+    download('sku-status.csv',csv(rows));
+  };
+  inputEl.oninput=updateInputCount;filterSelect.onchange=render;
+  const root=document.documentElement;
+  function applyTheme(theme){
+    root.setAttribute('data-theme',theme);
+    try{localStorage.setItem('theme',theme)}catch{}
+    themeToggle.textContent=theme==='light'?'🌙':'☀️';
+  }
+  themeToggle.onclick=()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  let savedTheme='dark';try{savedTheme=localStorage.getItem('theme')||'dark'}catch{}
+  applyTheme(savedTheme);updateInputCount();markCounts();
+  window.addEventListener('scroll',()=>{scrollTopBtn.style.display=window.scrollY>400?'flex':'none'});
+  scrollTopBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+})();
+</script>
+</body>
+</html>
