@@ -3,368 +3,344 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#08101d">
-<meta name="description" content="Glass-style live hardware telemetry dashboard for THE-DARK-HERO powered by HWiNFO REST API.">
+<meta name="theme-color" content="#0f1217">
+<meta name="description" content="Live hardware telemetry dashboard for THE-DARK-HERO powered by HWiNFO REST API.">
 <title>ARC Core Telemetry | Maksoft</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='7' fill='%23171b22'/%3E%3Cpath fill='%234fb2ff' d='M9 9h10v13H9zM21 9h10v13H21z'/%3E%3Cpath fill='%23b59bff' d='M9 24h22v7H9z'/%3E%3C/svg%3E">
 <style>
-@font-face{font-family:"Archivo ARC";src:url("assets/archivo.woff2") format("woff2");font-style:normal;font-weight:600;font-display:swap;}
+@font-face{font-family:"Archivo ARC";src:url("assets/archivo.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--bg:#0f1217;--surface:#171b22;--well:#11151b;--raised:#202631;--line:#2b323e;--text:#eef0f4;--muted:#9da7b8;--dim:#7c879a;--cpu:#4fb2ff;--gpu:#b59bff;--fps:#5fe0ae;--power:#e9bd5b;--cool:#55cbc4;--warm:#ffc457;--hot:#ff8a45;--crit:#ff5470;--gap:12px;--font:"Archivo ARC",Inter,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;font:400 13px/1.45 var(--font);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+b,strong{font-weight:650}
+:focus-visible{outline:2px solid var(--cpu);outline-offset:2px}
+svg{display:block}
+.shell{width:calc(100% - 28px);max-width:1880px;margin:0 auto;padding:10px 0 20px}
 
-:root{--bg:#07111f;--text:#edf4ff;--blue:#65aaff;--purple:#ae98ff;--mint:#5bd6ae;--cyan:#62d5ed;--amber:#ffbd73;--red:#ff829b;--mono:Consolas,"Cascadia Code",ui-monospace,monospace;--sans:"Archivo ARC","Segoe UI",Arial,sans-serif;--radius:16px;--shadow:0 12px 32px rgba(0,0,0,.2)}
-*{box-sizing:border-box}html{background:var(--bg);color:var(--text);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;overflow-x:hidden;font-family:var(--sans);color:var(--text);background:radial-gradient(ellipse at 12% 0%,#183d6655,transparent 34%),radial-gradient(ellipse at 95% 16%,#50397933,transparent 32%),linear-gradient(145deg,#081321,#0a1830 56%,#071321)}
-button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
-.shell{width:min(1840px,calc(100% - 36px));margin:0 auto;padding:18px 0 34px;position:relative}
-.home-link{display:inline-flex;margin:0 0 10px;padding:7px 11px;border:1px solid #a4bee429;border-radius:999px;background:#0c1b2dcc;color:#a9bdd8;text-decoration:none;font:9px var(--mono);letter-spacing:.09em}
-.app-header{display:flex;align-items:center;gap:20px;padding:14px 18px;border:1px solid #a4bee43b;border-radius:18px;background:linear-gradient(105deg,#152a45e8,#0c1a2fe8);box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:12px;min-width:265px}.brand-mark{width:42px;height:42px;filter:drop-shadow(0 0 12px #65aaff55)}
-.brand-title{font-size:17px;font-weight:850;letter-spacing:.075em}.brand-sub{margin-top:4px;color:#8fa8cb;font:9px var(--mono);letter-spacing:.12em}
-.header-meta{display:flex;align-items:center;gap:16px;margin-left:auto;flex-wrap:wrap}.meta{display:flex;flex-direction:column;gap:3px}
-.meta span:first-child{font:8px var(--mono);letter-spacing:.12em;color:#8299b8;text-transform:uppercase}.meta strong{font:600 11px var(--mono);color:#e8f1ff}
-.status{display:flex;align-items:center;gap:7px;border:1px solid #a4bee43b;border-radius:999px;padding:7px 10px;background:#0b1b2e;color:#afc1d9;font:800 9px var(--mono);letter-spacing:.08em}
-.dot{width:7px;height:7px;border-radius:50%;background:#8ca0bd}.status.live{color:#85edc4;border-color:#5bd6ae55}.status.live .dot{background:var(--mint);box-shadow:0 0 10px var(--mint)}.status.error{color:#ffa0b1;border-color:#ff829b55}.status.error .dot{background:var(--red)}.status.busy{color:#ffd39b;border-color:#ffbd7355}.status.busy .dot{background:var(--amber)}
-.iconbtn,.action{border:1px solid #a4bee43b;border-radius:10px;background:#1a304d;color:#e7f0ff;transition:.16s ease}.iconbtn{width:38px;height:38px;font-size:18px}.iconbtn:hover,.action:hover{background:#244367;border-color:#65aaff88;transform:translateY(-1px)}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 2px 12px}.section-kicker{color:#86a3ca;font:9px var(--mono);letter-spacing:.17em;text-transform:uppercase}.section-title h1,.section-title h2{margin:4px 0 0;font-size:18px;font-weight:750}.section-title p{margin:5px 0 0;color:#9cb0cc;font-size:11px}
-.nav-links{display:flex;gap:6px;flex-wrap:wrap}.nav-links a{padding:7px 10px;border:1px solid #a4bee429;border-radius:999px;background:#0e1d30;color:#a6bad5;font:9px var(--mono);text-decoration:none}.nav-links a:hover{border-color:#65aaff88;color:#fff}
-.card,.kpi{position:relative;min-width:0;overflow:hidden;border:1px solid #b6cdef2b;border-radius:var(--radius);background:linear-gradient(145deg,#172a43ec,#101e32ee);box-shadow:var(--shadow);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%)}
-.card:before,.kpi:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--accent,var(--blue))}
-.card-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #aac4e31c;background:#ffffff04}.card-head h2{margin:0;font-size:13px;font-weight:750}.card-head .minor{margin-left:auto;color:#94a9c9;font:8px var(--mono);letter-spacing:.09em;white-space:nowrap}
-.card-icon{width:31px;height:31px;display:grid;place-items:center;flex:none;border-radius:10px;background:var(--icon-bg,#65aaff20);color:var(--accent,var(--blue));font-size:18px}.card-body{padding:13px 14px}
-#cpuCard{--accent:var(--blue);--icon-bg:#65aaff20}#gpuCard{--accent:var(--purple);--icon-bg:#ae98ff20}#ramCard,#vramCard{--accent:var(--mint);--icon-bg:#5bd6ae20}#boardCard{--accent:var(--amber);--icon-bg:#ffbd7320}#networkCard{--accent:var(--cyan);--icon-bg:#62d5ed20}#coolingCard{--accent:#71d9c4;--icon-bg:#71d9c420}#storageCard{--accent:#a7b8d3;--icon-bg:#a7b8d320}#hotTempsPanel{--accent:var(--red);--icon-bg:#ff829b20}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpi{display:flex;align-items:center;gap:13px;min-height:112px;padding:14px 16px}
-.kpi.cpu{--accent:var(--blue)}.kpi.gpu{--accent:var(--purple)}.kpi.power{--accent:var(--amber)}.kpi.fps{--accent:var(--cyan)}
-.gauge{position:relative;width:64px;height:64px;flex:none}.gauge svg{width:100%;height:100%;transform:rotate(135deg)}.gauge-track{fill:none;stroke:#a7c0e522;stroke-width:8;stroke-linecap:round}.gauge-arc{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:222 296;stroke-dashoffset:222;transition:stroke-dashoffset .35s}
-.gauge-number{position:absolute;inset:0;display:grid;place-items:center;color:#f5f8ff;font:750 15px var(--mono)}.kpi-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
-.kpi-label{color:#9bb0ce;font:8px var(--mono);letter-spacing:.13em;text-transform:uppercase}.kpi-name{font-size:13px;font-weight:750;color:#f0f5ff}.kpi-sub{font:9px/1.45 var(--mono);color:#9db0cc}
-.kpi-value{font:800 clamp(23px,2vw,31px) var(--mono);letter-spacing:-.05em;color:#fff}.kpi-power-status{font:800 8px var(--mono);letter-spacing:.12em;color:#ffce91}#totalPower.unavailable{font-size:18px;letter-spacing:0;color:#ffcf96}#totalPowerDetail{font:8px/1.45 var(--mono);color:#9fb3ce;max-width:270px}
-.layout-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(245px,.58fr);gap:13px;align-items:stretch}.component-card{height:100%;display:flex;flex-direction:column}.component-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.stat{min-width:0;border:1px solid #adc7ec22;border-radius:11px;background:#09172988;padding:10px 11px}.stat-label{color:#93a9c9;font:8px var(--mono);letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat-value{margin-top:6px;color:#f1f6ff;font:750 17px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat-hint{margin-top:3px;color:#7f98ba;font:8px var(--mono)}
-.spark{display:block;width:100%;height:36px;margin-top:10px;border:1px solid #a5bee522;border-radius:9px;background:linear-gradient(180deg,#65aaff0c,#09172977)}
-.advanced{margin-top:10px;border:1px solid #a5bee522;border-radius:11px;background:#09172955;overflow:hidden}.advanced summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;color:#bed0e8;font:750 9px var(--mono);letter-spacing:.07em;cursor:pointer}.advanced summary::-webkit-details-marker{display:none}.advanced summary:after{content:"＋";color:#8facd2;font-size:13px}.advanced[open] summary:after{content:"−"}.advanced-content{padding:0 10px 10px}
-.sensor-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.sensor-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:7px 8px;border:1px solid #a5bee51f;border-radius:8px;background:#0a192b}.sensor-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9db1cf;font:8px var(--mono)}.sensor-row b{color:#eaf2ff;font:650 9px var(--mono);white-space:nowrap}
-.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.quick-stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border:1px solid #a5bee51f;border-radius:8px;background:#0a192b}.quick-stat span{color:#9bb0cd;font:8px var(--mono)}.quick-stat strong{color:#f0f5ff;font:650 9px var(--mono);white-space:nowrap}
-.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}.metric-box{padding:10px 11px;border:1px solid #a5bee522;border-radius:10px;background:#0a192b99}.metric-box .label{color:#93a9c9;font:8px var(--mono);letter-spacing:.08em;text-transform:uppercase}.metric-box .value{margin-top:5px;color:#edf4ff;font:700 16px var(--mono)}.metric-box .hint{margin-top:3px;color:#8097b7;font:8px var(--mono)}
-.bar{height:6px;margin-top:8px;border-radius:99px;background:#a7c0e522;overflow:hidden}.bar i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#5bd6ae,#62d5ed);transition:width .35s}.board-summary{padding:10px 11px;border:1px solid #ffbd7330;border-radius:10px;background:#ffbd730b}.board-summary strong{color:#ffdbac;font-size:11px}.board-summary span{display:block;margin-top:4px;color:#c1b097;font:8px var(--mono)}
-.network-rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.network-rates .quick-stat{min-height:52px;padding:9px}.network-rates .quick-stat strong{font-size:11px}
-.fan-grid,.device-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.fan,.device{min-width:0;padding:9px 10px;border:1px solid #a5bee522;border-radius:9px;background:#09172988}.fan .name,.device .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#9db1cf;font:8px var(--mono)}.fan .rpm,.device .temp{display:block;margin-top:5px;color:#eff5ff;font:700 17px var(--mono)}.fan small,.device small{color:#91a8c7;font:8px var(--mono)}.device .sub{margin-top:4px;color:#849bb9;font:8px var(--mono)}
-.hot-panel{position:sticky;top:12px;align-self:start}.hot-panel .card-body{max-height:calc(100vh - 150px);overflow:auto}.hot-temperature-list{display:flex;flex-direction:column;gap:7px}.hot-temperature-chip{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 10px;border:1px solid #ff829b38;border-radius:9px;background:#321b2a55}.hot-temperature-chip .source{padding:4px 5px;border-radius:6px;background:#65aaff20;color:#9fc7ff;text-align:center;font:800 7px var(--mono)}.hot-temperature-chip.gpu .source{background:#ae98ff20;color:#c6b4ff}.hot-temperature-chip.board .source{background:#ffbd7320;color:#ffd49c}.hot-temperature-chip.storage .source{background:#5bd6ae20;color:#94edcf}.hot-temperature-chip .name{min-width:0;overflow-wrap:anywhere;color:#dce7f7;font:8px/1.35 var(--mono)}.hot-temperature-chip .value{color:#ffca9b;font:800 12px var(--mono);white-space:nowrap}.hot-temperature-chip.warm .value{color:#ffd079}.hot-temperature-chip.critical .value{color:#ff8da4}.hot-temperature-empty{padding:10px;border:1px dashed #a4bee43b;border-radius:9px;color:#9fb2cd;font:9px/1.5 var(--mono)}.card-foot{margin-top:8px;color:#7f97b8;font:8px var(--mono);line-height:1.5}
-.section-label{margin:22px 2px 10px;color:#86a3ca;font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase}.error-banner{display:none;margin-top:14px;padding:11px 13px;border:1px solid #ff829b55;border-radius:10px;background:#4a1a2d99;color:#ffc4d0;font:9px/1.5 var(--mono)}.error-banner.show{display:block}.error-banner.info{border-color:#ffbd7355;background:#4b351c88;color:#ffe0ae}
-.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;color:#7f95b4;font:8px var(--mono);letter-spacing:.07em}
-.modal-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#030916c9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.modal-backdrop.open{display:flex}.modal{width:min(620px,100%);max-height:90vh;overflow:auto;border:1px solid #a5bee53b;border-radius:16px;background:linear-gradient(145deg,#192e4b,#0d1b30);box-shadow:0 28px 80px #0009}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #a5bee522}.modal-head h3{margin:0;font-size:14px}.modal-body{padding:15px 16px}.field{margin-bottom:11px}.field label{display:block;margin-bottom:5px;color:#aabed9;font:8px var(--mono);letter-spacing:.1em;text-transform:uppercase}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #a4bee43b;border-radius:8px;background:#091729;color:#edf4ff;outline:none}.field input:focus,.field select:focus{border-color:#65aaff;box-shadow:0 0 0 3px #65aaff22}.field .help{margin-top:5px;color:#90a6c6;font:8px/1.45 var(--mono)}.auto-field{padding:10px;border:1px solid #a4bee429;border-radius:9px;background:#09172955}.auto-toggle{display:flex!important;align-items:center;gap:8px;margin:0!important;color:#e8f1ff!important;cursor:pointer}.auto-toggle input{width:15px;height:15px;accent-color:#65aaff}.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:13px}.action{padding:9px 11px;font:750 8px var(--mono);letter-spacing:.08em}.action.primary{background:#24558a;border-color:#65aaff77;color:#fff}.power-setup-note{padding:10px;border:1px solid #ffbd7330;border-radius:9px;background:#ffbd730b;color:#e8d1b3;font:8px/1.55 var(--mono)}
-@media(max-width:1220px){.layout-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hot-panel{position:static;grid-column:1/-1}.hot-panel .card-body{max-height:none}.hot-temperature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:720px){.shell{width:calc(100% - 20px);padding-top:10px}.app-header{padding:11px;gap:10px;flex-wrap:wrap}.brand{min-width:0}.brand-mark{width:36px;height:36px}.brand-title{font-size:14px}.brand-sub{font-size:7px}.header-meta{width:100%;margin-left:0;gap:9px}.meta{min-width:54px}.meta strong{font-size:9px}.section-title{align-items:flex-start;flex-direction:column}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{min-height:98px;padding:10px;gap:8px}.gauge{width:52px;height:52px}.gauge-number{font-size:12px}.kpi-name{font-size:11px}.kpi-value{font-size:20px}.layout-main,.platform-grid{grid-template-columns:1fr}.hot-panel{grid-column:auto}.hot-temperature-list{grid-template-columns:1fr}.component-top{grid-template-columns:repeat(2,minmax(0,1fr))}.sensor-list{grid-template-columns:1fr}.network-rates{grid-template-columns:1fr 1fr}.fan-grid,.device-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.app-header,.card,.kpi{background:#14253d}}
-
-/* Uploaded reference theme: graphite panels, restrained hardware accents */
-:root{
- color-scheme:dark;
- --bg:#0f1217;--surface:#171b22;--well:#11151b;--raised:#202631;
- --line:#2b323e;--text:#eef0f4;--muted:#9da7b8;--dim:#7c879a;
- --cpu:#4fb2ff;--gpu:#b59bff;--fps:#5fe0ae;--power:#e9bd5b;--cool:#55cbc4;
- --warm:#f0c15b;--hot:#ed8f54;--crit:#ff5470;--gap:14px;
- --radius:12px;--shadow:none;--sans:"Segoe UI",Inter,Arial,sans-serif;
- --mono:"Cascadia Code",Consolas,ui-monospace,monospace;
-}
-html{background:var(--bg);color:var(--text)}
-body{background:var(--bg);color:var(--text);font:400 13px/1.45 var(--sans);font-variant-numeric:tabular-nums}
-body:before,body:after{display:none}
-.shell{width:calc(100% - 28px);max-width:1880px;padding:10px 0 20px}
-.home-link{margin-bottom:8px;padding:4px 0;border:0;border-radius:0;background:none;color:var(--muted);font:12px var(--sans);letter-spacing:0}
-.app-header{display:flex;flex-wrap:wrap;gap:10px 22px;padding:4px 0 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-.brand{min-width:0;gap:12px}.brand-mark{width:40px;height:40px;filter:none}
-.brand-title{font-size:19px;line-height:1.15;font-weight:750;letter-spacing:0}
-.brand-sub{margin-top:3px;color:var(--muted);font-size:12px;letter-spacing:0}
-.header-meta{gap:8px 18px;margin-left:auto;color:var(--muted);font:12px var(--sans)}
-.meta span:first-child{font:11px var(--sans);letter-spacing:0;color:var(--dim);text-transform:none}
-.meta strong{font:650 12px var(--sans);color:var(--text)}
-.status{padding:6px 12px 6px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--text);font:650 12px var(--sans);letter-spacing:0}
-.dot{width:8px;height:8px;background:var(--dim)}
+/* top bar */
+.topbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:4px 0 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex:none}
+.brand h1{font-size:19px;line-height:1.15;font-weight:750;font-stretch:118%}
+.brand p{color:var(--muted);font-size:12px}
+.home-link{color:var(--muted);text-decoration:none;font-size:12px;padding:6px 0}
+.home-link:hover{color:var(--text);text-decoration:underline}
+.topmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-left:auto;color:var(--muted);font-size:12px}
+.topmeta b{color:var(--text)}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--text);font-weight:650}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .status.live{border-color:#5fe0ae66}.status.live .dot{background:var(--fps);box-shadow:0 0 0 3px #5fe0ae2e}
-.status.busy .dot{background:var(--warm)}.status.error{border-color:#ff547088}.status.error .dot{background:var(--crit)}
-.iconbtn{width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:17px}
-.iconbtn:hover,.action:hover{background:var(--raised);border-color:#465064;transform:none}
-.section-title{align-items:center;margin:16px 2px 10px}
-.section-kicker,.section-label{color:var(--dim);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
-.section-title h1,.section-title h2{font-size:17px;font-weight:700}
-.section-title p{font-size:12px;color:var(--muted)}
-.nav-links a{padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font:12px var(--sans)}
-.card,.kpi{border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-.card:before,.kpi:before{display:none}
-.card-head{padding:0 0 9px;margin-bottom:9px;border:0;border-bottom:1px solid var(--line);background:none;gap:10px}
-.card-head h2{font-size:15px;font-weight:700}
-.card-head .minor{font:11px var(--sans);letter-spacing:0;color:var(--dim)}
-.card-icon{width:28px;height:28px;border:1px solid var(--line);border-radius:8px;background:var(--well);font-size:16px}
-.card-body{padding:0}
-.kpi-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-.kpi{min-height:92px;padding:12px 14px;gap:12px;align-items:center}
-.kpi.cpu{--accent:var(--cpu)}.kpi.gpu{--accent:var(--gpu)}.kpi.power{--accent:var(--power)}.kpi.fps{--accent:var(--fps)}
-.kpi-label{font:11px var(--sans);letter-spacing:0;color:var(--muted);text-transform:none}
-.kpi-name{font-size:14px}.kpi-sub{font:11px/1.4 var(--sans);color:var(--muted)}
-.kpi-value{font:700 clamp(30px,2.8vw,46px)/1.05 var(--sans);letter-spacing:0}
-.kpi-power-status{font:11px var(--sans);letter-spacing:0;color:var(--dim)}
-#totalPowerDetail{font:11px/1.4 var(--sans);color:var(--muted);max-width:none}
-#totalPower.unavailable{font-size:23px;white-space:normal}
-.kpi-power-setup{align-self:flex-start;margin-top:3px;padding:5px 9px;font-size:11px}
-.gauge{width:58px;height:58px}
-.gauge-track{stroke:#2b323e;stroke-width:9}.gauge-arc{stroke-width:9}
-.gauge-number{font:700 14px var(--sans)}
-.layout-main{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr) 290px;gap:var(--gap);align-items:start}
-.component-card{height:auto;padding:12px 14px 14px}
-.component-card .card-head{margin-bottom:10px}
-.component-card .card-body{padding:0}
-#cpuCard{--accent:var(--cpu)}#gpuCard{--accent:var(--gpu)}
-.component-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.stat{padding:8px 9px;border:0;border-radius:7px;background:var(--well)}
-.stat-label{font:11px var(--sans);letter-spacing:0;color:var(--muted);text-transform:none}
-.stat-value{margin-top:4px;font:650 16px var(--sans)}
-.stat-hint{font:10px var(--sans);color:var(--dim)}
-.spark{height:42px;margin-top:7px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.advanced{margin-top:10px;padding-top:0;border:0;border-radius:0;background:none;overflow:visible}
-.advanced summary{padding:9px 0 0;border-top:1px solid var(--line);color:var(--muted);font:600 12px var(--sans);letter-spacing:0}
-.advanced summary:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.advanced[open] summary:after{transform:rotate(225deg) translate(-1px,-1px)}
-.advanced-content{max-height:340px;padding:10px 0 0;overflow:auto}
-.quick-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:4px 14px;margin-bottom:9px}
-.quick-stat,.sensor-row{padding:5px 0;border:0;border-bottom:1px solid #2b323e99;border-radius:0;background:none;font:12px var(--sans)}
-.quick-stat span,.sensor-row span{color:var(--muted);font:12px var(--sans)}
-.quick-stat strong,.sensor-row b{color:var(--text);font:600 12px var(--sans)}
-.sensor-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:16px;row-gap:0}
-.platform-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:var(--gap);margin-top:var(--gap)}
-.platform-grid .card{padding:12px 14px 14px}
-.metric-box{padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:var(--well)}
-.metric-box .label{font:11px var(--sans);letter-spacing:0;color:var(--muted);text-transform:none}
-.metric-box .value{font:650 18px var(--sans)}
-.metric-box .hint{font:11px var(--sans);color:var(--dim)}
-.bar{height:8px;background:var(--well)}
-.bar i{background:var(--mint)}
-.network-rates{gap:8px}
-.network-rates .quick-stat{min-height:0;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--well)}
-.network-rates .quick-stat span{font-size:11px}.network-rates .quick-stat strong{font-size:13px}
-.fan-grid,.device-list{gap:8px 12px}
-.fan,.device{padding:7px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.fan .name,.device .name{font:11px var(--sans);color:var(--muted)}
-.fan .rpm,.device .temp{margin-top:3px;font:650 17px var(--sans)}
-.hot-panel{position:sticky;top:10px;align-self:start}
-.hot-panel .card-body{max-height:calc(100vh - 90px);overflow:auto}
-.hot-temperature-list{display:flex;flex-direction:column;gap:12px}
-.hot-temperature-chip{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:0 0 10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
-.hot-temperature-chip .source{grid-column:1;padding:0;background:none!important;color:var(--dim)!important;text-align:left;font:11px var(--sans)}
-.hot-temperature-chip .name{grid-column:1;font:12px/1.3 var(--sans);color:var(--text)}
-.hot-temperature-chip .value{grid-column:2;grid-row:1/3;color:var(--power);font:700 24px/1.1 var(--sans)}
-.hot-temperature-chip.warm .value{color:var(--warm)}.hot-temperature-chip.critical .value{color:var(--crit)}
-.hot-temperature-empty{padding:7px 0;border:0;border-radius:0;background:none;color:var(--muted);font:12px var(--sans)}
-.card-foot{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);color:var(--dim);font:11px var(--sans)}
-.section-label{margin:17px 2px 9px}
-.footer{margin-top:14px;color:var(--dim);font:11px var(--sans);letter-spacing:0}
-.error-banner{border-radius:9px;background:#3a1a24;color:#ffd0d8;font:12px/1.45 var(--sans)}
-.modal{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.modal-head,.modal-actions{border-color:var(--line)}
-.field label{font:12px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
-.field input,.field select{background:var(--well);border-color:var(--line);font:13px var(--sans)}
-.field .help,.help{font:11px/1.45 var(--sans);color:var(--dim)}
-.auto-toggle{font:12px var(--sans)}
-.power-setup-note{background:var(--well);border-color:var(--line);color:var(--muted);font:12px/1.45 var(--sans)}
-@media(max-width:1280px){
- .layout-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .hot-panel{grid-column:1/-1;position:static}
- .hot-panel .card-body{max-height:none}
- .hot-temperature-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-}
-@media(max-width:900px){
- .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .layout-main{grid-template-columns:minmax(0,1fr)}
- .hot-panel{grid-column:auto}
- .cpu-layout,.gpu-layout{grid-template-columns:minmax(0,1fr)}
- .platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:640px){
- .shell{width:calc(100% - 20px);padding-top:10px}
- .app-header{gap:10px;flex-wrap:wrap}
- .header-meta{width:100%;margin-left:0;gap:8px 12px}
- .meta{min-width:55px}
- .section-title{align-items:flex-start;flex-direction:column}
- .kpi-grid{grid-template-columns:1fr 1fr;gap:8px}
- .kpi{min-height:84px;padding:9px}
- .gauge{width:46px;height:46px}
- .layout-main,.platform-grid{grid-template-columns:1fr}
- .component-top{grid-template-columns:repeat(2,minmax(0,1fr))}
- .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
- .network-rates{grid-template-columns:1fr 1fr}
- .quick-grid,.sensor-list{grid-template-columns:1fr}
-}
+.status.busy .dot{background:var(--warm)}
+.status.error{border-color:#ff547088}.status.error .dot{background:var(--crit)}
+.iconbtn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.iconbtn:hover,.action:hover{background:var(--raised);border-color:#465064}
+.iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+.banner{display:none;align-items:center;justify-content:space-between;gap:14px;margin-bottom:var(--gap);padding:12px 14px;border:1px solid #ff547066;border-radius:10px;background:#3a1a24;color:#ffd0d8}
+.banner.show{display:flex}.banner p{max-width:110ch}
+.banner.info{border-color:#ffc45766;background:#35290f;color:#ffe6b3}.banner.info .action{display:none}
+.action{padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:650;white-space:nowrap}
+.action.primary{background:var(--cpu);border-color:var(--cpu);color:#08131f}
+.action.primary:hover{background:#79c5ff}
+.jump{display:none}
 
-.cpu-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
-.cpu-layout figure{margin:0;min-width:0}
-.package{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:13px;border:1px solid #3a4352;border-radius:12px;background:var(--well)}
-.package:before{content:"";position:absolute;inset:5px;pointer-events:none;opacity:.55;background:repeating-linear-gradient(90deg,var(--power) 0 3px,transparent 3px 8px) top/calc(100% - 16px) 4px no-repeat}
-.package:after{content:"";position:absolute;left:4px;bottom:4px;border:6px solid transparent;border-left-color:var(--power);border-bottom-color:var(--power)}
-.ccd{--heat:var(--line);padding:7px;border:1.5px solid var(--heat);border-radius:8px;background:var(--surface);transition:border-color .3s}
-.ccd.cool{--heat:var(--line)}.ccd.warm{--heat:var(--warm)}.ccd.hot{--heat:var(--hot)}.ccd.crit{--heat:var(--crit)}
-.ccd-head{display:flex;justify-content:space-between;gap:6px;margin-bottom:6px;font:11px var(--sans);color:var(--muted)}
-.ccd-head b{color:var(--text);font-weight:650}
-.cores{display:grid;grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);grid-template-rows:repeat(3,38px);gap:4px}
-.core{position:relative;overflow:hidden;border-radius:5px;background:#0a0d12;border:1px solid var(--line);--load:0%}
-.core i{position:absolute;left:0;right:0;bottom:0;height:var(--load);background:var(--fill,#1d4f8f);box-shadow:inset 0 1.5px 0 #9fdcff70;transition:height .45s,background-color .45s}
-.core span,.core b{position:absolute;line-height:1;text-shadow:0 0 3px #000,0 0 6px #000a}
-.core span{left:4px;top:4px;color:#c3ccda;font-size:9px}.core b{right:4px;bottom:5px;font-size:11px}
-.l3{grid-column:2;grid-row:1/4;display:grid;place-items:center;border-radius:3px;background:repeating-linear-gradient(0deg,#2b323e 0 2px,#1b2029 2px 5px);color:var(--muted);font-size:9px}
-.l3 em{font-style:normal;background:var(--surface);padding:2px 1px;border-radius:2px}
-.iod{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:10px}
-.iod b,.iod strong{color:var(--text);font-weight:650}
-.chip-note{margin-top:7px;color:var(--dim);font-size:11px}
-.cpu-side{min-width:0}.big{display:flex;align-items:baseline;gap:8px;min-width:0}
-.big strong{font-size:clamp(38px,3vw,54px);line-height:1;font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--cpu)}
+/* layout */
+.board{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:var(--gap);align-items:start}
+.main-col{display:grid;gap:var(--gap);min-width:0}
+.row{display:grid;gap:var(--gap)}
+.row-chips{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+.row-live{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row-platform{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}
+.panel{min-width:0;display:flex;flex-direction:column;padding:12px 14px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);scroll-margin-top:12px}
+.panel-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:9px}
+.panel-head h2{font-size:15px;font-weight:700;font-stretch:112%}
+.panel-head span{margin-left:auto;color:var(--dim);font-size:12px}
+
+/* big readings */
+.big{display:flex;align-items:baseline;gap:8px;min-width:0}
+.big strong{font-size:clamp(40px,3.6vw,60px);line-height:1;font-weight:700;font-stretch:122%;letter-spacing:-.02em;white-space:nowrap}
 .big span{color:var(--muted);font-size:13px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 13px;margin-top:12px}
-.facts dt{color:var(--dim);font-size:11px}.facts dd{font-size:17px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cpuPower{color:var(--power)}#gpuPower{color:var(--power)}
-.gpu-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px;align-items:start}
-.gpu-primary,.gpu-side{min-width:0}
-#gpuCard .big strong{color:var(--gpu)}
-.therms{display:grid;gap:7px;margin-top:12px}
-.therm{display:grid;grid-template-columns:56px minmax(0,1fr) 55px;align-items:center;gap:8px;color:var(--muted);font-size:11px}
-.therm b{text-align:right;color:var(--text);font-weight:650}
-.therm.warm b,.therm.hot b,.therm.crit b{color:var(--heat)}
-.track{position:relative;height:7px;border-radius:2px;background:var(--well);overflow:hidden}
-.track i{display:block;width:0;height:100%;border-radius:2px;background:var(--heat,var(--cool));transition:width .35s}
-.track:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#fff4}
-.therm.warm{--heat:var(--warm)}.therm.hot{--heat:var(--hot)}.therm.crit{--heat:var(--crit)}
-.net-spark{display:block;width:100%;height:28px;margin-top:5px}
-#networkCard .quick-stat{display:block}
-#networkCard .quick-stat strong{display:block;text-align:right}
-.board-temps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:9px 0}
-.board-temps .sensor-row{font-size:11px}
-.kpi-power-setup{align-self:flex-start;margin-top:2px;padding:5px 9px;border-radius:7px;font-size:11px}
-@media(max-width:1480px){.cpu-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.gpu-layout{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.cpu-layout,.gpu-layout{grid-template-columns:1fr}.package{max-width:100%}}
-@media(max-width:640px){.cores{grid-template-rows:repeat(3,34px)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big strong.idle{color:var(--dim);font-weight:200}
+.row-live>.panel{container-type:inline-size}
+.row:has(details[open]){align-items:start}
+.spark{display:block;width:100%;height:46px;margin-top:6px;border-bottom:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin-top:10px}
+.facts dt{color:var(--dim);font-size:11.5px}
+.facts dd{font-size:18px;font-weight:600;font-stretch:108%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cool,.warm,.hot,.crit{--heat:var(--cool)}
+.warm{--heat:var(--warm)}.hot{--heat:var(--hot)}.crit{--heat:var(--crit)}
+dd.warm,dd.hot,dd.crit{color:var(--heat)}
 
+/* processor map */
+#cpuCard{container-type:inline-size}
+.cpu-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.package{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px;border:1px solid #3a4352;border-radius:14px;background:var(--well)}
+.package::before{content:"";position:absolute;inset:5px;pointer-events:none;opacity:.55;background:repeating-linear-gradient(90deg,var(--power) 0 3px,transparent 3px 8px) top/calc(100% - 16px) 4px no-repeat,repeating-linear-gradient(90deg,var(--power) 0 3px,transparent 3px 8px) bottom/calc(100% - 16px) 4px no-repeat,repeating-linear-gradient(0deg,var(--power) 0 3px,transparent 3px 8px) left/4px calc(100% - 16px) no-repeat,repeating-linear-gradient(0deg,var(--power) 0 3px,transparent 3px 8px) right/4px calc(100% - 16px) no-repeat}
+.package::after{content:"";position:absolute;left:4px;bottom:4px;border:6px solid transparent;border-left-color:var(--power);border-bottom-color:var(--power)}
+.ccd{--heat:var(--line);padding:8px;border:1.5px solid var(--heat);border-radius:8px;background:var(--surface);transition:border-color .4s}
+.ccd-head{display:flex;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:11.5px;color:var(--muted)}
+.ccd-head b{color:var(--text)}
+.cores{display:grid;grid-template-columns:minmax(0,1fr) 15px minmax(0,1fr);grid-template-rows:repeat(3,44px);gap:5px}
+.core{position:relative;overflow:hidden;border-radius:5px;background:#0a0d12;border:1px solid var(--line);--load:0%}
+.core i{position:absolute;left:0;right:0;bottom:0;height:var(--load);background:var(--fill,#1d4f8f);box-shadow:inset 0 1.5px 0 #9fdcff70;transition:height .5s,background-color .5s}
+.core span,.core b{position:absolute;line-height:1;text-shadow:0 0 3px #000,0 0 6px #000a}
+.core span{left:5px;top:5px;color:#c3ccda;font-size:10px}
+.core b{right:5px;bottom:6px;font-size:14px;font-stretch:108%}
+.l3{grid-column:2;grid-row:1/4;display:grid;place-items:center;border-radius:3px;background:repeating-linear-gradient(0deg,#2b323e 0 2px,#1b2029 2px 5px);color:var(--muted);font-size:10px}
+.l3 em{font-style:normal;background:var(--surface);padding:2px 1px;border-radius:2px}
+.iod{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);font-size:11.5px}
+.iod b{color:var(--text)}.iod strong{color:var(--text);font-size:12px}
+.chip-note{margin-top:8px;color:var(--dim);font-size:11.5px}
+
+/* temperature bars */
+.therms{display:grid;gap:7px;margin-top:12px}
+.therm{display:grid;grid-template-columns:56px minmax(0,1fr) 62px;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.therm b{text-align:right;color:var(--text)}
+.therm.warm b,.therm.hot b,.therm.crit b{color:var(--heat)}
+.track{position:relative;height:8px;border-radius:2px;background:var(--well)}
+.track i{display:block;width:0;height:100%;border-radius:2px;background:var(--heat,var(--cool));transition:width .4s}
+.track::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#fff6}
+
+/* expandable sensors */
+.advanced{margin-top:auto;padding-top:10px}
+.advanced summary{display:flex;align-items:center;gap:8px;padding:9px 0 0;border-top:1px solid var(--line);list-style:none;cursor:pointer;color:var(--muted);font-weight:600;font-size:12px}
+.advanced summary::-webkit-details-marker{display:none}
+.advanced summary::after{content:"";width:7px;height:7px;margin-left:auto;margin-right:3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.advanced[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.advanced summary:hover{color:var(--text)}
+.advanced summary span{font-weight:400;color:var(--dim)}
+.advanced-content{padding-top:10px;max-height:340px;overflow:auto}
+.sensor-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));column-gap:16px}
+.sensor-row,.quick-stat{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:5px 0;border-bottom:1px solid #2b323e99;font-size:12px}
+.sensor-row span,.quick-stat span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.sensor-row b,.quick-stat strong{white-space:nowrap}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));column-gap:16px;margin-bottom:10px}
+.empty{color:var(--muted);font-size:12px;padding:4px 0}
+
+/* frame rate, power, memory, network */
+.sub{margin-top:6px;color:var(--muted);font-size:12px}
+.sub b{color:var(--text)}
+#powerCard .big strong{color:var(--power);font-size:min(52px,16cqi)}
+#powerCard .big strong.unavailable{color:var(--muted);font-size:min(26px,9.5cqi);letter-spacing:0;white-space:normal}
+#powerCard .big strong.unavailable+span{display:none}
+#powerCard .action{align-self:flex-start;margin-top:auto}
+.meter-state{margin:8px 0 12px;color:var(--dim);font-size:11.5px}
+.mem{margin-bottom:12px}
+.mem-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mem-line span{color:var(--muted);font-size:12px}
+.mem-line strong{font-size:18px;font-stretch:108%;white-space:nowrap}
+.bar{--seg:32;position:relative;height:14px;margin:6px 0 4px;background:var(--well)}
+.bar i{display:block;width:0;height:100%;background:var(--cpu);transition:width .4s}
+.bar.gpu{--seg:12}.bar.gpu i{background:var(--gpu)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100% / var(--seg) - 2px),var(--surface) calc(100% / var(--seg) - 2px) calc(100% / var(--seg)))}
+.mem small{color:var(--dim);font-size:11px}
+.net{margin-bottom:10px}.net .mem-line,.mem .mem-line{flex-wrap:wrap;row-gap:0}
+.net .mem-line strong{font-size:20px}
+.net .spark{height:40px;margin-top:4px}
+
+/* cooling, storage, board */
+.fan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px}
+.fan{display:flex;align-items:center;gap:10px;min-width:0}
+.rotor{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--well)}
+.rotor g{transform-origin:20px 20px;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fan div{min-width:0}
+.fan .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11.5px}
+.fan b{font-size:17px}.fan small{color:var(--dim);font-size:11px;margin-left:3px}
+.device{margin-bottom:12px}
+.device .track{margin-top:5px;height:6px}
+.device .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.device .temp{font-size:18px;color:var(--heat);white-space:nowrap}
+.device small{color:var(--dim);font-size:11px}
+.board-name{font-weight:650;font-size:14px}
+.board-temps{margin-top:8px}
+
+/* hot temperature column */
+.rail{position:sticky;top:10px;max-height:calc(100vh - 20px)}
+.hot-list{display:flex;flex-direction:column;gap:12px;overflow:auto;min-height:60px}
+.hot-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:end}
+.hot-item .source{color:var(--dim);font-size:11px}
+.hot-item .name{grid-column:1;overflow-wrap:anywhere;font-size:12px;line-height:1.3}
+.hot-item .value{grid-column:2;grid-row:1/3;color:var(--heat);font-size:24px;line-height:1.1;font-stretch:112%;white-space:nowrap}
+.hot-item .track{grid-column:1/-1;height:4px;margin-top:3px}
+.hot-item .track::after{display:none}
+.hot-empty{color:var(--muted);padding:6px 0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:2px;background:var(--heat)}
+
+.footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;color:var(--dim);font-size:11.5px}
+
+/* settings */
+.modal-backdrop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:#05070ad6}
+.modal-backdrop.open{display:flex}
+.modal{width:min(600px,100%);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 24px 70px #000a}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:16px;font-stretch:112%}
+.modal-head .iconbtn{font-size:20px}
+.modal-body{padding:16px 18px 18px}
+.modal-body h4{margin:0 0 10px;font-size:13px}
+.modal-body h4.later{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.field{margin-bottom:12px}
+.field label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
+.field input:not([type=checkbox]),.field select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--well)}
+.help{margin-top:5px;color:var(--dim);font-size:11.5px}
+.auto-toggle{display:flex!important;align-items:center;gap:8px;margin:0!important;color:var(--text)!important;cursor:pointer}
+.auto-toggle input{width:16px;height:16px;accent-color:var(--cpu)}
+.note{margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--well);color:var(--muted);font-size:12px}
+.modal-error{display:none;margin-top:12px;color:#ffd0d8;font-size:12px}.modal-error.show{display:block}
+.modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+@container (max-width:540px){.cpu-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1300px){.row-live{grid-template-columns:repeat(2,minmax(0,1fr))}.row-platform{grid-template-columns:repeat(2,minmax(0,1fr))}.row-platform>:first-child{grid-column:1/-1}.fan-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+@media(max-width:1180px){.board{grid-template-columns:minmax(0,1fr)}.main-col{display:contents}.row-chips{order:1}.rail{order:2;position:static;max-height:none}.row-live{order:3}.row-platform{order:4}.hot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 22px}}
+@media(max-width:900px){.row-chips{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.shell{width:calc(100% - 20px)}.topmeta{width:100%;margin-left:0;gap:8px 12px}.topmeta .extra{display:none}.topmeta .iconbtn:first-of-type{margin-left:auto}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live,.row-platform{grid-template-columns:minmax(0,1fr)}.panel{padding:12px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:4px}.banner.show{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.rotor g{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="shell" id="appShell">
-<a class="home-link" href="../../index.html">← MAKSOFT HTML TOOLS</a>
-<header class="app-header"><div class="brand"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 42 13v22L24 45 6 35V13Z" fill="#14243d" stroke="#68a8ff" stroke-width="1.5"/><circle cx="24" cy="24" r="10" fill="#18365c" stroke="#68a8ff" stroke-width="1.7"/><circle cx="24" cy="24" r="5.5" fill="#ffbd73"/></svg><div><div class="brand-title">ARC CORE TELEMETRY</div><div class="brand-sub">HARDWARE OVERVIEW · THE-DARK-HERO</div></div></div>
-<div class="header-meta"><div class="meta"><span>Host</span><strong id="hostName">THE-DARK-HERO</strong></div><div class="meta"><span>Readings</span><strong id="sensorCount">—</strong></div><div class="meta"><span>Updated</span><strong id="lastUpdate">WAITING</strong></div><div class="status busy" id="connectionStatus"><i class="dot"></i><span id="statusText">CONNECTING</span></div><button class="iconbtn" id="refreshBtn" title="Refresh sensors" aria-label="Refresh sensors">↻</button><button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button></div></header>
-
-<section class="section-title" id="overview"><div><div class="section-kicker">SYSTEM OVERVIEW</div><h1>Hardware at a glance</h1><p>Essentials first · advanced sensor readings stay collapsed until opened.</p></div><nav class="nav-links"><a href="#hardware">Hardware</a><a href="#platform">Platform</a><a href="#hotTempsPanel">Hot temperatures</a></nav></section>
-
-<section class="kpi-grid" aria-label="System overview">
-<article class="kpi cpu"><div class="gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="44"/><circle class="gauge-arc" id="cpuArc" cx="50" cy="50" r="44"/></svg><div class="gauge-number" id="cpuUsage">—%</div></div><div class="kpi-copy"><span class="kpi-label">Processor load</span><strong class="kpi-name">Ryzen 9 5900X</strong><span class="kpi-sub">Effective clock · <b id="cpuClockHero">—</b></span></div></article>
-<article class="kpi gpu"><div class="gauge"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="gauge-track" cx="50" cy="50" r="44"/><circle class="gauge-arc" id="gpuArc" cx="50" cy="50" r="44"/></svg><div class="gauge-number" id="gpuUsage">—%</div></div><div class="kpi-copy"><span class="kpi-label">Graphics load</span><strong class="kpi-name">Radeon RX 6700 XT</strong><span class="kpi-sub">12 GB GDDR6 · Dedicated GPU</span></div></article>
-<article class="kpi power"><div class="kpi-copy"><span class="kpi-label">Whole PC · AC input</span><strong class="kpi-value unavailable" id="totalPower">Not connected</strong><span id="totalPowerDetail">Connect a wall-side meter for actual whole-PC watts.</span><span class="kpi-power-status" id="powerMeterStatus">METER REQUIRED</span><button class="action kpi-power-setup" id="setupMeter" type="button">Set up meter</button></div></article>
-<article class="kpi fps"><div class="kpi-copy"><span class="kpi-label">Live framerate</span><strong class="kpi-value" id="fpsCurrent">—</strong><span class="kpi-sub">FPS · session min / avg / peak<br><b id="fpsSession">— / — / —</b></span></div></article>
-</section>
-
-<div class="section-label" id="hardware">MAIN COMPONENTS · LIVE TELEMETRY</div>
-<section class="layout-main">
-<article class="card component-card" id="cpuCard">
-<div class="card-head"><span class="card-icon">▦</span><h2>AMD Ryzen 9 5900X</h2><span class="minor">12 CORES · 24 THREADS</span></div>
-<div class="card-body">
- <div class="cpu-layout">
-  <figure>
-   <div class="package">
-    <div class="ccd" id="ccd1Box"><div class="ccd-head"><span>CCD 1</span><b id="ccd1Temp">—</b></div><div class="cores" id="cores1"></div></div>
-    <div class="ccd" id="ccd2Box"><div class="ccd-head"><span>CCD 2</span><b id="ccd2Temp">—</b></div><div class="cores" id="cores2"></div></div>
-    <div class="iod"><strong>I/O die</strong><span>Fabric <b id="fclk">—</b></span><span>Memory controller <b id="uclk">—</b></span></div>
-   </div>
-   <figcaption class="chip-note" id="coreNote">Waiting for per-core load.</figcaption>
-  </figure>
-  <div class="cpu-side">
-   <div class="big"><strong id="cpuLoadCard">—</strong><span>load</span></div>
-   <dl class="facts">
-    <div><dt>Temperature</dt><dd id="cpuTemp">—</dd></div>
-    <div><dt>Package power</dt><dd id="cpuPower">—</dd></div>
-    <div><dt>Effective clock</dt><dd id="cpuClock">—</dd></div>
-    <div><dt>Core voltage</dt><dd id="cpuVolt">—</dd></div>
-   </dl>
-   <canvas id="cpuSpark" class="spark" aria-label="CPU load history"></canvas>
+<header class="topbar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 2v4M20 2v4M27 2v4M13 34v4M20 34v4M27 34v4M2 13h4M2 20h4M2 27h4M34 13h4M34 20h4M34 27h4" stroke="#e9bd5b" stroke-width="2"/><rect x="6" y="6" width="28" height="28" rx="6" fill="#171b22" stroke="#465064" stroke-width="1.5"/><rect x="11" y="11" width="8" height="10" rx="1.5" fill="#4fb2ff"/><rect x="21" y="11" width="8" height="10" rx="1.5" fill="#4fb2ff"/><rect x="11" y="23" width="18" height="6" rx="1.5" fill="#b59bff"/></svg>
+    <div><h1>ARC Core Telemetry</h1><p id="hostName">THE-DARK-HERO</p></div>
   </div>
- </div>
- <details class="advanced"><summary>All processor sensors <span id="cpuAdvancedCount"></span></summary><div class="advanced-content">
-  <div class="quick-grid">
-   <div class="quick-stat"><span>Die average</span><strong id="cpuDie">—</strong></div>
-   <div class="quick-stat"><span>CCD1 / CCD2</span><strong><span id="cpuCcd1">—</span> / <span id="cpuCcd2">—</span></strong></div>
-   <div class="quick-stat"><span>PPT</span><strong id="cpuPpt">—</strong></div>
-   <div class="quick-stat"><span>TDC</span><strong id="cpuTdc">—</strong></div>
-   <div class="quick-stat"><span>EDC</span><strong id="cpuEdc">—</strong></div>
-   <div class="quick-stat"><span>PPT limit</span><strong id="cpuPptLimit">—</strong></div>
-   <div class="quick-stat"><span>TDC / EDC limit</span><strong><span id="cpuTdcLimit">—</span> / <span id="cpuEdcLimit">—</span></strong></div>
+  <a class="home-link" href="../../index.html">Back to Maksoft tools</a>
+  <div class="topmeta">
+    <span class="status busy" id="connectionStatus"><i class="dot"></i><span id="statusText">Connecting</span></span>
+    <span class="extra"><b id="sensorCount">—</b> readings</span>
+    <span class="extra">Every <b id="refreshRate">—</b></span>
+    <span>Updated <b id="lastUpdate">—</b></span>
+    <button class="iconbtn" id="refreshBtn" title="Refresh sensors" aria-label="Refresh sensors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
+    <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
-  <div class="sensor-list" id="cpuSensorList"></div>
- </div></details>
-</div></article>
+</header>
 
-<article class="card component-card" id="gpuCard">
-<div class="card-head"><span class="card-icon">▧</span><h2>Radeon RX 6700 XT</h2><span class="minor">12 GB GDDR6</span></div>
-<div class="card-body">
- <div class="gpu-layout">
-  <div class="gpu-primary">
-   <div class="big"><strong id="gpuLoadCard">—</strong><span>load</span></div>
-   <div class="therms">
-    <div class="therm" id="gpuTempTherm"><span>Edge</span><div class="track"><i id="gpuTempBar"></i></div><b id="gpuTemp">—</b></div>
-    <div class="therm" id="gpuHotTherm"><span>Hotspot</span><div class="track"><i id="gpuHotBar"></i></div><b id="gpuHot">—</b></div>
-    <div class="therm" id="gpuMemoryTherm"><span>Memory</span><div class="track"><i id="gpuMemoryTempBar"></i></div><b id="gpuMemoryTemp">—</b></div>
-   </div>
-  </div>
-  <div class="gpu-side">
-   <dl class="facts">
-    <div><dt>Core clock</dt><dd id="gpuClock">—</dd></div>
-    <div><dt>Memory clock</dt><dd id="gpuMemoryClock">—</dd></div>
-    <div><dt>Board power</dt><dd id="gpuPower">—</dd></div>
-    <div><dt>Fan speed</dt><dd id="gpuFanSpeed">—</dd></div>
-    <div><dt>VRAM allocated</dt><dd id="vramShort">—</dd></div>
-   </dl>
-   <canvas id="gpuSpark" class="spark" aria-label="GPU load history"></canvas>
-  </div>
- </div>
- <details class="advanced"><summary>All graphics sensors <span id="gpuAdvancedCount"></span></summary><div class="advanced-content">
-  <div class="quick-grid">
-   <div class="quick-stat"><span>Fan PWM</span><strong id="gpuFanPwm">—</strong></div>
-   <div class="quick-stat"><span>D3D usage</span><strong id="gpuD3D">—</strong></div>
-   <div class="quick-stat"><span>Memory controller</span><strong id="gpuMemController">—</strong></div>
-   <div class="quick-stat"><span>PCIe link</span><strong id="pcieSpeed">—</strong></div>
-  </div>
-  <div class="sensor-list" id="gpuSensorList"></div>
- </div></details>
-</div></article>
+<div class="banner" id="errorBanner" role="status"><p id="errorText"></p><button class="action" id="bannerSettings">Open settings</button></div>
+<nav class="jump" aria-label="Jump to section"><a href="#cpuCard">Processor</a><a href="#gpuCard">Graphics</a><a href="#hotTempsPanel">Hot temperatures</a><a href="#ramCard">Memory</a><a href="#coolingCard">Cooling</a></nav>
 
-<aside class="card hot-panel" id="hotTempsPanel" aria-live="polite"><div class="card-head"><span class="card-icon">♨</span><h2>Hot temperatures · above 70°C</h2><span class="minor" id="hotTempCount">0</span></div><div class="card-body"><div class="hot-temperature-list" id="hotTempStrip"><div class="hot-temperature-empty">Waiting for temperature sensors…</div></div><div class="card-foot">Only readings strictly above 70°C are listed.</div></div></aside>
-</section>
+<main class="board">
+<div class="main-col">
+  <div class="row row-chips">
+    <section class="panel" id="cpuCard" aria-label="Processor">
+      <div class="panel-head"><h2>Ryzen 9 5900X</h2><span>12 cores, 24 threads</span></div>
+      <div class="cpu-layout">
+        <figure>
+          <div class="package">
+            <div class="ccd" id="ccd1Box"><div class="ccd-head"><span>CCD 1</span><b id="ccd1Temp">—</b></div><div class="cores" id="cores1"></div></div>
+            <div class="ccd" id="ccd2Box"><div class="ccd-head"><span>CCD 2</span><b id="ccd2Temp">—</b></div><div class="cores" id="cores2"></div></div>
+            <div class="iod"><strong>I/O die</strong><span>Fabric <b id="fclk">—</b></span><span>Memory controller <b id="uclk">—</b></span></div>
+          </div>
+          <figcaption class="chip-note" id="coreNote">Waiting for per-core load.</figcaption>
+        </figure>
+        <div>
+          <div class="big"><strong class="idle" id="cpuUsage">—</strong><span>load</span></div>
+          <canvas id="cpuSpark" class="spark" role="img" aria-label="CPU load history"></canvas>
+          <dl class="facts">
+            <div><dt>Temperature</dt><dd id="cpuTemp">—</dd></div>
+            <div><dt>Package power</dt><dd id="cpuPower">—</dd></div>
+            <div><dt>Effective clock</dt><dd id="cpuClock">—</dd></div>
+            <div><dt>Core voltage</dt><dd id="cpuVolt">—</dd></div>
+          </dl>
+        </div>
+      </div>
+      <details class="advanced"><summary>All processor sensors <span id="cpuAdvancedCount"></span></summary><div class="advanced-content"><div class="quick-grid"><div class="quick-stat"><span>Die average</span><strong id="cpuDie">—</strong></div><div class="quick-stat"><span>CCD1 / CCD2</span><strong><span id="cpuCcd1">—</span> / <span id="cpuCcd2">—</span></strong></div><div class="quick-stat"><span>PPT</span><strong id="cpuPpt">—</strong></div><div class="quick-stat"><span>TDC</span><strong id="cpuTdc">—</strong></div><div class="quick-stat"><span>EDC</span><strong id="cpuEdc">—</strong></div><div class="quick-stat"><span>PPT limit</span><strong id="cpuPptLimit">—</strong></div><div class="quick-stat"><span>TDC limit</span><strong id="cpuTdcLimit">—</strong></div><div class="quick-stat"><span>EDC limit</span><strong id="cpuEdcLimit">—</strong></div></div><div class="sensor-list" id="cpuSensorList"></div></div></details>
+    </section>
 
-<div class="section-label" id="platform">PLATFORM · MEMORY · CONNECTIVITY</div>
-<section class="platform-grid">
-<article class="card" id="ramCard"><div class="card-head"><span class="card-icon">▤</span><h2>System memory</h2><span class="minor">32 GB DDR4</span></div><div class="card-body"><div class="metric-box"><div class="label">Physical RAM used</div><div class="value" id="ramUsed">Not exposed / 32 GB</div><div class="hint" id="ramPercent">Awaiting HWiNFO memory usage sensor</div><div class="bar"><i id="ramBar"></i></div></div><div class="quick-grid"><div class="quick-stat"><span>Memory clock</span><strong id="ramClock">—</strong></div><div class="quick-stat"><span>DRAM read</span><strong id="dramRead">—</strong></div><div class="quick-stat"><span>DRAM write</span><strong id="dramWrite">—</strong></div></div><details class="advanced"><summary>Advanced memory sensors</summary><div class="advanced-content"><div class="sensor-list" id="ramSensorList"></div></div></details></div></article>
-<article class="card" id="vramCard"><div class="card-head"><span class="card-icon">▤</span><h2>Graphics memory</h2><span class="minor">12 GB GDDR6</span></div><div class="card-body"><div class="metric-box"><div class="label">VRAM allocated</div><div class="value" id="vramUsed">— / 12 GB</div><div class="hint" id="vramPercent">Waiting for VRAM sensor</div><div class="bar"><i id="vramBar"></i></div></div><details class="advanced"><summary>Advanced VRAM sensors</summary><div class="advanced-content"><div class="sensor-list" id="vramSensorList"></div></div></details></div></article>
-<article class="card" id="boardCard"><div class="card-head"><span class="card-icon">▦</span><h2>Motherboard</h2><span class="minor">X570 · AM4</span></div><div class="card-body"><div class="board-summary"><strong>ASUS ROG CROSSHAIR VIII DARK HERO</strong><span>AMD X570 CHIPSET · AM4 PLATFORM</span></div><div class="board-temps" id="boardTemps"></div><details class="advanced"><summary>Motherboard sensors</summary><div class="advanced-content"><div class="sensor-list" id="boardSensorList"></div></div></details></div></article>
-<article class="card" id="networkCard"><div class="card-head"><span class="card-icon">⌁</span><h2>Network traffic</h2><span class="minor" id="networkStatus">WAITING</span></div><div class="card-body"><div class="network-rates"><div class="quick-stat"><span>↑ Upload</span><strong id="netUpload">—</strong><canvas id="upSpark" class="net-spark spark" aria-label="Upload history"></canvas></div><div class="quick-stat"><span>↓ Download</span><strong id="netDownload">—</strong><canvas id="downSpark" class="net-spark spark" aria-label="Download history"></canvas></div></div></div></article>
-<article class="card" id="coolingCard"><div class="card-head"><span class="card-icon">✥</span><h2>Cooling system</h2><span class="minor" id="fanCount">— FANS</span></div><div class="card-body"><div class="fan-grid" id="fanGrid"><div class="hot-temperature-empty">Waiting for fan RPM readings…</div></div></div></article>
-<article class="card" id="storageCard"><div class="card-head"><span class="card-icon">▣</span><h2>Storage thermals</h2><span class="minor" id="driveCount">— DRIVES</span></div><div class="card-body"><div class="device-list" id="storageList"><div class="hot-temperature-empty">Waiting for NVMe temperature readings…</div></div></div></article>
-</section>
-<div class="error-banner" id="errorBanner" role="status"></div>
-<footer class="footer"><span>ARC CORE TELEMETRY · MAKSOFT</span><span>HWiNFO READ-ONLY · WHOLE-PC POWER FROM AN AC METER</span><span id="temperatureReadingCount">— TEMPERATURE READINGS</span></footer>
+    <section class="panel" id="gpuCard" aria-label="Graphics card">
+      <div class="panel-head"><h2>Radeon RX 6700 XT</h2><span>12 GB GDDR6</span></div>
+      <div class="big"><strong class="idle" id="gpuUsage">—</strong><span>load</span></div>
+      <canvas id="gpuSpark" class="spark" role="img" aria-label="GPU load history"></canvas>
+      <div class="therms">
+        <div class="therm"><span>Edge</span><div class="track"><i id="gpuTempBar"></i></div><b id="gpuTemp">—</b></div>
+        <div class="therm"><span>Hotspot</span><div class="track"><i id="gpuHotBar"></i></div><b id="gpuHot">—</b></div>
+        <div class="therm"><span>Memory</span><div class="track"><i id="gpuMemoryTempBar"></i></div><b id="gpuMemoryTemp">—</b></div>
+      </div>
+      <dl class="facts">
+        <div><dt>Core clock</dt><dd id="gpuClock">—</dd></div>
+        <div><dt>Memory clock</dt><dd id="gpuMemoryClock">—</dd></div>
+        <div><dt>Power</dt><dd id="gpuPower">—</dd></div>
+        <div><dt>Fan</dt><dd id="gpuFanSpeed">—</dd></div>
+      </dl>
+      <details class="advanced"><summary>All graphics sensors <span id="gpuAdvancedCount"></span></summary><div class="advanced-content"><div class="quick-grid"><div class="quick-stat"><span>Fan PWM</span><strong id="gpuFanPwm">—</strong></div><div class="quick-stat"><span>D3D usage</span><strong id="gpuD3D">—</strong></div><div class="quick-stat"><span>Memory controller</span><strong id="gpuMemController">—</strong></div><div class="quick-stat"><span>PCIe link</span><strong id="pcieSpeed">—</strong></div></div><div class="sensor-list" id="gpuSensorList"></div></div></details>
+    </section>
+  </div>
+
+  <div class="row row-live" id="platform">
+    <section class="panel" id="fpsCard">
+      <div class="panel-head"><h2>Frame rate</h2></div>
+      <div class="big"><strong class="idle" id="fpsCurrent">—</strong><span>FPS</span></div>
+      <canvas id="fpsSpark" class="spark" role="img" aria-label="Frame rate history"></canvas>
+      <p class="sub">Min / average / peak<br><b id="fpsSession">— / — / —</b></p>
+    </section>
+    <section class="panel" id="powerCard">
+      <div class="panel-head"><h2>Power from the wall</h2></div>
+      <div class="big"><strong class="unavailable" id="totalPower">Not connected</strong><span></span></div>
+      <p class="sub" id="totalPowerDetail">Connect a wall-side meter for actual whole-PC watts.</p>
+      <p class="meter-state" id="powerMeterStatus">Meter needed</p>
+      <button class="action" id="setupMeter">Set up meter</button>
+    </section>
+    <section class="panel" id="ramCard">
+      <div class="panel-head"><h2>Memory</h2></div>
+      <div class="mem"><div class="mem-line"><span>System RAM</span><strong id="ramUsed">—</strong></div><div class="bar"><i id="ramBar"></i></div><small id="ramPercent">Waiting for memory sensor</small></div>
+      <div class="mem"><div class="mem-line"><span>Graphics memory</span><strong id="vramUsed">—</strong></div><div class="bar gpu"><i id="vramBar"></i></div><small id="vramPercent">Waiting for VRAM sensor</small></div>
+      <details class="advanced"><summary>Memory sensors</summary><div class="advanced-content"><div class="quick-grid"><div class="quick-stat"><span>Memory clock</span><strong id="ramClock">—</strong></div><div class="quick-stat"><span>DRAM read</span><strong id="dramRead">—</strong></div><div class="quick-stat"><span>DRAM write</span><strong id="dramWrite">—</strong></div></div><div class="sensor-list" id="ramSensorList"></div><div class="sensor-list" id="vramSensorList"></div></div></details>
+    </section>
+    <section class="panel" id="networkCard">
+      <div class="panel-head"><h2>Network</h2></div>
+      <div class="net"><div class="mem-line"><span>Download</span><strong id="netDownload">—</strong></div><canvas id="downSpark" class="spark" role="img" aria-label="Download history"></canvas></div>
+      <div class="net"><div class="mem-line"><span>Upload</span><strong id="netUpload">—</strong></div><canvas id="upSpark" class="spark" role="img" aria-label="Upload history"></canvas></div>
+    </section>
+  </div>
+
+  <div class="row row-platform">
+    <section class="panel" id="coolingCard">
+      <div class="panel-head"><h2>Cooling</h2><span id="fanCount">— fans</span></div>
+      <div class="fan-grid" id="fanGrid"><div class="empty">Waiting for fan speed readings.</div></div>
+    </section>
+    <section class="panel" id="storageCard">
+      <div class="panel-head"><h2>Drives</h2><span id="driveCount">— drives</span></div>
+      <div id="storageList"><div class="empty">Waiting for drive temperatures.</div></div>
+    </section>
+    <section class="panel" id="boardCard">
+      <div class="panel-head"><h2>Motherboard</h2><span>X570, AM4</span></div>
+      <p class="board-name">ASUS ROG Crosshair VIII Dark Hero</p>
+      <div class="board-temps" id="boardTemps"></div>
+      <details class="advanced"><summary>Motherboard sensors</summary><div class="advanced-content"><div class="sensor-list" id="boardSensorList"></div></div></details>
+    </section>
+  </div>
+</div>
+
+<aside class="panel rail" id="hotTempsPanel">
+  <div class="panel-head"><h2>Above 70 °C</h2><span id="hotTempCount">0 readings</span></div>
+  <div class="hot-list" id="hotTempStrip"><div class="hot-empty">Waiting for temperature sensors.</div></div>
+  <div class="legend"><span class="warm"><i></i>Over 70</span><span class="hot"><i></i>80 and up</span><span class="crit"><i></i>90 and up</span></div>
+</aside>
+</main>
+
+<footer class="footer"><span>Reads HWiNFO only. Whole-PC watts come from a wall meter.</span><span id="temperatureReadingCount">— temperature readings</span></footer>
 </div>
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal">
 <div class="modal-head"><h3 id="settingsTitle">Dashboard settings</h3><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div>
-<div class="modal-body"><div class="section-kicker">HWiNFO TELEMETRY</div>
-<div class="field auto-field"><label class="auto-toggle"><input id="autoDetect" type="checkbox" checked><span>Auto-detect HWiNFO server</span></label><div class="help">This HTTPS dashboard needs HWiNFO REST API HTTPS enabled and its certificate trusted in this browser.</div></div>
-<div class="field"><label for="lanHost">Gaming PC LAN IP / hostname</label><input id="lanHost" type="text" inputmode="url" spellcheck="false" value="192.168.0.152"></div>
+<div class="modal-body"><h4>HWiNFO connection</h4>
+<div class="field"><label class="auto-toggle"><input id="autoDetect" type="checkbox" checked><span>Find the HWiNFO server automatically</span></label><div class="help">This HTTPS dashboard needs HWiNFO REST API HTTPS enabled and its certificate trusted in this browser.</div></div>
+<div class="field"><label for="lanHost">Gaming PC LAN IP or hostname</label><input id="lanHost" type="text" inputmode="url" spellcheck="false" value="192.168.0.152"></div>
 <div class="field"><label for="baseUrl">Manual HWiNFO API URL</label><input id="baseUrl" type="url" spellcheck="false" placeholder="https://192.168.0.152:8080"></div>
 <div class="field"><label for="pollMs">Refresh interval</label><select id="pollMs"><option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000" selected>2 seconds</option><option value="3000">3 seconds</option><option value="5000">5 seconds</option></select></div>
-<div class="section-kicker" style="margin:17px 0 10px">WHOLE-PC POWER METER</div>
-<div class="power-setup-note">For actual whole-PC AC input watts, connect the PC's mains cable through a power meter that exposes live watts to Home Assistant. CPU + GPU addition is deliberately not used. Keep the PC as the only load on the monitored outlet for PC-only watts.</div>
-<div class="field" style="margin-top:10px"><label for="haPowerUrl">Home Assistant HTTPS URL</label><input id="haPowerUrl" type="url" placeholder="https://homeassistant.example.com"></div>
+<h4 class="later">Whole-PC power meter</h4>
+<p class="note">For actual whole-PC watts, plug the PC into a power meter that reports live watts to Home Assistant. CPU and GPU power are not added together as a stand-in. Keep the PC as the only load on that outlet.</p>
+<div class="field"><label for="haPowerUrl">Home Assistant HTTPS URL</label><input id="haPowerUrl" type="url" placeholder="https://homeassistant.example.com"></div>
 <div class="field"><label for="haPowerEntity">Power sensor entity ID</label><input id="haPowerEntity" type="text" placeholder="sensor.pc_outlet_power"></div>
-<div class="field"><label for="haPowerToken">Long-Lived Access Token</label><input id="haPowerToken" type="password" autocomplete="new-password" placeholder="Token kept only for this browser tab"><div class="help">The token is held in this tab's session storage. It is not committed to GitHub or saved in dashboard local settings.</div></div>
-<div class="help">Home Assistant must be reachable over HTTPS and allow CORS from https://magi619.github.io. Add that origin under Settings → System → Network → HTTP server → CORS allowed origins.</div>
-<div class="modal-actions"><button class="action" id="openApiBtn">OPEN HWiNFO API</button><button class="action" id="testHaPowerBtn">TEST POWER SENSOR</button><button class="action" id="cancelSettings">CANCEL</button><button class="action primary" id="saveSettings">SAVE & CONNECT</button></div>
-</div></div></div><script>
-
-
-
-
+<div class="field"><label for="haPowerToken">Long-lived access token</label><input id="haPowerToken" type="password" autocomplete="new-password" placeholder="Token kept only for this browser tab"><div class="help">The token is held in this tab's session storage. It is not committed to GitHub or saved in dashboard local settings.</div></div>
+<div class="help">Home Assistant must be reachable over HTTPS and allow CORS from https://magi619.github.io. Add that origin under Settings, System, Network, HTTP server, CORS allowed origins.</div>
+<p class="modal-error" id="modalError" role="alert"></p>
+<div class="modal-actions"><button class="action" id="openApiBtn">Open HWiNFO API</button><button class="action" id="testHaPowerBtn">Test power sensor</button><button class="action" id="cancelSettings">Cancel</button><button class="action primary" id="saveSettings">Save and connect</button></div>
+</div></div></div>
+<script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id),get=(key)=>{try{return localStorage.getItem(key)}catch(e){return null}},put=(key,value)=>{try{localStorage.setItem(key,value)}catch(e){}};
@@ -375,14 +351,14 @@ let lanHost=savedLan,autoDetect=get("arc_hwi_auto")!=="0",baseUrl=get("arc_hwi_b
 let haPowerUrl=get("arc_power_ha_url")||"",haPowerEntity=get("arc_power_ha_entity")||"",haPowerToken="";
 try{haPowerToken=sessionStorage.getItem("arc_power_ha_token")||""}catch(e){}
 let haPowerInFlight=false,pollTimer=null,inFlight=false,paused=false,rows=[],unitMap=new Map(),sampleCount=0,fpsMin=null,fpsMax=null,fpsSum=0,fpsN=0;
-const history={cpu:[],gpu:[],fps:[],up:[],down:[]},maxHistory=60;
+const history={cpu:[],gpu:[],fps:[],down:[],up:[]},maxHistory=60;
 function txt(id,value){const el=$(id);if(el)el.textContent=value}
 function n(v){if(v===null||v===undefined)return null;if(typeof v==="number")return Number.isFinite(v)?v:null;const s=String(v).trim().replace(/,/g,"").replace(/[^0-9.+\-eE]/g,"");if(!s||s==="-"||s==="+")return null;const x=Number(s);return Number.isFinite(x)?x:null}
 function f(v,d){return v===null||v===undefined||!Number.isFinite(v)?"—":v.toFixed(d===undefined?1:d)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setStatus(kind,label){$("connectionStatus").className="status "+kind;txt("statusText",label)}
-function error(message,info){const el=$("errorBanner");el.textContent=message;el.className="error-banner show"+(info?" info":"")}
-function clearError(){$("errorBanner").className="error-banner";$("errorBanner").textContent=""}
+function error(message,info){txt("errorText",message);$("errorBanner").className="banner show"+(info?" info":"");if($("settingsModal").classList.contains("open")){txt("modalError",message);$("modalError").classList.add("show")}}
+function clearError(){$("errorBanner").className="banner";txt("errorText","")}
 function cleanHost(v){return String(v||"").trim().replace(/^https?:\/\//i,"").split("/")[0].replace(/:\d+$/,"")}
 function loopback(h){return !h||h==="localhost"||h==="127.0.0.1"||h==="::1"}
 function privateHost(h){return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)||h.endsWith(".local")||loopback(h)}
@@ -403,7 +379,7 @@ async function jsonAt(origin,path,timeout){
 }
 async function pingAt(origin){const p=await jsonAt(origin,"/api/ping",1800);if(p.pong!==true)throw new Error("Unexpected HWiNFO ping response");return p}
 async function autoConnect(){
- const list=candidates(),failed=[];setStatus("busy","AUTO-DETECT");
+ const list=candidates(),failed=[];setStatus("busy","Finding your PC");
  for(const candidate of list){try{await pingAt(candidate);baseUrl=candidate;put("arc_hwi_base",baseUrl);$("baseUrl").value=baseUrl;return candidate}catch(e){failed.push(candidate)}}
  throw new Error("No HWiNFO server responded. Tried: "+failed.join(", ")+". For this HTTPS Maksoft page, enable HTTPS in HWiNFO, bind the REST API to "+lanHost+", and trust its certificate on this device.");
 }
@@ -446,7 +422,7 @@ function pick(patterns,opts){
  for(const r of rows){if(r.value===null)continue;const t=label(r);if(opts.scope&&!opts.scope.test(r.sensor))continue;if(opts.exclude&&opts.exclude.test(t))continue;let score=0;for(let i=0;i<patterns.length;i++)if(patterns[i].test(t))score=Math.max(score,patterns.length-i+10);if(opts.prefer&&opts.prefer.test(r.sensor))score+=3;if(score>scoreBest){scoreBest=score;best=r}}
  return scoreBest>0?best:null;
 }
-function display(r,defaultUnit){if(!r)return "—";const u=r.unit||defaultUnit||"";return f(r.value,u==="%"?0:1)+(u?" "+u:"")}
+function display(r,defaultUnit){if(!r)return "—";const u=r.unit||defaultUnit||"";return f(r.value,u==="%"||u==="MHz"||u==="RPM"?0:u==="V"?3:1)+(u?" "+u:"")}
 function gb(r){if(!r||r.value===null)return null;const u=(r.unit||"").toLowerCase();if(u==="gb"||u==="gib")return r.value;if(u==="mb"||u==="mib")return r.value/1024;if(u==="kb"||u==="kib")return r.value/1048576;if(u==="b"||u==="bytes")return r.value/1073741824;return null}
 function pickMax(patterns,opts){
  opts=opts||{};let best=null,scoreBest=-1;
@@ -483,7 +459,7 @@ function metrics(){
   gt:pick([/gpu temperature/,/gpu core temperature/,/gpu edge temperature/],{scope:gpu,exclude:/hot spot|junction|memory/}),
   gh:pick([/gpu hot spot temperature/,/hot spot temperature/,/hotspot temperature/],{scope:gpu}),
   gmt:pick([/gpu memory junction temperature/,/gpu memory temperatures \(avg\)/],{scope:gpu}),
-  gp:pick([/total graphics power \(tgp\)/,/gpu total board power/,/gpu board power/,/gpu ppt/,/gpu power/],{scope:gpu}),
+  gp:pick([/total graphics power \(tgp\)/,/gpu total board power/,/gpu board power/,/gpu ppt/,/gpu power/,/total board power/,/gpu asic power/],{scope:gpu}),
   gc:pick([/gpu clock/],{scope:gpu,exclude:/memory|effective/}),gmemClock:pick([/gpu memory clock/],{scope:gpu}),
   gD3D:pick([/gpu d3d usage/],{scope:gpu}),gMemController:pick([/gpu memory controller utilization/],{scope:gpu}),
   gFan:pick([/gpu fan/],{scope:gpu}),gFanPWM:pick([/gpu fan pwm/],{scope:gpu}),pcie:pick([/pcie link speed/],{scope:gpu}),
@@ -499,42 +475,25 @@ function metrics(){
   nu:pickMax([/current up rate/],{exclude:/fps|framerate|gpu/i}),nd:pickMax([/current dl rate/],{exclude:/fps|framerate|gpu/i})
  };
 }
-function spark(id,arr,color){const c=$(id);if(!c)return;const r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(100,r.width),h=c.clientHeight||34;c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);if(arr.length<2)return;const min=Math.min.apply(null,arr),max=Math.max.apply(null,arr),range=max-min||1;x.beginPath();arr.forEach((v,i)=>{const px=i/(arr.length-1)*w,py=h-4-((v-min)/range)*(h-9);if(i)x.lineTo(px,py);else x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=1.8;x.shadowColor=color;x.shadowBlur=7;x.stroke();x.shadowBlur=0}
+function spark(id,arr,color,top){
+ const c=$(id);if(!c)return;const box=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.max(60,box.width),h=c.clientHeight||54;
+ c.width=w*d;c.height=h*d;const x=c.getContext("2d");x.scale(d,d);x.clearRect(0,0,w,h);
+ x.strokeStyle="#ffffff12";x.lineWidth=1;x.beginPath();x.moveTo(0,h/2+.5);x.lineTo(w,h/2+.5);x.stroke();
+ if(arr.length<2)return;const max=top||Math.max(1,...arr)*1.15,px=i=>i/(arr.length-1)*w,py=v=>h-1-Math.max(0,Math.min(1,v/max))*(h-4);
+ x.beginPath();arr.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));
+ x.strokeStyle=color;x.lineWidth=2;x.lineJoin="round";x.stroke();
+ x.lineTo(w,h);x.lineTo(0,h);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,color+"55");g.addColorStop(1,color+"05");x.fillStyle=g;x.fill();
+}
+function drawHistory(){spark("cpuSpark",history.cpu,"#4fb2ff",100);spark("gpuSpark",history.gpu,"#b59bff",100);spark("fpsSpark",history.fps,"#5fe0ae");spark("downSpark",history.down,"#55cbc4");spark("upSpark",history.up,"#e9bd5b")}
 function addHist(k,v){if(v===null||!Number.isFinite(v))return;history[k].push(v);if(history[k].length>maxHistory)history[k].shift()}
-function gauge(id,r){const v=r&&r.value!==null?Math.max(0,Math.min(100,r.value)):0;$(id).style.strokeDashoffset=String(222-(222*v/100));txt(id==="cpuArc"?"cpuUsage":"gpuUsage",r&&r.value!==null?f(r.value,0)+"%":"—%")}
-function list(id,arr,max){const el=$(id);if(!arr.length){el.innerHTML='<div class="empty">No matching readings exposed by HWiNFO.</div>';return}el.innerHTML=arr.slice(0,max||8).map(r=>'<div class="sensor-row"><span title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+'</span><b>'+esc(display(r))+'</b></div>').join("")}
-function wattsFromReading(r){
- if(!r||r.value===null)return null;const u=(r.unit||"W").toLowerCase().replace(/\s/g,"");
- if(["w","watt","watts",""].includes(u))return r.value;if(["kw","kilowatt","kilowatts"].includes(u))return r.value*1000;if(u==="mw")return r.value/1000;return null;
-}
-function showWholePower(value,detail,haConnected){
- const el=$("totalPower");
- if(value===null||!Number.isFinite(value)){txt("totalPower","Not connected");txt("totalPowerDetail",detail||"Connect a wall-side meter for actual whole-PC AC input.");txt("powerMeterStatus","METER REQUIRED");if(el)el.classList.add("unavailable");return}
- txt("totalPower",f(value,1)+" W");txt("totalPowerDetail",detail||"Whole-PC AC input power");txt("powerMeterStatus",haConnected?"HOME ASSISTANT · LIVE":"HWiNFO SYSTEM SENSOR");if(el)el.classList.remove("unavailable");
-}
-async function refreshHomeAssistantPower(){
- if(!haPowerUrl||!haPowerEntity||!haPowerToken||haPowerInFlight)return false;haPowerInFlight=true;
- try{
-  const endpoint=haPowerUrl.replace(/\/+$/,"")+"/api/states/"+encodeURIComponent(haPowerEntity),ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),5000);let response;
-  try{response=await fetch(endpoint,{method:"GET",cache:"no-store",mode:"cors",credentials:"omit",headers:{"Authorization":"Bearer "+haPowerToken,"Accept":"application/json"},signal:ctl.signal})}finally{clearTimeout(timer)}
-  if(!response.ok)throw new Error("Home Assistant HTTP "+response.status);
-  const entity=await response.json(),raw=Number(entity.state),unit=String(entity.attributes&&entity.attributes.unit_of_measurement||"").toLowerCase().replace(/\s/g,"");
-  if(!Number.isFinite(raw)||["unknown","unavailable","none",""].includes(String(entity.state).toLowerCase()))throw new Error("The power entity has no numeric state");
-  let watts=null;if(["w","watt","watts"].includes(unit))watts=raw;else if(["kw","kilowatt","kilowatts"].includes(unit))watts=raw*1000;else if(unit==="mw")watts=raw/1000;else throw new Error("The entity must report W or kW");
-  if(watts<0||watts>10000)throw new Error("The reported wattage is outside the expected range");
-  showWholePower(watts,"Measured at the wall outlet · "+haPowerEntity,true);return true;
- }catch(e){showWholePower(null,"Power meter unavailable: "+e.message,false);txt("powerMeterStatus","METER OFFLINE");return false}
- finally{haPowerInFlight=false}
-}
+function big(id,value){txt(id,value===null?"—":value);$(id).classList.toggle("idle",value===null)}
+function gauge(id,r){big(id,r&&r.value!==null?f(r.value,0)+"%":null)}
 function severity(v){return v>=90?"crit":v>=80?"hot":v>70?"warm":"cool"}
-function therm(id,r){
- const bar=$(id+"Bar"),v=r&&r.value!==null?r.value:null;if(!bar)return;
- bar.style.width=(v===null?0:Math.max(0,Math.min(100,(v-30)/80*100)))+"%";
- const parent=bar.closest(".therm");if(parent)parent.className="therm"+(v===null?"":" "+severity(v));
-}
+function share(v,from,to){return Math.max(0,Math.min(100,(v-from)/(to-from)*100))}
+function therm(id,r){const bar=$(id+"Bar"),v=r?r.value:null;bar.style.width=(v===null?0:share(v,30,110))+"%";bar.closest(".therm").className="therm"+(v===null?"":" "+severity(v))}
 function buildCores(){
  for(const ccd of [1,2]){
-  const box=$("cores"+ccd);if(!box||box.children.length)return;
+  const box=$("cores"+ccd);
   for(let i=0;i<6;i++){const el=document.createElement("div");el.className="core";el.style.gridColumn=i<3?"1":"3";el.style.gridRow=String(i%3+1);el.innerHTML="<i></i><span></span><b>—</b>";box.appendChild(el)}
   const cache=document.createElement("div");cache.className="l3";cache.innerHTML="<em>L3</em>";box.appendChild(cache);
  }
@@ -545,8 +504,7 @@ function coreReadings(){
   if(r.value===null||!/cpu|ryzen|processor/i.test(r.sensor))continue;
   const hit=/(?:^|\s)core\s*#?\s*(\d+)(?:\s+t\d)?\s+(usage|utility|clock)\b/i.exec(r.path.replace(/\//g," "));
   if(!hit)continue;
-  const id=Number(hit[1]),core=cores.get(id)||{id,usage:[],utility:[],clock:[]};
-  core[hit[2].toLowerCase()].push(r.value);cores.set(id,core);
+  const id=Number(hit[1]),core=cores.get(id)||{id,usage:[],utility:[],clock:[]};core[hit[2].toLowerCase()].push(r.value);cores.set(id,core);
  }
  return [...cores.values()].filter(c=>c.usage.length||c.utility.length).sort((a,b)=>a.id-b.id).slice(0,12);
 }
@@ -561,27 +519,64 @@ function renderCores(){
   el.querySelector("b").textContent=load===null?"—":f(load,0)+"%";
   el.title=core?"Core "+core.id+": "+f(load,0)+"% load"+(core.clock.length?" at "+f(core.clock[0],0)+" MHz":""):"No reading";
  });
- txt("coreNote",cores.length?"Tiles show per-core load. CCD outlines show temperature.":"HWiNFO isn't sending per-core load; the core tiles will remain empty.");
+ txt("coreNote",cores.length?"Tiles show core load. CCD outlines show temperature.":"HWiNFO isn't sending per-core load, so the core tiles stay empty.");
 }
-function renderCcd(n,r){txt("ccd"+n+"Temp",display(r));const el=$("ccd"+n+"Box");if(el)el.className="ccd"+(r&&r.value!==null?" "+severity(r.value):"")}
+function renderCcd(n,r){txt("ccd"+n+"Temp",display(r));$("ccd"+n+"Box").className="ccd"+(r&&r.value!==null?" "+severity(r.value):"")}
+const rotorSvg='<svg class="rotor" viewBox="0 0 40 40" aria-hidden="true"><g fill="#7c879a">'+[0,72,144,216,288].map(a=>'<path transform="rotate('+a+' 20 20)" d="M21 17C20 10 24 5 30 8C29 13 26 17 22 19Z"/>').join("")+'<circle cx="20" cy="20" r="4" fill="#c3ccda"/></g></svg>';
+function renderFans(fans){
+ const box=$("fanGrid"),shown=fans.slice(0,8),key=shown.map(r=>r.sensor+"|"+r.path).join(";");
+ if(box.dataset.key!==key){
+  box.dataset.key=key;
+  box.innerHTML=shown.length?shown.map(r=>'<div class="fan" title="'+esc(r.sensor+" / "+r.path)+'">'+rotorSvg+'<div><div class="name">'+esc(r.name)+'</div><b></b><small>RPM</small></div></div>').join(""):'<div class="empty">No fan speed readings exposed by HWiNFO.</div>';
+ }
+ shown.forEach((r,i)=>{
+  const el=box.children[i],spin=el.querySelector("g"),secs=r.value>0?Math.max(.5,Math.min(4,1600/r.value)):0,before=Number(el.dataset.secs);
+  el.querySelector("b").textContent=f(r.value,0);
+  if(el.dataset.secs===undefined||Math.abs(secs-before)>before*.2){el.dataset.secs=secs;spin.style.animationDuration=(secs||1)+"s";spin.style.animationPlayState=secs?"running":"paused"}
+ });
+}
+function list(id,arr,max){const el=$(id);if(!arr.length){el.innerHTML='<div class="empty">No matching readings exposed by HWiNFO.</div>';return}el.innerHTML=arr.slice(0,max||8).map(r=>'<div class="sensor-row"><span title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+'</span><b>'+esc(display(r))+'</b></div>').join("")}
+function wattsFromReading(r){
+ if(!r||r.value===null)return null;const u=(r.unit||"W").toLowerCase().replace(/\s/g,"");
+ if(["w","watt","watts",""].includes(u))return r.value;if(["kw","kilowatt","kilowatts"].includes(u))return r.value*1000;if(u==="mw")return r.value/1000;return null;
+}
+function showWholePower(value,detail,haConnected){
+ const el=$("totalPower");$("setupMeter").hidden=value!==null&&Number.isFinite(value);
+ if(value===null||!Number.isFinite(value)){txt("totalPower","Not connected");txt("totalPowerDetail",detail||"Connect a wall-side meter for actual whole-PC AC input.");txt("powerMeterStatus","Meter needed");if(el)el.classList.add("unavailable");return}
+ txt("totalPower",f(value,1)+" W");txt("totalPowerDetail",detail||"Whole-PC AC input power");txt("powerMeterStatus",haConnected?"Live from Home Assistant":"From the HWiNFO system sensor");if(el)el.classList.remove("unavailable");
+}
+async function refreshHomeAssistantPower(){
+ if(!haPowerUrl||!haPowerEntity||!haPowerToken||haPowerInFlight)return false;haPowerInFlight=true;
+ try{
+  const endpoint=haPowerUrl.replace(/\/+$/,"")+"/api/states/"+encodeURIComponent(haPowerEntity),ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),5000);let response;
+  try{response=await fetch(endpoint,{method:"GET",cache:"no-store",mode:"cors",credentials:"omit",headers:{"Authorization":"Bearer "+haPowerToken,"Accept":"application/json"},signal:ctl.signal})}finally{clearTimeout(timer)}
+  if(!response.ok)throw new Error("Home Assistant HTTP "+response.status);
+  const entity=await response.json(),raw=Number(entity.state),unit=String(entity.attributes&&entity.attributes.unit_of_measurement||"").toLowerCase().replace(/\s/g,"");
+  if(!Number.isFinite(raw)||["unknown","unavailable","none",""].includes(String(entity.state).toLowerCase()))throw new Error("The power entity has no numeric state");
+  let watts=null;if(["w","watt","watts"].includes(unit))watts=raw;else if(["kw","kilowatt","kilowatts"].includes(unit))watts=raw*1000;else if(unit==="mw")watts=raw/1000;else throw new Error("The entity must report W or kW");
+  if(watts<0||watts>10000)throw new Error("The reported wattage is outside the expected range");
+  showWholePower(watts,"Measured at the wall outlet · "+haPowerEntity,true);return true;
+ }catch(e){showWholePower(null,"Power meter unavailable: "+e.message,false);txt("powerMeterStatus","Meter offline");return false}
+ finally{haPowerInFlight=false}
+}
 function render(data){
  if(!data||data.Version!==1)throw new Error("Unsupported or missing HWiNFO sensor-read API version.");
- rows=flatten(data);sampleCount++;const m=metrics();gauge("cpuArc",m.cu);gauge("gpuArc",m.gu);
- renderCores();renderCcd(1,m.ccd1);renderCcd(2,m.ccd2);txt("fclk",display(m.fclk,"MHz"));txt("uclk",display(m.uclk,"MHz"));
- txt("cpuClockHero",display(m.cc,"MHz"));txt("cpuLoadCard",display(m.cu));txt("cpuClock",display(m.cc,"MHz"));txt("cpuVolt",display(m.cv,"V"));
- txt("cpuTemp",display(m.ct));txt("cpuPower",display(m.cp||m.cpuPpt,"W"));txt("cpuDie",display(m.cpuDie));txt("cpuCcd1",display(m.ccd1));txt("cpuCcd2",display(m.ccd2));
+ rows=flatten(data);sampleCount++;const m=metrics();gauge("cpuUsage",m.cu);gauge("gpuUsage",m.gu);
+ txt("cpuClock",display(m.cc,"MHz"));txt("cpuVolt",display(m.cv,"V"));
+ txt("cpuTemp",display(m.ct));$("cpuTemp").className=m.ct?severity(m.ct.value):"";txt("cpuPower",display(m.cp||m.cpuPpt,"W"));txt("cpuDie",display(m.cpuDie));txt("cpuCcd1",display(m.ccd1));txt("cpuCcd2",display(m.ccd2));
  txt("cpuPpt",display(m.cpuPpt,"W"));txt("cpuTdc",display(m.cpuTdc,"A"));txt("cpuEdc",display(m.cpuEdc,"A"));
  txt("cpuPptLimit",display(m.cpuPptLimit,"%"));txt("cpuTdcLimit",display(m.cpuTdcLimit,"%"));txt("cpuEdcLimit",display(m.cpuEdcLimit,"%"));
- txt("gpuLoadCard",display(m.gu));txt("gpuClock",display(m.gc,"MHz"));txt("gpuMemoryClock",display(m.gmemClock,"MHz"));
- txt("gpuTemp",display(m.gt));txt("gpuHot",display(m.gh));txt("gpuMemoryTemp",display(m.gmt));txt("gpuPower",display(m.gp,"W"));therm("gpuTemp",m.gt);therm("gpuHot",m.gh);therm("gpuMemoryTemp",m.gmt);
+ txt("gpuClock",display(m.gc,"MHz"));txt("gpuMemoryClock",display(m.gmemClock,"MHz"));
+ txt("gpuTemp",display(m.gt));txt("gpuHot",display(m.gh));txt("gpuMemoryTemp",display(m.gmt));therm("gpuTemp",m.gt);therm("gpuHot",m.gh);therm("gpuMemoryTemp",m.gmt);txt("gpuPower",display(m.gp,"W"));
  txt("gpuD3D",display(m.gD3D));txt("gpuMemController",display(m.gMemController));txt("gpuFanSpeed",display(m.gFan));txt("gpuFanPwm",display(m.gFanPWM));txt("pcieSpeed",display(m.pcie,"GT/s"));
- txt("netUpload",display(m.nu,"KB/s"));txt("netDownload",display(m.nd,"KB/s"));txt("networkStatus",m.nu||m.nd?"LIVE RATE":"CHECK NIC SENSORS");addHist("up",m.nu&&m.nu.value);addHist("down",m.nd&&m.nd.value);spark("upSpark",history.up,"#4fb2ff");spark("downSpark",history.down,"#5fe0ae");
+ renderCores();renderCcd(1,m.ccd1);renderCcd(2,m.ccd2);txt("fclk",display(m.fclk,"MHz"));txt("uclk",display(m.uclk,"MHz"));
+ txt("netUpload",display(m.nu));txt("netDownload",display(m.nd));addHist("up",m.nu&&m.nu.value);addHist("down",m.nd&&m.nd.value);
  const hwPower=wattsFromReading(m.systemPower);
  if(!haPowerUrl||!haPowerEntity||!haPowerToken){if(hwPower!==null)showWholePower(hwPower,"Whole-system power sensor · "+m.systemPower.sensor,false);else showWholePower(null,"Connect a wall-side meter for actual whole-PC AC input.",false)}
- if(m.fps&&m.fps.value!==null){const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;txt("fpsCurrent",f(v,1)+" FPS");txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v)}else{txt("fpsCurrent","—");txt("fpsSession","— / — / —")}
+ if(m.fps&&m.fps.value!==null){const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;big("fpsCurrent",f(v,0));txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v)}else{big("fpsCurrent",null);txt("fpsSession","— / — / —")}
  const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|voltage|usage|tdc|edc|current|throttl|residency|bandwidth|power|ppt|temperature|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/clock|usage|load|memory|fan|voltage|current|pcie|computing|video decode|temperature|hot spot|hotspot|power|tgp/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
- list("cpuSensorList",cr,40);list("gpuSensorList",gr,40);txt("cpuAdvancedCount",cr.length+" READINGS");txt("gpuAdvancedCount",gr.length+" READINGS");
+ list("cpuSensorList",cr,40);list("gpuSensorList",gr,40);txt("cpuAdvancedCount",cr.length+" readings");txt("gpuAdvancedCount",gr.length+" readings");
  const ramPct=m.rl&&(m.rl.unit==="%"||m.rl.type===7)?m.rl.value:null;let ramGB=gb(m.ru);
  if(ramGB===null&&m.rf&&gb(m.rf)!==null)ramGB=Math.max(0,32-gb(m.rf));if(ramGB===null&&ramPct!==null)ramGB=32*ramPct/100;
  txt("ramUsed",ramGB===null?"Not exposed / 32 GB":f(ramGB)+" / 32 GB");
@@ -591,13 +586,12 @@ function render(data){
  const timings=rows.filter(r=>/^(tcas|trcd|trp|tras|trc|trfc|command rate)$/i.test(r.name));list("ramSensorList",[m.rclk,m.fclk,m.uclk,m.dramRead,m.dramWrite,...timings].filter(Boolean),20);
  const dedicatedGB=gb(m.vd),dynamicGB=gb(m.vdyn),vramGB=dedicatedGB!==null||dynamicGB!==null?(dedicatedGB||0)+(dynamicGB||0):gb(m.vu);
  txt("vramUsed",vramGB===null?"— / 12 GB":f(vramGB)+" / 12 GB");
- txt("vramShort",vramGB===null?"—":f(vramGB,1)+" GB");txt("vramShort",vramGB===null?"— / 12 GB":f(vramGB)+" GB");
  txt("vramPercent",vramGB===null?"Waiting for VRAM sensor":f(vramGB/12*100,0)+"% allocated");$("vramBar").style.width=(vramGB===null?0:Math.max(0,Math.min(100,vramGB/12*100)))+"%";
  list("vramSensorList",[m.vd,m.vdyn,m.vu,m.gmemClock].filter(Boolean),12);
  const br=rows.filter(r=>/nuvoton|asus rog|dark hero|motherboard|mainboard|chipset|\bvrm\b|mos|pch|super io|\bec\b/i.test(r.sensor+" "+r.path+" "+r.name)&&/temperature|voltage|fan|rpm|power|clock|usage|current/i.test(r.sensor+" "+r.path+" "+r.name)).sort((a,b)=>a.path.localeCompare(b.path));list("boardSensorList",br,40);
- const btemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&/nuvoton|asus rog|dark hero|motherboard|mainboard/i.test(r.sensor)&&!/gpu|radeon/i.test(r.sensor)).slice(0,4);$("boardTemps").innerHTML=btemps.map(r=>'<div class="sensor-row"><span>'+esc(r.name)+'</span><b>'+esc(display(r))+'</b></div>').join("");
- const fans=rows.filter(r=>r.value!==null&&(r.type===3||/rpm/i.test(r.unit))&&/fan|pump|cpu/i.test(r.sensor+" "+r.path+" "+r.name));txt("fanCount",fans.length+" FANS");
- $("fanGrid").innerHTML=fans.length?fans.slice(0,8).map(r=>'<div class="fan"><div class="name" title="'+esc(r.sensor+" / "+r.path)+'">'+esc(r.name)+" · "+esc(r.sensor)+'</div><strong class="rpm">'+f(r.value,0)+' <small>RPM</small></strong></div>').join(""):'<div class="hot-temperature-empty">No fan RPM readings exposed by HWiNFO.</div>';
+ $("boardTemps").innerHTML=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&/nuvoton|asus rog|dark hero|motherboard|mainboard/i.test(r.sensor)&&!/gpu|radeon/i.test(r.sensor)).slice(0,4).map(r=>'<div class="sensor-row"><span>'+esc(r.name)+'</span><b>'+esc(display(r))+'</b></div>').join("");
+ const fans=rows.filter(r=>r.value!==null&&(r.type===3||/rpm/i.test(r.unit))&&/fan|pump|cpu/i.test(r.sensor+" "+r.path+" "+r.name));txt("fanCount",fans.length+(fans.length===1?" fan":" fans"));
+ renderFans(fans);
  const rawTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&r.value>70).sort((a,b)=>b.value-a.value),seenHot=new Set(),hotTemps=[];
  for(const r of rawTemps){
   const context=(r.sensor+" "+r.path+" "+r.name).toLowerCase(),group=/cpu|ryzen|processor/.test(context)?"cpu":/gpu|radeon|graphics|rx 6700/.test(context)?"gpu":/nvme|ssd|storage|drive/.test(context)?"storage":/motherboard|dark hero|nuvoton|chipset|pch|vrm/.test(context)?"board":"system";
@@ -605,42 +599,41 @@ function render(data){
   if(!seenHot.has(key)){seenHot.add(key);hotTemps.push({...r,hotGroup:group,hotName:name})}
  }
  $("hotTempStrip").innerHTML=hotTemps.length?hotTemps.map(r=>{
-  const source=r.hotGroup==="cpu"?"CPU":r.hotGroup==="gpu"?"GPU":r.hotGroup==="board"?"BOARD":r.hotGroup==="storage"?"SSD":"SYSTEM",severity=r.value>=90?"critical":r.value>=80?"warm":"";
-  return '<div class="hot-temperature-chip '+r.hotGroup+' '+severity+'" title="'+esc(r.sensor+" / "+r.path)+'"><span class="source">'+source+'</span><span class="name">'+esc(r.hotName)+'</span><strong class="value">'+f(r.value,1)+'°C</strong></div>';
- }).join(""):'<div class="hot-temperature-empty">No sensor is above 70°C.</div>';
- txt("hotTempCount",hotTemps.length+" READINGS");
+  const source=r.hotGroup==="cpu"?"Processor":r.hotGroup==="gpu"?"Graphics":r.hotGroup==="board"?"Motherboard":r.hotGroup==="storage"?"Drive":"System";
+  return '<div class="hot-item '+severity(r.value)+'" title="'+esc(r.sensor+" / "+r.path)+'"><span class="source">'+source+'</span><span class="name">'+esc(r.hotName)+'</span><strong class="value">'+f(r.value,1)+'°</strong><div class="track"><i style="width:'+share(r.value,30,110)+'%"></i></div></div>';
+ }).join(""):'<div class="hot-empty">Everything is at 70 °C or below.</div>';
+ txt("hotTempCount",hotTemps.length+(hotTemps.length===1?" reading":" readings"));
  const driveTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&/sn7100|nvme|ssd|storage|drive/i.test(r.sensor+" "+r.path+" "+r.name)),driveMap=new Map();
  driveTemps.forEach(r=>{const k=r.sensor;if(!driveMap.has(k)||r.value>driveMap.get(k).value)driveMap.set(k,r)});
- txt("driveCount",driveMap.size+" DRIVES");
- $("storageList").innerHTML=driveMap.size?[...driveMap.values()].map(r=>'<div class="device"><div class="name">'+esc(r.sensor)+'</div><strong class="temp">'+f(r.value,1)+'°C</strong><div class="sub">'+esc(r.name)+'</div></div>').join(""):'<div class="hot-temperature-empty">No NVMe/SSD temperature sensor detected.</div>';
+ txt("driveCount",driveMap.size+(driveMap.size===1?" drive":" drives"));
+ $("storageList").innerHTML=driveMap.size?[...driveMap.values()].map(r=>'<div class="device '+severity(r.value)+'"><div class="mem-line"><span class="name" title="'+esc(r.sensor)+'">'+esc(r.sensor.replace(/^drive:\s*/i,""))+'</span><strong class="temp">'+f(r.value,1)+'°C</strong></div><div class="track"><i style="width:'+share(r.value,30,110)+'%"></i></div><small>'+esc(r.name)+'</small></div>').join(""):'<div class="empty">No NVMe or SSD temperature sensor detected.</div>';
  const tempCount=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))).length;
- txt("temperatureReadingCount",tempCount+" TEMPERATURE READINGS");txt("sensorCount",String(rows.length));txt("lastUpdate",new Date().toLocaleTimeString());
- addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);spark("cpuSpark",history.cpu,"#65aaff");spark("gpuSpark",history.gpu,"#ae98ff");
+ txt("temperatureReadingCount",tempCount+" temperature readings");txt("sensorCount",String(rows.length));txt("lastUpdate",new Date().toLocaleTimeString());
+ addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);drawHistory();
 }
 async function connect(){
- if(pollTimer)clearInterval(pollTimer);setStatus("busy",autoDetect?"AUTO-DETECT":"CONNECTING");clearError();
+ if(pollTimer)clearInterval(pollTimer);setStatus("busy",autoDetect?"Finding your PC":"Connecting");clearError();
  try{
   if(autoDetect)await autoConnect();else await pingAt(baseUrl);
   try{const sdb=await jsonAt(baseUrl,"/api/sensors/sdb",4000);if(sdb.Version===1)makeUnitMap(sdb)}catch(e){}
-  const data=await jsonAt(baseUrl,"/api/sensors/read",5000);render(data);await refreshHomeAssistantPower();setStatus("live","LIVE");
-  pollTimer=setInterval(poll, pollMs);txt("refreshRate",f(pollMs/1000,1)+" SEC");
- }catch(e){setStatus("error","OFFLINE");error("HWiNFO connection failed: "+e.message+" On this hosted HTTPS page, use HWiNFO HTTPS and visit the API trust link on this device. If HTTPS is disabled, use the local LAN launcher over HTTP.");pollTimer=setInterval(connect,10000)}
+  const data=await jsonAt(baseUrl,"/api/sensors/read",5000);render(data);await refreshHomeAssistantPower();setStatus("live","Live");
+  pollTimer=setInterval(poll, pollMs);txt("refreshRate",pollMs/1000+" s");
+ }catch(e){setStatus("error","Offline");error("HWiNFO connection failed: "+e.message+" On this hosted HTTPS page, use HWiNFO HTTPS and visit the API trust link on this device. If HTTPS is disabled, use the local LAN launcher over HTTP.");pollTimer=setInterval(connect,10000)}
 }
-async function poll(){if(inFlight||paused)return;inFlight=true;try{const data=await jsonAt(baseUrl,"/api/sensors/read",5000);render(data);await refreshHomeAssistantPower();setStatus("live","LIVE");clearError()}catch(e){setStatus("error","API ERROR");error("Sensor read failed: "+e.message)}finally{inFlight=false}}
+async function poll(){if(inFlight||paused)return;inFlight=true;try{const data=await jsonAt(baseUrl,"/api/sensors/read",5000);render(data);await refreshHomeAssistantPower();setStatus("live","Live");clearError()}catch(e){setStatus("error","Read error");error("Sensor read failed: "+e.message)}finally{inFlight=false}}
 function openSettings(){
  $("lanHost").value=lanHost;$("baseUrl").value=baseUrl;$("autoDetect").checked=autoDetect;$("pollMs").value=String(pollMs);
  $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;$("haPowerToken").value="";
  $("haPowerToken").placeholder=haPowerToken?"Saved for this browser tab · leave blank to keep":"Long-Lived Access Token";
- $("settingsModal").classList.add("open");
+ $("modalError").classList.remove("show");$("settingsModal").classList.add("open");$("closeSettings").focus();
 }
 function closeSettings(){$("settingsModal").classList.remove("open")}
 async function testHomeAssistantPower(){
  const url=$("haPowerUrl").value.trim().replace(/\/+$/,""),entity=$("haPowerEntity").value.trim(),typedToken=$("haPowerToken").value.trim(),token=typedToken||haPowerToken;
  if(!url||!entity||!token){error("Enter the Home Assistant HTTPS URL, power sensor entity ID and token first.",true);return}
  haPowerUrl=url;haPowerEntity=entity;haPowerToken=token;try{sessionStorage.setItem("arc_power_ha_token",token)}catch(e){}
- const ok=await refreshHomeAssistantPower();if(ok)error("Whole-PC meter connected: "+haPowerEntity,false);else error("Power sensor test failed. Check HTTPS, token, entity ID and CORS settings.",true);
+ const ok=await refreshHomeAssistantPower();if(ok)error("Whole-PC meter connected: "+haPowerEntity,true);else error("Power sensor test failed. Check HTTPS, token, entity ID and CORS settings.",true);
 }
-$("setupMeter").addEventListener("click",openSettings);
 $("settingsBtn").addEventListener("click",openSettings);$("closeSettings").addEventListener("click",closeSettings);$("cancelSettings").addEventListener("click",closeSettings);$("settingsModal").addEventListener("click",e=>{if(e.target===$("settingsModal"))closeSettings()});
 $("saveSettings").addEventListener("click",()=>{
  autoDetect=$("autoDetect").checked;lanHost=cleanHost($("lanHost").value);if(!lanHost){error("Enter the gaming PC LAN IP or hostname.",true);return}
@@ -658,18 +651,13 @@ $("saveSettings").addEventListener("click",()=>{
 $("testHaPowerBtn").addEventListener("click",testHomeAssistantPower);
 $("openApiBtn").addEventListener("click",()=>{let target;if(autoDetect){const h=lanHost||"127.0.0.1",scheme=location.protocol==="https:"?"https://":"http://";target=scheme+h+":8080"}else target=$("baseUrl").value.trim().replace(/\/$/,"");if(!/^https?:\/\//i.test(target)){error("Set a valid HWiNFO API URL first.",true);return}window.open(target+"/api/ping","_blank","noopener")});
 $("refreshBtn").addEventListener("click",()=>autoDetect?connect():poll());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
-window.addEventListener("resize",()=>{spark("cpuSpark",history.cpu,"#65aaff");spark("gpuSpark",history.gpu,"#ae98ff")});
+window.addEventListener("resize",drawHistory);$("bannerSettings").addEventListener("click",openSettings);$("setupMeter").addEventListener("click",openSettings);buildCores();
 txt("hostName",location.hostname&&location.hostname!=="magi619.github.io"?location.hostname.toUpperCase():"THE-DARK-HERO");
 $("baseUrl").value=baseUrl;$("lanHost").value=lanHost;$("autoDetect").checked=autoDetect;$("pollMs").value=String(pollMs);
 $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;
 if(!haPowerUrl||!haPowerEntity||!haPowerToken)showWholePower(null,"Connect a wall-side meter for actual whole-PC AC input.",false);
-buildCores();
 connect();
 })();
-
-
-
-
 </script>
 </body>
 </html>
