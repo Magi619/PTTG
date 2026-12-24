@@ -137,8 +137,8 @@ body.mh-meta-modal-open{overflow:hidden}
 </div>
 <script id="sku-meta-panel-script">
 (() => {
-  const info=$('mhInfoModal'),patch=$('mhPatchModal');
-  const openInfo=$('mhOpenInfo'),openPatch=$('mhOpenPatch');
+  const info=document.getElementById('mhInfoModal'),patch=document.getElementById('mhPatchModal');
+  const openInfo=document.getElementById('mhOpenInfo'),openPatch=document.getElementById('mhOpenPatch');
   if(!info||!patch||!openInfo||!openPatch)return;
   let active=null,previous=null;
   function open(modal){if(active)close(active,false);previous=document.activeElement;active=modal;modal.hidden=false;document.body.classList.add('mh-meta-modal-open');modal.querySelector('.mh-meta-dialog').focus();}
