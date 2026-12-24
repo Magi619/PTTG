@@ -14,6 +14,7 @@ https://magi619.github.io/PTTG/
 
 ### Operations
 - Batch Stock Lookup — batch stock checks, vintage search and Excel export
+- SKU Grid Viewer — Laithwaites product image checks, duplicate handling, retry control and CSV status export
 - Monthly AHD — Excel/CSV summaries with configurable field mapping
 - Gift Page SOP Generator — create and manage gift product page SOPs
 - Order Code Extractor — extract and verify codes from PDFs
@@ -58,6 +59,7 @@ Excel Tools is reserved for a future collection.
     ├── Photoshop/
     ├── VandingPage/
     ├── batch-stock/
+    ├── sku-grid-viewer/
     ├── frametool/
     ├── arc-core-telemetry/
     ├── inzone-buds/
