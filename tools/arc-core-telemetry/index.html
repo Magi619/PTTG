@@ -128,9 +128,9 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 /* frame rate, power, memory, network */
 .sub{margin-top:6px;color:var(--muted);font-size:12px}
 .sub b{color:var(--text)}
-#powerCard .big strong{color:var(--power);font-size:min(52px,16cqi)}
-#powerCard .big strong.unavailable{color:var(--muted);font-size:min(26px,9.5cqi);letter-spacing:0;white-space:normal}
-#powerCard .big strong.unavailable+span{display:none}
+#powerCard .big strong:not(.idle){color:var(--power)}
+.parts{margin-top:8px}.parts div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #2b323e99;font-size:12px}.parts dt{color:var(--muted)}.parts dd{font-weight:600;white-space:nowrap}
+#powerCard .meter-state{margin:8px 0 10px}
 #powerCard .action{align-self:flex-start;margin-top:auto}
 .meter-state{margin:8px 0 12px;color:var(--dim);font-size:11.5px}
 .mem{margin-bottom:12px}
@@ -282,11 +282,12 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
       <p class="sub">Min / average / peak<br><b id="fpsSession">— / — / —</b></p>
     </section>
     <section class="panel" id="powerCard">
-      <div class="panel-head"><h2>Power from the wall</h2></div>
-      <div class="big"><strong class="unavailable" id="totalPower">Not connected</strong><span></span></div>
-      <p class="sub" id="totalPowerDetail">Connect a wall-side meter for actual whole-PC watts.</p>
-      <p class="meter-state" id="powerMeterStatus">Meter needed</p>
-      <button class="action" id="setupMeter">Set up meter</button>
+      <div class="panel-head"><h2>Total power</h2></div>
+      <div class="big"><strong class="idle" id="totalPower">—</strong><span>W</span></div>
+      <canvas id="powerSpark" class="spark" role="img" aria-label="Total power history"></canvas>
+      <dl class="parts" id="powerParts"><div><dt>Processor</dt><dd id="partCpu">—</dd></div><div><dt>Graphics</dt><dd id="partGpu">—</dd></div><div><dt>Motherboard and other</dt><dd id="partRest">—</dd></div></dl>
+      <p class="meter-state" id="powerMeterStatus">Waiting for power readings.</p>
+      <button class="action" id="setupMeter">Use a wall meter</button>
     </section>
     <section class="panel" id="ramCard">
       <div class="panel-head"><h2>Memory</h2></div>
@@ -326,7 +327,7 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 </aside>
 </main>
 
-<footer class="footer"><span>Reads HWiNFO only. Whole-PC watts come from a wall meter.</span><span id="temperatureReadingCount">— temperature readings</span></footer>
+<footer class="footer"><span>Reads HWiNFO only. Total power is an estimate unless a meter is connected.</span><span id="temperatureReadingCount">— temperature readings</span></footer>
 </div>
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal">
@@ -336,8 +337,10 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 <div class="field"><label for="lanHost">Gaming PC LAN IP or hostname</label><input id="lanHost" type="text" inputmode="url" spellcheck="false" value="192.168.0.152"></div>
 <div class="field"><label for="apiPort">HWiNFO port</label><input id="apiPort" type="number" min="1" max="65535" value="8080"></div>
 <div class="field"><label for="pollMs">Refresh interval</label><select id="pollMs"><option value="1000">1 second</option><option value="1500">1.5 seconds</option><option value="2000" selected>2 seconds</option><option value="3000">3 seconds</option><option value="5000">5 seconds</option></select></div>
-<h4 class="later">Whole-PC power meter</h4>
-<p class="note">For actual whole-PC watts, plug the PC into a power meter that reports live watts to Home Assistant. CPU and GPU power are not added together as a stand-in. Keep the PC as the only load on that outlet.</p>
+<h4 class="later">Total power estimate</h4>
+<div class="field"><label for="restWatts">Motherboard, RAM, drives and fans (watts)</label><input id="restWatts" type="number" min="0" max="500" step="5"><div class="help">A fixed allowance added to processor and graphics power. Change it to suit your build.</div></div>
+<h4 class="later">Wall power meter (optional)</h4>
+<p class="note">A meter that reports live watts to Home Assistant shows what the PC really draws, and replaces the estimate. Keep the PC as the only load on that outlet.</p>
 <div class="field"><label for="haPowerUrl">Home Assistant HTTPS URL</label><input id="haPowerUrl" type="url" placeholder="https://homeassistant.example.com"></div>
 <div class="field"><label for="haPowerEntity">Power sensor entity ID</label><input id="haPowerEntity" type="text" placeholder="sensor.pc_outlet_power"></div>
 <div class="field"><label for="haPowerToken">Long-lived access token</label><input id="haPowerToken" type="password" autocomplete="new-password" placeholder="Token kept only for this browser tab"><div class="help">The token is held in this tab's session storage. It is not committed to GitHub or saved in dashboard local settings.</div></div>
@@ -358,7 +361,8 @@ let baseUrl="",connectRun=0,pollMs=Number(get("arc_hwi_poll"))||2000;
 let haPowerUrl=get("arc_power_ha_url")||"",haPowerEntity=get("arc_power_ha_entity")||"",haPowerToken="";
 try{haPowerToken=sessionStorage.getItem("arc_power_ha_token")||""}catch(e){}
 let haPowerInFlight=false,pollTimer=null,inFlight=false,paused=false,rows=[],unitMap=new Map(),sampleCount=0,fpsMin=null,fpsMax=null,fpsSum=0,fpsN=0;
-const history={cpu:[],gpu:[],fps:[],down:[],up:[]},maxHistory=60;
+const history={cpu:[],gpu:[],fps:[],down:[],up:[],power:[]},maxHistory=60;
+let restWatts=get("arc_power_rest")===null?50:Number(get("arc_power_rest")),parts={cpu:null,gpu:null};
 function txt(id,value){const el=$(id);if(el)el.textContent=value}
 function n(v){if(v===null||v===undefined)return null;if(typeof v==="number")return Number.isFinite(v)?v:null;const s=String(v).trim().replace(/,/g,"").replace(/[^0-9.+\-eE]/g,"");if(!s||s==="-"||s==="+")return null;const x=Number(s);return Number.isFinite(x)?x:null}
 function f(v,d){return v===null||v===undefined||!Number.isFinite(v)?"—":v.toFixed(d===undefined?1:d)}
@@ -480,7 +484,7 @@ function metrics(){
   gt:pick([/gpu temperature/,/gpu core temperature/,/gpu edge temperature/],{scope:gpu,exclude:/hot spot|junction|memory/}),
   gh:pick([/gpu hot spot temperature/,/hot spot temperature/,/hotspot temperature/],{scope:gpu}),
   gmt:pick([/gpu memory junction temperature/,/gpu memory temperatures \(avg\)/],{scope:gpu}),
-  gp:pick([/total graphics power \(tgp\)/,/gpu total board power/,/gpu board power/,/gpu ppt/,/gpu power/,/total board power/,/gpu asic power/],{scope:gpu}),
+  gp:pick([/total graphics power \(tgp\)/,/gpu total board power/,/gpu board power/,/total board power/,/gpu ppt/,/gpu power/,/gpu asic power/],{scope:gpu,exclude:/limit/}),
   gc:pick([/gpu clock/],{scope:gpu,exclude:/memory|effective/}),gmemClock:pick([/gpu memory clock/],{scope:gpu}),
   gD3D:pick([/gpu d3d usage/],{scope:gpu}),gMemController:pick([/gpu memory controller utilization/],{scope:gpu}),
   gFan:pick([/gpu fan/],{scope:gpu}),gFanPWM:pick([/gpu fan pwm/],{scope:gpu}),pcie:pick([/pcie link speed/],{scope:gpu}),
@@ -505,7 +509,7 @@ function spark(id,arr,color,top){
  x.strokeStyle=color;x.lineWidth=2;x.lineJoin="round";x.stroke();
  x.lineTo(w,h);x.lineTo(0,h);x.closePath();const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,color+"55");g.addColorStop(1,color+"05");x.fillStyle=g;x.fill();
 }
-function drawHistory(){spark("cpuSpark",history.cpu,"#4fb2ff",100);spark("gpuSpark",history.gpu,"#b59bff",100);spark("fpsSpark",history.fps,"#5fe0ae");spark("downSpark",history.down,"#55cbc4");spark("upSpark",history.up,"#e9bd5b")}
+function drawHistory(){spark("cpuSpark",history.cpu,"#4fb2ff",100);spark("gpuSpark",history.gpu,"#b59bff",100);spark("fpsSpark",history.fps,"#5fe0ae");spark("downSpark",history.down,"#55cbc4");spark("upSpark",history.up,"#55cbc4");spark("powerSpark",history.power,"#e9bd5b")}
 function addHist(k,v){if(v===null||!Number.isFinite(v))return;history[k].push(v);if(history[k].length>maxHistory)history[k].shift()}
 function big(id,value){txt(id,value===null?"—":value);$(id).classList.toggle("idle",value===null)}
 function gauge(id,r){big(id,r&&r.value!==null?f(r.value,0)+"%":null)}
@@ -561,10 +565,15 @@ function wattsFromReading(r){
  if(!r||r.value===null)return null;const u=(r.unit||"W").toLowerCase().replace(/\s/g,"");
  if(["w","watt","watts",""].includes(u))return r.value;if(["kw","kilowatt","kilowatts"].includes(u))return r.value*1000;if(u==="mw")return r.value/1000;return null;
 }
-function showWholePower(value,detail,haConnected){
- const el=$("totalPower");$("setupMeter").hidden=value!==null&&Number.isFinite(value);
- if(value===null||!Number.isFinite(value)){txt("totalPower","Not connected");txt("totalPowerDetail",detail||"Connect a wall-side meter for actual whole-PC AC input.");txt("powerMeterStatus","Meter needed");if(el)el.classList.add("unavailable");return}
- txt("totalPower",f(value,1)+" W");txt("totalPowerDetail",detail||"Whole-PC AC input power");txt("powerMeterStatus",haConnected?"Live from Home Assistant":"From the HWiNFO system sensor");if(el)el.classList.remove("unavailable");
+function recordPower(watts){if(watts===null)return;addHist("power",watts);spark("powerSpark",history.power,"#e9bd5b")}
+function showMeasured(watts,status){big("totalPower",f(watts,0));$("powerParts").hidden=true;$("setupMeter").hidden=true;txt("powerMeterStatus",status)}
+function showEstimate(note){
+ const {cpu,gpu}=parts,total=cpu===null||gpu===null?null:cpu+gpu+restWatts,watts=v=>v===null?"—":f(v,0)+" W";
+ big("totalPower",total===null?null:f(total,0));$("powerParts").hidden=false;$("setupMeter").hidden=false;
+ txt("partCpu",watts(cpu));txt("partGpu",watts(gpu));txt("partRest",watts(restWatts));
+ const missing=cpu===null&&gpu===null?"processor or graphics":cpu===null?"processor":"graphics";
+ txt("powerMeterStatus",(note?note+" ":"")+(total===null?"HWiNFO isn't sending "+missing+" power.":"Estimate. The wall draws more because of power supply losses."));
+ return total;
 }
 async function refreshHomeAssistantPower(){
  if(!haPowerUrl||!haPowerEntity||!haPowerToken||haPowerInFlight)return false;haPowerInFlight=true;
@@ -576,8 +585,8 @@ async function refreshHomeAssistantPower(){
   if(!Number.isFinite(raw)||["unknown","unavailable","none",""].includes(String(entity.state).toLowerCase()))throw new Error("The power entity has no numeric state");
   let watts=null;if(["w","watt","watts"].includes(unit))watts=raw;else if(["kw","kilowatt","kilowatts"].includes(unit))watts=raw*1000;else if(unit==="mw")watts=raw/1000;else throw new Error("The entity must report W or kW");
   if(watts<0||watts>10000)throw new Error("The reported wattage is outside the expected range");
-  showWholePower(watts,"Measured at the wall outlet · "+haPowerEntity,true);return true;
- }catch(e){showWholePower(null,"Power meter unavailable: "+e.message,false);txt("powerMeterStatus","Meter offline");return false}
+  showMeasured(watts,"Measured at the wall by "+haPowerEntity+".");recordPower(watts);return true;
+ }catch(e){recordPower(showEstimate("Wall meter unavailable: "+e.message+"."));return false}
  finally{haPowerInFlight=false}
 }
 function render(data){
@@ -593,7 +602,8 @@ function render(data){
  renderCores();renderCcd(1,m.ccd1);renderCcd(2,m.ccd2);txt("fclk",display(m.fclk,"MHz"));txt("uclk",display(m.uclk,"MHz"));
  txt("netUpload",display(m.nu));txt("netDownload",display(m.nd));addHist("up",m.nu&&m.nu.value);addHist("down",m.nd&&m.nd.value);
  const hwPower=wattsFromReading(m.systemPower);
- if(!haPowerUrl||!haPowerEntity||!haPowerToken){if(hwPower!==null)showWholePower(hwPower,"Whole-system power sensor · "+m.systemPower.sensor,false);else showWholePower(null,"Connect a wall-side meter for actual whole-PC AC input.",false)}
+ parts={cpu:wattsFromReading(m.cp||m.cpuPpt),gpu:wattsFromReading(m.gp)};
+ if(!haPowerUrl||!haPowerEntity||!haPowerToken){if(hwPower!==null){showMeasured(hwPower,"From the HWiNFO sensor "+m.systemPower.sensor+".");recordPower(hwPower)}else recordPower(showEstimate(""))}
  if(m.fps&&m.fps.value!==null){const v=m.fps.value;fpsMin=fpsMin===null?v:Math.min(fpsMin,v);fpsMax=fpsMax===null?v:Math.max(fpsMax,v);fpsSum+=v;fpsN++;big("fpsCurrent",f(v,0));txt("fpsSession",f(fpsMin,1)+" / "+f(fpsSum/fpsN,1)+" / "+f(fpsMax,1));addHist("fps",v)}else{big("fpsCurrent",null);txt("fpsSession","— / — / —")}
  const cr=rows.filter(r=>/cpu|ryzen/i.test(r.sensor)&&/clock|voltage|usage|tdc|edc|current|throttl|residency|bandwidth|power|ppt|temperature|tdie|tctl/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
  const gr=rows.filter(r=>/gpu|radeon|rx 6700|graphics/i.test(r.sensor)&&/clock|usage|load|memory|fan|voltage|current|pcie|computing|video decode|temperature|hot spot|hotspot|power|tgp/i.test(r.path)).sort((a,b)=>a.path.localeCompare(b.path));
@@ -648,7 +658,7 @@ function showMode(id,mode){for(const b of $(id).querySelectorAll("button"))b.set
 function draft(mode){draftMode=mode;showMode("modeDraft",mode);txt("modeHelp",mode==="local"?"For the browser on the gaming PC itself. Tries 127.0.0.1 first, then the LAN IP.":"For phones, tablets and other computers on the same network.")}
 function testAddress(mode,host,port){window.open((location.protocol==="https:"?"https://":"http://")+(mode==="local"?"127.0.0.1":host)+":"+port+"/api/ping","_blank","noopener")}
 function openSettings(){
- draft(connMode);$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
+ draft(connMode);$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);$("restWatts").value=restWatts;
  $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;$("haPowerToken").value="";
  $("haPowerToken").placeholder=haPowerToken?"Saved for this browser tab · leave blank to keep":"Long-Lived Access Token";
  $("modalError").classList.remove("show");$("settingsModal").classList.add("open");$("closeSettings").focus();
@@ -665,7 +675,9 @@ $("saveSettings").addEventListener("click",()=>{
  const host=cleanHost($("lanHost").value),port=Number($("apiPort").value);
  if(!host){error("Enter the gaming PC LAN IP or hostname.",true);return}
  if(!Number.isInteger(port)||port<1||port>65535){error("Enter a port between 1 and 65535.",true);return}
- pollMs=Number($("pollMs").value)||2000;
+ const rest=Number($("restWatts").value);
+ if($("restWatts").value===""||!(rest>=0&&rest<=500)){error("Enter 0 to 500 watts for motherboard and other parts.",true);return}
+ pollMs=Number($("pollMs").value)||2000;restWatts=rest;put("arc_power_rest",String(restWatts));
  haPowerUrl=$("haPowerUrl").value.trim().replace(/\/+$/,"");haPowerEntity=$("haPowerEntity").value.trim();const typedToken=$("haPowerToken").value.trim();if(typedToken)haPowerToken=typedToken;
  if(haPowerUrl||haPowerEntity||haPowerToken){
   if(!haPowerUrl||!haPowerEntity||!haPowerToken){error("For whole-PC power, provide the HTTPS URL, power entity ID and access token.",true);return}
@@ -684,9 +696,8 @@ $("modeDraft").addEventListener("click",e=>{if(e.target.dataset.mode)draft(e.tar
 $("refreshBtn").addEventListener("click",()=>connect());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 window.addEventListener("resize",drawHistory);$("bannerSettings").addEventListener("click",openSettings);$("setupMeter").addEventListener("click",openSettings);buildCores();
 txt("hostName",location.hostname&&location.hostname!=="magi619.github.io"?location.hostname.toUpperCase():"THE-DARK-HERO");
-showMode("modeSwitch",connMode);draft(connMode);$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
+showMode("modeSwitch",connMode);draft(connMode);$("restWatts").value=restWatts;$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
 $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;
-if(!haPowerUrl||!haPowerEntity||!haPowerToken)showWholePower(null,"Connect a wall-side meter for actual whole-PC AC input.",false);
 connect();
 })();
 </script>
