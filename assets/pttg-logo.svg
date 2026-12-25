@@ -1,20 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" role="img" aria-labelledby="title desc">
-<title id="title">PTTG — Part Time Tamil Gaming</title><desc id="desc">PTTG gaming and technology emblem in silver, blue and orange.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 88" role="img" aria-labelledby="title desc">
+<title id="title">PTTG NetOps</title>
+<desc id="desc">An original network topology emblem for the PTTG Network Operations SOP.</desc>
 <defs>
- <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#b9c5d3"/><stop offset="1" stop-color="#59677a"/></linearGradient>
- <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79d5ff"/><stop offset="1" stop-color="#2873d7"/></linearGradient>
- <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd17d"/><stop offset="1" stop-color="#ee762c"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a2c4b"/><stop offset="1" stop-color="#071727"/></linearGradient>
+ <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#62e7ff"/><stop offset="1" stop-color="#00a9df"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bcfff"/><stop offset="1" stop-color="#267bc4"/></linearGradient>
 </defs>
-<rect x="2" y="2" width="516" height="186" rx="24" fill="#090e18" stroke="#344257" stroke-width="3"/>
-<path d="M24 141H496" stroke="#344257" stroke-width="2"/>
-<path d="M38 30h10v48H38zm0 0h38q22 0 22 19T76 69H48V59h27q11 0 11-10t-11-9H48" fill="url(#metal)"/>
-<path d="M118 30h54v11h-21v37h-12V41h-21z" fill="url(#blue)"/>
-<path d="M182 30h54v11h-21v37h-12V41h-21z" fill="url(#metal)"/>
-<path d="M248 30h53v11h-20v37h-12V41h-21z" fill="url(#orange)"/>
-<path d="M314 30h63q17 0 17 17v14q0 17-17 17h-17V67h15q7 0 7-7V49q0-7-7-7h-49v26h31v10h-43z" fill="url(#metal)"/>
-<path d="M395 31h31l16 16-8 8-12-12h-27z" fill="url(#orange)"/>
-<g fill="none" stroke-width="4" stroke-linecap="round"><path d="M45 100h72" stroke="url(#blue)"/><path d="M403 100h72" stroke="url(#orange)"/></g>
-<text x="260" y="119" fill="#e8edf5" font-family="Arial,sans-serif" font-size="25" font-weight="800" letter-spacing="5" text-anchor="middle">PART TIME TAMIL GAMING</text>
-<path d="M197 151h49l14-10 14 10h49" stroke="#617187" stroke-width="2" fill="none"/>
-<path d="m252 151 8-10 8 10" stroke="#ee9c46" stroke-width="3" fill="none"/>
+<rect x="2" y="2" width="128" height="84" rx="18" fill="url(#bg)" stroke="#1c83b4" stroke-width="2"/>
+<g fill="none" stroke="url(#cyan)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M66 15 35 37 66 59 97 37 66 15Z"/>
+ <path d="M35 37 35 51M97 37 97 51M66 59v7"/>
+ <path d="M35 51h62"/>
+</g>
+<g fill="#071727" stroke="url(#blue)" stroke-width="3">
+ <circle cx="66" cy="15" r="7"/><circle cx="35" cy="37" r="7"/><circle cx="97" cy="37" r="7"/><circle cx="35" cy="51" r="7"/><circle cx="97" cy="51" r="7"/>
+</g>
+<circle cx="66" cy="59" r="9" fill="#00bce7" stroke="#c6f7ff" stroke-width="2"/>
+<path d="M62 59h8M66 55v8" stroke="#062039" stroke-width="2.5" stroke-linecap="round"/>
+<text x="66" y="79" fill="#e8f7ff" font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="2.1" text-anchor="middle">PTTG NETOPS</text>
 </svg>
