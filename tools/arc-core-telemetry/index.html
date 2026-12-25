@@ -176,11 +176,15 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .mem small{color:var(--dim);font-size:11px}
 
 /* drives and board */
-.device{margin-bottom:12px}
-.device .track{margin-top:5px;height:6px}
-.device .name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.device .temp{font-size:18px;color:var(--heat);white-space:nowrap}
-.device small{color:var(--dim);font-size:11px}
+.drive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc((100% - 22px) / 3)),1fr));gap:10px}
+.drive-grid .empty{grid-column:1/-1}
+.drive{display:flex;flex-direction:column;min-width:0;padding:9px 11px 11px;border:1px solid var(--line);background:var(--well)}
+.drive.warm,.drive.hot,.drive.crit{border-color:var(--heat)}
+.drive-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.drive .temp{font-size:22px;font-weight:750;font-stretch:112%;color:var(--heat);white-space:nowrap}
+.drive .letter{font-weight:700;font-stretch:112%;white-space:nowrap}
+.drive .name{flex:1;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.drive .track{margin-top:9px;height:6px}
 .board-name{font-weight:650;font-size:14px}
 .board-temps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));column-gap:18px;margin-top:8px}
 
@@ -342,7 +346,7 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
     </section>
     <section class="panel" id="storageCard">
       <div class="panel-head"><h2>Drives</h2><span id="driveCount">— drives</span></div>
-      <div id="storageList"><div class="empty">Waiting for drive temperatures.</div></div>
+      <div class="drive-grid" id="storageList"><div class="empty">Waiting for drive temperatures.</div></div>
     </section>
   </div>
 </main>
@@ -547,6 +551,11 @@ function buildCores(){
   const cache=document.createElement("div");cache.className="l3";cache.innerHTML="<em>L3</em>";box.appendChild(cache);
  }
 }
+// "S.M.A.R.T.: MODEL (SERIAL) [C:]" becomes the model, with the drive letter kept apart
+function driveName(sensor){
+ const letters=[],model=sensor.replace(/^(s\.m\.a\.r\.t\.|drive):\s*/i,"").replace(/\s*\[([^\]]*:[^\]]*)\]/g,(all,letter)=>{letters.push(letter);return ""}).replace(/\s*\([^()\s]{8,}\)\s*$/,"").trim();
+ return {model:model||sensor,letter:letters.join(" ")};
+}
 function coreReadings(){
  const cores=new Map();
  for(const r of rows){
@@ -667,7 +676,7 @@ function render(data){
  const driveTemps=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))&&/sn7100|nvme|ssd|storage|drive/i.test(r.sensor+" "+r.path+" "+r.name)),driveMap=new Map();
  driveTemps.forEach(r=>{const k=r.sensor;if(!driveMap.has(k)||r.value>driveMap.get(k).value)driveMap.set(k,r)});
  txt("driveCount",driveMap.size+(driveMap.size===1?" drive":" drives"));
- $("storageList").innerHTML=driveMap.size?[...driveMap.values()].map(r=>'<div class="device '+severity(r.value)+'"><div class="mem-line"><span class="name" title="'+esc(r.sensor)+'">'+esc(r.sensor.replace(/^drive:\s*/i,""))+'</span><strong class="temp">'+f(r.value,1)+'°C</strong></div><div class="track"><i style="width:'+share(r.value,30,110)+'%"></i></div><small>'+esc(r.name)+'</small></div>').join(""):'<div class="empty">No NVMe or SSD temperature sensor detected.</div>';
+ $("storageList").innerHTML=driveMap.size?[...driveMap.values()].map(r=>{const d=driveName(r.sensor);return '<div class="drive '+severity(r.value)+'" title="'+esc(r.sensor+" / "+r.name)+'"><div class="drive-top"><strong class="temp">'+f(r.value,1)+'°C</strong><span class="letter">'+esc(d.letter)+'</span></div><div class="name">'+esc(d.model)+'</div><div class="track"><i style="width:'+share(r.value,30,110)+'%"></i></div></div>'}).join(""):'<div class="empty">No NVMe or SSD temperature sensor detected.</div>';
  const tempCount=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))).length;
  txt("temperatureReadingCount",tempCount+" temperature readings");txt("sensorCount",String(rows.length));txt("lastUpdate",new Date().toLocaleTimeString());
  addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);drawHistory();
