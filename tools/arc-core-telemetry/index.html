@@ -22,7 +22,7 @@ svg{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .shell{width:calc(100% - 28px);max-width:1880px;margin:0 auto;padding:10px 0 20px}
 
-/* status bar, like a phone's: time and link on the left, network speed on the right */
+/* status bar, like a phone's: time and link */
 .statusbar{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top);background:#000;border-bottom:1px solid var(--rog)}
 .statusbar-in{display:flex;align-items:center;gap:18px;width:calc(100% - 28px);max-width:1880px;height:30px;margin:0 auto;font-size:12px;white-space:nowrap}
 .clock{font-weight:700;font-stretch:112%}
@@ -33,12 +33,6 @@ svg{display:block}
 .status.live{color:var(--text)}.status.live .signal b{background:var(--live)}
 .status.busy .signal b:nth-child(-n+2){background:var(--warm)}
 .status.error{color:#ff8094}.status.error .signal b:first-child{background:var(--crit)}
-.netstat{display:inline-flex;align-items:center;gap:6px}
-.netstat i{font-style:normal;font-weight:700;color:var(--silver)}
-.netstat.down i{color:var(--rog)}
-.netstat.down{margin-left:auto}
-.netstat b{min-width:60px}
-.netstat canvas{display:block;width:72px;height:16px}
 
 /* top bar */
 .topbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding:2px 0 12px}
@@ -48,8 +42,13 @@ svg{display:block}
 .brand p{color:var(--muted);font-size:12px}
 .home-link{color:var(--muted);text-decoration:none;font-size:12px;padding:6px 0}
 .home-link:hover{color:var(--text);text-decoration:underline}
-.topmeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin-left:auto;color:var(--muted);font-size:12px}
-.topmeta b{color:var(--text)}
+.topmeta{display:flex;align-items:center;gap:8px}
+.netgroup{display:flex;align-items:center;gap:20px;height:36px;margin-left:auto;padding:0 14px;border:1px solid var(--edge);border-radius:2px;background:var(--surface);white-space:nowrap}
+.netstat{display:flex;align-items:center;gap:8px;min-width:0}
+.netstat i{font-style:normal;font-weight:700;color:var(--silver)}
+.netstat.down i{color:var(--rog)}
+.netstat b{min-width:80px;font-size:15px;font-weight:700;font-stretch:112%}
+.netstat canvas{display:block;width:120px;height:22px}
 .iconbtn{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--edge);border-radius:2px;background:var(--surface)}
 .iconbtn:hover,.action:hover{background:var(--raised);border-color:#4b525e}
 .iconbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -213,6 +212,8 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .modal-head .iconbtn{font-size:20px}
 .modal-body{padding:16px 18px 18px}
 .modal-body h4{margin:0 0 10px;font-size:13px}
+.link-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;padding:10px 12px;background:var(--well)}
+.link-info dt{color:var(--dim);font-size:11.5px}.link-info dd{font-weight:650;overflow-wrap:anywhere}
 .modal-body h4.later{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .meter-setup{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .meter-setup summary{cursor:pointer;font-weight:650}
@@ -228,7 +229,8 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 
 @container (max-width:540px){.cpu-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.row-chips,.row-platform{grid-template-columns:minmax(0,1fr)}.row-live{grid-template-columns:repeat(2,minmax(0,1fr))}.row-live>:last-child{grid-column:1/-1}}
-@media(max-width:640px){.shell{width:calc(100% - 20px)}.statusbar-in{width:calc(100% - 20px);gap:10px}.netstat{gap:3px}.netstat b{min-width:56px}.netstat canvas{display:none}.topmeta{width:100%;margin-left:0;gap:8px 12px}.topmeta .extra{display:none}.topmeta .switch button{padding:5px 9px}.topmeta .iconbtn:first-of-type{margin-left:auto}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--edge);border-radius:2px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live{grid-template-columns:minmax(0,1fr)}.row-live>:last-child{grid-column:auto}.panel{--cut:12px;padding:12px}.hotbar{flex-direction:column;align-items:stretch;gap:8px}.hot-title{display:flex;align-items:baseline;gap:8px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:4px}.banner.show{flex-direction:column;align-items:flex-start}}
+@media(max-width:1100px){.netgroup{order:5;flex-basis:100%;margin-left:0}.netstat{flex:1}.netstat canvas{flex:1;width:0;min-width:0}.topmeta{margin-left:auto}}
+@media(max-width:640px){.shell{width:calc(100% - 20px)}.statusbar-in{width:calc(100% - 20px);gap:10px}.netgroup{gap:12px;padding:0 10px}.netstat{gap:5px}.netstat b{min-width:66px;font-size:13px}.topbar{gap:6px 8px}.brand{gap:9px}.brand svg{width:34px;height:34px}.brand h1{font-size:16px}.topmeta{gap:6px}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--edge);border-radius:2px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live{grid-template-columns:minmax(0,1fr)}.row-live>:last-child{grid-column:auto}.panel{--cut:12px;padding:12px}.hotbar{flex-direction:column;align-items:stretch;gap:8px}.hot-title{display:flex;align-items:baseline;gap:8px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);gap:4px}.banner.show{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.rotor g{animation:none!important}}
 </style>
 </head>
@@ -237,8 +239,6 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
   <div class="statusbar-in">
     <span class="clock" id="clock"></span>
     <span class="status busy" id="connectionStatus"><i class="signal" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span id="statusText">Connecting</span></span>
-    <span class="netstat down" title="Download speed"><i aria-hidden="true">↓</i><span class="sr">Download</span><b id="netDownload">—</b><canvas id="downSpark" aria-hidden="true"></canvas></span>
-    <span class="netstat up" title="Upload speed"><i aria-hidden="true">↑</i><span class="sr">Upload</span><b id="netUpload">—</b><canvas id="upSpark" aria-hidden="true"></canvas></span>
   </div>
 </div>
 <div class="shell" id="appShell">
@@ -248,12 +248,11 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
     <div><h1>ARC Core Telemetry</h1><p id="hostName">THE-DARK-HERO</p></div>
   </div>
   <a class="home-link" href="../../index.html">Back to Maksoft tools</a>
+  <div class="netgroup" role="group" aria-label="Network speed">
+    <span class="netstat down" title="Download speed"><i aria-hidden="true">↓</i><span class="sr">Download</span><b id="netDownload">—</b><canvas id="downSpark" aria-hidden="true"></canvas></span>
+    <span class="netstat up" title="Upload speed"><i aria-hidden="true">↑</i><span class="sr">Upload</span><b id="netUpload">—</b><canvas id="upSpark" aria-hidden="true"></canvas></span>
+  </div>
   <div class="topmeta">
-    <div class="switch" id="modeSwitch" role="group" aria-label="Connection method"><button type="button" data-mode="local" aria-pressed="false">This PC</button><button type="button" data-mode="lan" aria-pressed="false">LAN</button></div>
-    <span class="extra">Address <b id="activeHost">—</b></span>
-    <span class="extra"><b id="sensorCount">—</b> readings</span>
-    <span class="extra">Every <b id="refreshRate">—</b></span>
-    <span class="extra">Updated <b id="lastUpdate">—</b></span>
     <button class="iconbtn" id="refreshBtn" title="Refresh sensors" aria-label="Refresh sensors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button>
     <button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
   </div>
@@ -356,7 +355,9 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 
 <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="modal">
 <div class="modal-head"><h3 id="settingsTitle">Dashboard settings</h3><button class="iconbtn" id="closeSettings" aria-label="Close settings">×</button></div>
-<div class="modal-body"><h4>HWiNFO connection</h4>
+<div class="modal-body"><h4>Current connection</h4>
+<dl class="link-info"><div><dt>Address</dt><dd id="activeHost">—</dd></div><div><dt>Readings</dt><dd id="sensorCount">—</dd></div><div><dt>Refreshes every</dt><dd id="refreshRate">—</dd></div><div><dt>Last update</dt><dd id="lastUpdate">—</dd></div></dl>
+<h4 class="later">HWiNFO connection</h4>
 <div class="field"><label id="modeLabel">Connection method</label><div class="switch" id="modeDraft" role="group" aria-labelledby="modeLabel"><button type="button" data-mode="local" aria-pressed="false">This PC</button><button type="button" data-mode="lan" aria-pressed="false">LAN</button></div><div class="help" id="modeHelp"></div></div>
 <div class="field"><label for="lanHost">Gaming PC LAN IP or hostname</label><input id="lanHost" type="text" inputmode="url" spellcheck="false" value="192.168.0.152"></div>
 <div class="field"><label for="apiPort">HWiNFO port</label><input id="apiPort" type="number" min="1" max="65535" value="8080"></div>
@@ -724,20 +725,19 @@ $("saveSettings").addEventListener("click",()=>{
   try{if(new URL(haPowerUrl).protocol!=="https:"){error("Home Assistant must be reachable over HTTPS from this hosted dashboard.",true);return}}catch(e){error("Enter a valid Home Assistant HTTPS URL.",true);return}
   try{sessionStorage.setItem("arc_power_ha_token",haPowerToken)}catch(e){}
  }else{try{sessionStorage.removeItem("arc_power_ha_token")}catch(e){}}
- connMode=draftMode;lanHost=host;apiPort=port;showMode("modeSwitch",connMode);
+ connMode=draftMode;lanHost=host;apiPort=port;
  put("arc_hwi_mode",connMode);put("arc_hwi_lan_host",lanHost);put("arc_hwi_port",String(apiPort));put("arc_hwi_poll",String(pollMs));
  put("arc_power_ha_url",haPowerUrl);put("arc_power_ha_entity",haPowerEntity);closeSettings();connect();refreshHomeAssistantPower();
 });
 $("testHaPowerBtn").addEventListener("click",testHomeAssistantPower);
 $("openApiBtn").addEventListener("click",()=>{const host=cleanHost($("lanHost").value)||lanHost;testAddress(draftMode,host,Number($("apiPort").value)||apiPort)});
 $("bannerTest").addEventListener("click",()=>testAddress(connMode,lanHost,apiPort));
-$("modeSwitch").addEventListener("click",e=>{const mode=e.target.dataset.mode;if(!mode)return;connMode=mode;put("arc_hwi_mode",mode);showMode("modeSwitch",mode);connect()});
 $("modeDraft").addEventListener("click",e=>{if(e.target.dataset.mode)draft(e.target.dataset.mode)});
 $("refreshBtn").addEventListener("click",()=>connect());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 window.addEventListener("resize",drawHistory);$("bannerSettings").addEventListener("click",openSettings);buildCores();
 const tickClock=()=>txt("clock",new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));tickClock();setInterval(tickClock,1000);
 txt("hostName",location.hostname&&location.hostname!=="magi619.github.io"?location.hostname.toUpperCase():"THE-DARK-HERO");
-showMode("modeSwitch",connMode);draft(connMode);$("restWatts").value=restWatts;$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
+draft(connMode);$("restWatts").value=restWatts;$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
 $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;
 connect();
 })();
