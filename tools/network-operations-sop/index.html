@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Network Operations SOP for daily enterprise network support: Cisco switching, STP, EtherChannel, OSPF, BGP, static routing, wireless, Zscaler, FortiGate SD-WAN and incident troubleshooting.">
+<title>Network Operations SOP · PTTG Toolkit</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2d;--panel2:#172239;--line:#2a3954;--text:#e8eef9;--muted:#9eacc4;--accent:#63b3ff;--accent2:#8bdbbd;--warn:#ffc66d;--bad:#ff8585;--code:#080e1b;--shadow:0 14px 36px #0004}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--panel2:#f7f9fd;--line:#dce4f0;--text:#172236;--muted:#596981;--accent:#126dcc;--accent2:#13845e;--warn:#945b00;--bad:#ba3434;--code:#101a2a;--shadow:0 12px 32px #23365414}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.62 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,textarea,select{font:inherit}.shell{max-width:1480px;margin:auto;padding:20px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:13px}.brand img{width:102px;height:56px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#080d17}.brand h1{font-size:19px;line-height:1.2;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--panel2);color:var(--text);cursor:pointer}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#071322;font-weight:800}.hero{padding:23px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(circle at 90% 0%,#3191dc25,transparent 30%),linear-gradient(135deg,var(--panel),var(--panel2));box-shadow:var(--shadow);margin-bottom:16px}.eyebrow{color:var(--accent2);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}.hero h2{font-size:clamp(24px,3.5vw,36px);line-height:1.14;margin:7px 0}.hero p{margin:8px 0 0;max-width:980px;color:var(--muted)}.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}.pill{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);background:#8090a510}.warning{border:1px solid #ffc66d55;background:#ffc66d10;border-radius:11px;padding:11px 14px;margin:13px 0 17px}.warning strong{color:var(--warn)}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.search{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);outline:none;margin-bottom:12px}.search:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #63b3ff20}.nav-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:900;padding:11px 8px 4px}.nav a{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:8px;color:var(--muted);font-size:12px}.nav a:hover,.nav a.active{background:var(--panel2);color:var(--text);text-decoration:none}.nav b{display:inline-grid;place-items:center;width:23px;height:22px;border-radius:6px;background:#63b3ff18;color:var(--accent);font-size:10px}.content{min-width:0}.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;scroll-margin-top:14px;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{font-size:21px;line-height:1.2;margin:0}.section-head p{margin:6px 0 0;color:var(--muted)}.num{font-size:11px;font-weight:900;color:var(--accent);letter-spacing:.1em}.sub{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}.sub:first-of-type{border-top:0;padding-top:0}.sub h3{font-size:16px;margin:0 0 8px}.sub h4{font-size:13px;margin:13px 0 6px}.muted{color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.info{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}.info h4{margin:0 0 4px}.info p{margin:0;color:var(--muted)}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:9px 0}table{border-collapse:collapse;width:100%;min-width:580px;font-size:12px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--panel2);color:var(--muted);font-size:10px;letter-spacing:.06em;text-transform:uppercase}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:2px 7px;border-radius:6px;background:#63b3ff18;color:var(--accent);font-size:10px;font-weight:800}.tag.warn{background:#ffc66d18;color:var(--warn)}.tag.good{background:#8bdbbd18;color:var(--accent2)}.tag.bad{background:#ff858518;color:var(--bad)}.cmd{margin:9px 0;background:var(--code);border:1px solid #30405a;border-radius:10px;overflow:hidden}.cmdhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid #30405a;color:#a8bad3;font-size:10px}.copy{border:1px solid #405574;border-radius:7px;background:#1d2b43;color:#e7effa;padding:4px 9px;font-size:10px;cursor:pointer}.cmd pre{margin:0;padding:11px 13px;overflow:auto;color:#d6e5fb;font:12px/1.7 ui-monospace,Consolas,monospace;white-space:pre}.explain{border-top:1px solid #30405a;padding:8px 11px;color:#a8bad3;font-size:11px}.steps{counter-reset:n;list-style:none;padding:0;margin:10px 0}.steps li{counter-increment:n;position:relative;border-left:1px solid var(--line);margin:0 0 6px 12px;padding:0 0 12px 31px}.steps li:last-child{border-left-color:transparent}.steps li:before{content:counter(n);position:absolute;left:-13px;top:0;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--accent);font-weight:900;font-size:10px}.steps strong{display:block}.steps span{color:var(--muted)}.callout{padding:10px 12px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:#63b3ff10;margin:10px 0}.callout.warn{border-color:var(--warn);background:#ffc66d10}.callout.bad{border-color:var(--bad);background:#ff858510}.checks{display:grid;gap:6px;margin:8px 0}.checks label{display:flex;gap:8px;align-items:flex-start;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}.checks input{margin-top:4px;accent-color:var(--accent)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field{display:grid;gap:4px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:800}.field input,.field textarea,.field select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text)}.field textarea{min-height:74px;resize:vertical}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 5px 25px}.hidden{display:none!important}.notearea{width:100%;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text)}.status{font-size:11px;color:var(--accent2);min-height:18px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.nav-label{grid-column:1/-1}}
+@media(max-width:620px){.shell{padding:11px}.topbar{align-items:flex-start;flex-direction:column}.brand img{width:82px;height:46px}.actions{width:100%}.btn{flex:1}.hero{padding:17px}.section{padding:14px}.grid2,.grid3,.formgrid{grid-template-columns:1fr}.nav{grid-template-columns:1fr 1fr}.section-head h2{font-size:18px}}
+@media print{body{background:#fff;color:#111}.side,.actions,.copy,.search{display:none!important}.layout{display:block}.section,.hero{box-shadow:none;background:#fff;color:#111;border:1px solid #bbb;break-inside:avoid}.section p,.muted,.section-head p{color:#333}.cmd{background:#f3f3f3}.cmd pre{color:#111}.cmdhead,.explain{color:#333;background:#eee}.shell{max-width:none;padding:0}}
+</style>
+</head>
+<body>
+<div class="shell" id="top">
+<header class="topbar">
+ <div class="brand"><img src="../../assets/pttg-logo.svg" alt="PTTG — Part Time Tamil Gaming"><div><h1>Network Operations SOP</h1><p>Daily operations · command reference · incident diagnosis</p><p class="muted">Created by Mahendran Selvaraj</p></div></div>
+ <div class="actions"><a class="btn" href="../../index.html">⌂ Home</a><button class="btn" id="themeBtn" type="button">☀ Light mode</button><button class="btn" type="button" onclick="window.print()">⎙ Print SOP</button><button class="btn primary" type="button" onclick="document.getElementById('incident').scrollIntoView({behavior:'smooth'})">＋ Incident worksheet</button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">Operations reference · Version 1.0</div>
+ <h2>Diagnose first. Change safely. Verify completely.</h2>
+ <p>A practical runbook for day-to-day enterprise network support. Follow the fault from endpoint to access layer, gateway, routing, SD-WAN, firewall, Zscaler and destination. Capture evidence before changing configuration, validate service afterwards, and leave a clear incident record.</p>
+ <div class="pills"><span class="pill">Cisco IOS / IOS-XE</span><span class="pill">VLAN · STP · EtherChannel</span><span class="pill">OSPF · BGP · Static routes</span><span class="pill">WLC · Catalyst Center</span><span class="pill">ZIA · ZPA</span><span class="pill">FortiGate SD-WAN</span><span class="pill">Windows / RDP / DNS</span></div>
+</section>
+<div class="warning"><strong>Production safety:</strong> commands marked <span class="tag warn">CHANGE</span> modify live configuration. Check device, scope, approval, change ticket, maintenance window, impact, backup and rollback before use. Avoid broad allow rules, clearing sessions/counters, debug commands, shutdown/no shutdown or reload without approval. Syntax and GUI menu names vary by platform and release; confirm against the actual device and company SOP.</div>
+<div class="layout">
+<aside class="side">
+ <input class="search" id="search" type="search" placeholder="Search commands, faults, topics…" aria-label="Search SOP">
+ <nav class="nav">
+  <div class="nav-label">Operations method</div><a href="#workflow"><b>00</b> Standard workflow</a><a href="#quick"><b>01</b> Quick command bank</a>
+  <div class="nav-label">Switching & routing</div><a href="#switching"><b>02</b> Switching / STP / VLAN</a><a href="#ospf"><b>03</b> OSPF</a><a href="#static"><b>04</b> Static routes</a><a href="#bgp"><b>05</b> BGP</a><a href="#intervlan"><b>06</b> Inter-VLAN</a>
+  <div class="nav-label">Wireless & security</div><a href="#wireless"><b>07</b> Wireless / WLC</a><a href="#dnac"><b>08</b> Catalyst Center</a><a href="#zscaler"><b>09</b> Zscaler</a><a href="#fortigate"><b>10</b> FortiGate SD-WAN</a>
+  <div class="nav-label">Incident playbooks</div><a href="#rdp"><b>11</b> RDP failure</a><a href="#wifi"><b>12</b> Wi-Fi slowness</a><a href="#internet"><b>13</b> Internet access</a><a href="#slow"><b>14</b> Intermittent slowness</a><a href="#firewall"><b>15</b> Firewall request intake</a><a href="#incident"><b>16</b> Incident worksheet</a>
+  <div class="nav-label">Governance</div><a href="#common"><b>17</b> Common issues</a><a href="#references"><b>18</b> Vendor references</a>
+ </nav>
+</aside>
+<main class="content" id="content">
+
+<section class="section" id="workflow" data-search="standard workflow triage isolate endpoint impact scope user site application timestamp evidence change approval rollback verify document close incident">
+ <div class="section-head"><div><div class="num">00 / PROCESS</div><h2>Standard network incident workflow</h2><p>Use this sequence for connectivity, performance, routing, wireless and security-policy incidents.</p></div></div>
+ <ol class="steps">
+  <li><strong>Confirm impact and scope.</strong><span>One user, one device, multiple users, one VLAN, one AP, one site, one application or all sites? Capture start time, last known good time, business impact and intermittent/continuous behaviour.</span></li>
+  <li><strong>Collect source and destination.</strong><span>Username, hostname, source IP, subnet/VLAN/SSID, switch/AP/site, destination FQDN/IP, port/protocol, application and exact error text.</span></li>
+  <li><strong>Reproduce one controlled test.</strong><span>Use one known test destination and one port. Compare affected and unaffected users, wired and wireless, same subnet and alternate site.</span></li>
+  <li><strong>Trace the path in order.</strong><span>Endpoint → access switch/AP → VLAN → default gateway → routing/SD-WAN → FortiGate/Zscaler → destination and return route.</span></li>
+  <li><strong>Capture evidence before changes.</strong><span>Save command output, interface counters, routing table, neighbour state, event ID, Zscaler transaction, firewall traffic log and timestamps. Do not clear counters first.</span></li>
+  <li><strong>Make a narrow approved change.</strong><span>Modify only the required port, route, object, group or policy. Record change ticket, approver, pre-change state and rollback.</span></li>
+  <li><strong>Verify recovery.</strong><span>Retest from affected endpoint; verify path/policy/device state; compare counters; confirm with user; monitor for recurrence.</span></li>
+  <li><strong>Document and hand over.</strong><span>Write confirmed cause or current hypothesis, evidence, actions, approver, validation, rollback status and pending owner.</span></li>
+ </ol>
+ <div class="callout warn"><b>Important:</b> a firewall rule showing “allow” does not prove the application is reachable. The server may not be listening, DNS may resolve incorrectly, return routing may be missing, the endpoint firewall may block the traffic, or a proxy/SD-WAN path may differ.</div>
+</section>
+
+<section class="section" id="quick" data-search="quick commands Cisco show interface status vlan trunk mac arp route ping traceroute PowerShell Test-NetConnection nslookup DNS">
+ <div class="section-head"><div><div class="num">01 / QUICK REFERENCE</div><h2>Quick command bank</h2><p>Start with read-only checks. Replace placeholders such as &lt;IP&gt;, &lt;interface&gt;, &lt;VLAN&gt; and &lt;prefix&gt;.</p></div></div>
+ <div class="sub"><h3>Cisco switch / router — first look</h3>
+  <div class="cmd"><div class="cmdhead">READ ONLY · IOS / IOS-XE<button class="copy">Copy</button></div><pre>show clock
+show version
+show inventory
+show running-config
+show interfaces status
+show interfaces counters errors
+show interfaces <interface>
+show ip interface brief
+show vlan brief
+show interfaces trunk
+show spanning-tree
+show etherchannel summary
+show mac address-table dynamic
+show ip arp
+show ip route
+show ip route <destination-prefix>
+show cdp neighbors detail
+show lldp neighbors detail
+show logging</pre><div class="explain">Checks time/software/hardware, interface state and errors, VLANs/trunks, STP, EtherChannel, MAC learning, ARP, routing and recent logs. Capture output before changing anything.</div></div>
+ </div>
+ <div class="sub"><h3>Windows endpoint — connectivity</h3>
+  <div class="cmd"><div class="cmdhead">READ ONLY · POWERSHELL / CMD<button class="copy">Copy</button></div><pre>ipconfig /all
+route print
+arp -a
+nslookup <hostname>
+Resolve-DnsName <hostname>
+Test-NetConnection <destination> -Port <port>
+tracert -d <destination-IP>
+pathping -n <destination-IP>
+ping <default-gateway>
+Get-NetIPConfiguration
+Get-NetFirewallProfile
+Get-Service TermService
+Get-NetTCPConnection -LocalPort 3389 -State Listen</pre><div class="explain">Checks IP/mask/gateway/DNS, local route, neighbour cache, DNS response, TCP reachability, path, local firewall profiles, RDP service and listening socket. TCP test is more relevant than ping for application access.</div></div>
+ </div>
+ <div class="sub"><h3>Linux endpoint / server</h3>
+  <div class="cmd"><div class="cmdhead">READ ONLY · LINUX<button class="copy">Copy</button></div><pre>ip addr
+ip route
+ip neigh
+resolvectl status
+getent hosts <hostname>
+ping -c 5 <gateway-IP>
+traceroute -n <destination-IP>
+curl -vk https://<hostname>/
+ss -lntp</pre><div class="explain">Checks addressing, routes, neighbours, resolver, DNS lookup, gateway reachability, path, HTTPS handshake and listening TCP sockets.</div></div>
+ </div>
+</section>
+
+<section class="section" id="switching" data-search="switching STP spanning tree root bridge port states blocking listening learning forwarding disabled alternate root designated port election bridge id priority mac path cost EtherChannel LACP VLAN trunk">
+ <div class="section-head"><div><div class="num">02 / LAYER 2</div><h2>Switching, STP, VLAN and EtherChannel</h2><p>Use for loops, blocked links, VLAN reachability, trunk mismatch and port-channel faults.</p></div></div>
+ <div class="sub"><h3>What is STP?</h3><p><b>Spanning Tree Protocol (STP)</b> prevents Layer-2 loops when redundant links connect switches. It elects one Root Bridge and selects a loop-free forwarding topology; redundant paths are kept available but some ports do not forward user traffic. Without STP, frames can loop, broadcasts multiply, and MAC tables can flap.</p>
+  <div class="grid3"><div class="info"><h4>Root Bridge</h4><p>Reference switch for STP path calculations. Lowest Bridge ID wins.</p></div><div class="info"><h4>Port roles</h4><p>Root, Designated, Alternate; role describes the port's place in the topology.</p></div><div class="info"><h4>Port states</h4><p>Blocking, Listening, Learning, Forwarding, Disabled in classic 802.1D STP.</p></div></div>
+ </div>
+ <div class="sub"><h3>Classic STP port states</h3>
+  <div class="tablewrap"><table><thead><tr><th>State</th><th>Forwards user frames?</th><th>Learns MAC?</th><th>Purpose</th></tr></thead><tbody>
+   <tr><td>Blocking</td><td>No</td><td>No</td><td>Receives BPDUs; prevents loop. Not selected for forwarding.</td></tr>
+   <tr><td>Listening</td><td>No</td><td>No</td><td>Participates in STP and processes BPDUs while topology converges.</td></tr>
+   <tr><td>Learning</td><td>No</td><td>Yes</td><td>Learns source MAC addresses, but does not forward user frames.</td></tr>
+   <tr><td>Forwarding</td><td>Yes</td><td>Yes</td><td>Normal data forwarding and STP participation.</td></tr>
+   <tr><td>Disabled</td><td>No</td><td>No</td><td>Administratively disabled or not participating.</td></tr>
+  </tbody></table></div>
+  <p class="muted small">RSTP (802.1w) uses Discarding, Learning and Forwarding states. Do not describe RSTP using the full classic five-state sequence.</p>
+ </div>
+ <div class="sub"><h3>How STP elects the Root Bridge and port roles</h3>
+  <ol class="steps">
+   <li><strong>Root Bridge election.</strong><span>Every switch advertises a Bridge ID (priority + extended system ID/VLAN + MAC). Lowest Bridge ID wins. The default priority is commonly 32768, but verify the platform and per-VLAN STP mode.</span></li>
+   <li><strong>Root Port selection.</strong><span>Each non-root switch chooses one port with the lowest total path cost to the Root Bridge. Tie-breakers include upstream Bridge ID, upstream Port ID and local Port ID.</span></li>
+   <li><strong>Designated Port selection.</strong><span>For each Layer-2 segment, the switch advertising the best path to root becomes designated for that segment. Lowest root path cost wins, followed by Bridge ID and Port ID tie-breakers.</span></li>
+   <li><strong>Alternate / blocked path.</strong><span>Redundant non-designated ports are put into a non-forwarding role/state to break the loop. They may become active after topology change or failure.</span></li>
+  </ol>
+  <div class="callout">When selecting among equal routes, STP compares Bridge ID / Port ID tie-breakers. Do not assume “fastest physical link always wins”; configured STP path cost and tie-breakers control the choice.</div>
+ </div>
+ <div class="sub"><h3>STP verification commands</h3>
+  <div class="cmd"><div class="cmdhead">READ ONLY · CISCO IOS / IOS-XE<button class="copy">Copy</button></div><pre>show spanning-tree
+show spanning-tree vlan <VLAN>
+show spanning-tree root
+show spanning-tree interface <interface> detail
+show spanning-tree blockedports
+show spanning-tree inconsistentports
+show logging | include SPANTREE|STP</pre><div class="explain"><b>What to inspect:</b> root ID, local bridge ID, root port, designated ports, cost, role/state, topology-change counters, BPDU guard/root guard inconsistency and repeated topology changes.</div></div>
+ </div>
+ <div class="sub"><h3>EtherChannel — add a VLAN to an existing trunk port-channel</h3>
+  <p>Configure the logical Port-Channel interface, not just one physical member. Confirm the same allowed VLAN policy on both ends and check that all member links have consistent settings. VLAN must exist locally where required.</p>
+  <div class="cmd"><div class="cmdhead">READ ONLY · PRE-CHECK<button class="copy">Copy</button></div><pre>show etherchannel summary
+show interfaces port-channel <ID> switchport
+show interfaces trunk
+show vlan brief
+show running-config interface port-channel <ID>
+show running-config interface <member-interface></pre><div class="explain">Confirm port-channel ID, protocol, member state, trunking mode, native VLAN, current allowed VLAN list and VLAN database.</div></div>
+  <div class="cmd"><div class="cmdhead">CHANGE · EXAMPLE IOS / IOS-XE<button class="copy">Copy</button></div><pre>configure terminal
+vlan <NEW-VLAN>
+ name <VLAN-NAME>
+exit
+interface port-channel <ID>
+ switchport mode trunk
+ switchport trunk allowed vlan add <NEW-VLAN>
+end
+! Verify immediately:
+show interfaces trunk
+show spanning-tree vlan <NEW-VLAN>
+show etherchannel summary</pre><div class="explain">The <code>add</code> keyword appends the VLAN without replacing the current allowed list. Avoid using <code>switchport trunk allowed vlan &lt;VLAN&gt;</code> without <code>add</code> unless intentionally replacing the entire list. Apply corresponding approved configuration on the peer side.</div></div>
+  <div class="callout warn"><b>Rollback:</b> only after confirming the pre-change allowed list, remove the new VLAN with <code>switchport trunk allowed vlan remove &lt;NEW-VLAN&gt;</code> on the logical port-channel and peer as appropriate. Never paste a guessed full allowed list.</div>
+ </div>
+ <div class="sub"><h3>Common Layer-2 faults</h3>
+  <ul><li><b>VLAN missing:</b> verify <code>show vlan brief</code>; add only through approved change.</li><li><b>VLAN not allowed on trunk:</b> compare both ends with <code>show interfaces trunk</code>.</li><li><b>Native VLAN mismatch:</b> check trunk native VLAN both ends and logs.</li><li><b>Port-channel suspended / individual member:</b> compare speed, duplex, trunk mode, allowed VLANs, native VLAN, channel protocol and group.</li><li><b>Unexpected blocked port:</b> inspect root bridge, path costs, guard features and topology change source.</li><li><b>MAC flapping:</b> identify the VLAN, MAC, source interfaces and possible loop / mispatch.</li></ul>
+ </div>
+</section>
+
+<section class="section" id="ospf" data-search="OSPF neighbor states down init 2-way exstart exchange loading full DR BDR LSA type area stub totally stubby NSSA non NSSA area election priority router id">
+ <div class="section-head"><div><div class="num">03 / DYNAMIC ROUTING</div><h2>OSPF operations</h2><p>Check adjacency, area design, LSDB, DR/BDR election and route installation.</p></div></div>
+ <div class="sub"><h3>What is an OSPF area?</h3><p>An OSPF area is a logical grouping of routers and links that share a link-state database for that area. Areas reduce LSA flooding and SPF calculation scope. Area 0 is the backbone; other areas should connect to it through an Area Border Router (ABR), directly or through a supported virtual link design.</p></div>
+ <div class="sub"><h3>OSPF neighbour states — what each means</h3>
+  <div class="tablewrap"><table><thead><tr><th>State</th><th>Meaning</th><th>What to check if stuck</th></tr></thead><tbody>
+   <tr><td>Down</td><td>No Hello received from neighbour.</td><td>Interface, cable, VLAN, IP/subnet, area, timers, ACL, multicast reachability.</td></tr>
+   <tr><td>Attempt</td><td>NBMA only: Hello is being sent to a statically configured neighbour; no Hello received yet.</td><td>NBMA neighbour statement, reachability and neighbour IP.</td></tr>
+   <tr><td>Init</td><td>Hello received, but local Router ID is not listed in neighbour's Hello.</td><td>One-way Hellos, multicast/ACL, duplicate router ID, network type.</td></tr>
+   <tr><td>2-Way</td><td>Two-way Hello communication established. On broadcast networks, DROther routers normally remain 2-Way with each other.</td><td>Expected on non-DR/BDR peers. If full adjacency required, inspect DR/BDR and network type.</td></tr>
+   <tr><td>ExStart</td><td>Routers negotiate master/slave and initial database description sequence number.</td><td>MTU mismatch, duplicate Router ID, packet loss, interface errors.</td></tr>
+   <tr><td>Exchange</td><td>Database Description (DBD) packets exchange link-state database headers.</td><td>MTU, DBD sequence, packet loss, authentication and logs.</td></tr>
+   <tr><td>Loading</td><td>Routers request missing LSAs using Link-State Request; LSUs provide them.</td><td>LSR/LSU loss, retransmissions, ACL, unstable link, LSDB problems.</td></tr>
+   <tr><td>Full</td><td>Databases synchronized; adjacency established.</td><td>Healthy full adjacency. Confirm routes are installed separately.</td></tr>
+  </tbody></table></div>
+  <div class="callout"><b>Memory tip:</b> Down → Init → 2-Way → ExStart → Exchange → Loading → Full. Attempt is specific to NBMA. A DROther-to-DROther 2-Way state is normal on broadcast segments.</div>
+ </div>
+ <div class="sub"><h3>OSPF packet types and LSA types</h3>
+  <div class="grid2"><div class="info"><h4>OSPF packet types</h4><p>1 Hello · 2 Database Description (DBD) · 3 Link-State Request (LSR) · 4 Link-State Update (LSU) · 5 Link-State Acknowledgment (LSAck).</p></div><div class="info"><h4>Common LSA types</h4><p>Type 1 Router · 2 Network · 3 Summary (inter-area) · 4 ASBR Summary · 5 AS External · 7 NSSA External. Type 6 is Group Membership and is uncommon in normal enterprise IPv4 OSPF deployments.</p></div></div>
+  <div class="tablewrap"><table><thead><tr><th>LSA</th><th>Origin / purpose</th><th>Scope / notes</th></tr></thead><tbody>
+   <tr><td>1 Router</td><td>Each router describes its links and OSPF role.</td><td>Within an area.</td></tr><tr><td>2 Network</td><td>Generated by DR for a multi-access segment.</td><td>Within an area; lists attached routers.</td></tr><tr><td>3 Summary</td><td>ABR advertises inter-area network prefixes.</td><td>Between areas; may be filtered/summarized.</td></tr><tr><td>4 ASBR Summary</td><td>ABR advertises how to reach an ASBR.</td><td>Inter-area reachability to ASBR.</td></tr><tr><td>5 AS External</td><td>ASBR advertises routes redistributed from outside OSPF.</td><td>Flooded through normal areas; restricted in stub areas.</td></tr><tr><td>7 NSSA External</td><td>ASBR inside NSSA advertises redistributed external routes.</td><td>Within NSSA; translated to Type 5 by an ABR when leaving NSSA.</td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="sub"><h3>OSPF area types</h3>
+  <div class="tablewrap"><table><thead><tr><th>Area type</th><th>LSA behaviour</th><th>Typical use</th></tr></thead><tbody>
+   <tr><td>Normal / non-stub</td><td>Can receive Types 1, 2, 3, 4, 5 and applicable 7 not relevant to normal area.</td><td>Full OSPF information, including external routes.</td></tr>
+   <tr><td>Stub</td><td>Blocks Type 5 external LSAs and Type 4 ASBR summary; ABR injects a default route. Type 3 summaries may remain.</td><td>Area does not need external route detail.</td></tr>
+   <tr><td>Totally stubby</td><td>Vendor extension: blocks Types 3, 4 and 5; normally retains intra-area and default route. Cisco command often uses <code>area X stub no-summary</code> on ABR.</td><td>Small branch area needing only internal routes plus default.</td></tr>
+   <tr><td>NSSA</td><td>Blocks Type 5 entering area; allows local ASBR to originate Type 7, translated to Type 5 by an ABR.</td><td>Stub-like area that must redistribute a local external route.</td></tr>
+   <tr><td>Totally NSSA</td><td>Vendor extension: blocks inter-area summaries as well; uses default route and local Type 7 external routes.</td><td>Branch area needing local redistribution but limited routing detail.</td></tr>
+  </tbody></table></div>
+  <p class="muted small">All routers in an area must agree on compatible area type. Cisco totally-stubby options are vendor-specific extensions; confirm interoperability and local design standards.</p>
+ </div>
+ <div class="sub"><h3>DR / BDR election and failure behaviour</h3><p>On broadcast and NBMA multi-access networks, OSPF elects a Designated Router (DR) and Backup DR (BDR) to reduce full mesh adjacencies. Highest interface OSPF priority wins; priority 0 is ineligible. If priorities tie, highest Router ID wins. Router ID is normally selected from explicit router-id, then highest loopback IPv4, then highest active interface IPv4 (platform/process rules apply).</p>
+  <ol class="steps"><li><strong>DR fails.</strong><span>The existing BDR is promoted to DR; a new BDR is elected from eligible routers.</span></li><li><strong>Original DR returns.</strong><span>It does not automatically preempt the current DR. It normally rejoins as DROther and must wait for a later election / adjacency restart to become DR.</span></li><li><strong>Preemption.</strong><span>OSPF DR/BDR election is non-preemptive. Changing priority alone does not force the current DR out. A controlled interface/process reset can trigger a new election but can disrupt adjacencies; use change control.</span></li></ol>
+ </div>
+ <div class="sub"><h3>OSPF diagnosis commands</h3>
+  <div class="cmd"><div class="cmdhead">READ ONLY · CISCO IOS / IOS-XE<button class="copy">Copy</button></div><pre>show ip ospf
+show ip ospf interface brief
+show ip ospf interface <interface>
+show ip ospf neighbor
+show ip ospf neighbor detail
+show ip ospf database
+show ip ospf database router
+show ip route ospf
+show ip protocols
+show logging | include OSPF</pre><div class="explain">Check process ID, Router ID, area, network type, timers, authentication, MTU, cost, neighbour state, DR/BDR, LSDB and routes installed in RIB.</div></div>
+  <h4>Adjacency stuck — quick diagnosis</h4><ul><li><b>Down:</b> L1/L2, IP, subnet, multicast/ACL, passive interface.</li><li><b>Init:</b> one-way Hello, duplicate router ID, ACL or network-type mismatch.</li><li><b>2-Way:</b> normal for DROther peers on broadcast; otherwise compare expected adjacency roles.</li><li><b>ExStart/Exchange:</b> check MTU mismatch, DBD exchange, packet loss and duplicate Router ID.</li><li><b>Loading:</b> check LSA requests, retransmissions, LSDB consistency and unstable link.</li><li><b>Full but no route:</b> inspect LSA type/area, route filtering, summarization, administrative distance, route metric and RIB best-path selection.</li></ul>
+ </div>
+</section>
+
+<section class="section" id="static" data-search="static route ip route floating static route administrative distance backup route default route verify routing table">
+ <div class="section-head"><div><div class="num">04 / ROUTING</div><h2>Static routes and floating static routes</h2><p>Use static routes only with confirmed next-hop, exit interface, destination mask and return path.</p></div></div>
+ <div class="sub"><h3>Add a static route — Cisco IOS / IOS-XE</h3>
+  <div class="cmd"><div class="cmdhead">CHANGE · EXAMPLE<button class="copy">Copy</button></div><pre>configure terminal
+ip route <DESTINATION-NETWORK> <SUBNET-MASK> <NEXT-HOP-IP>
+end
+show ip route <DESTINATION-NETWORK></pre><div class="explain">Example only: <code>ip route 10.20.30.0 255.255.255.0 192.0.2.1</code> sends traffic for 10.20.30.0/24 to next hop 192.0.2.1. Confirm the next hop is reachable and the route is approved.</div></div>
+  <div class="cmd"><div class="cmdhead">CHANGE · DEFAULT ROUTE EXAMPLE<button class="copy">Copy</button></div><pre>ip route 0.0.0.0 0.0.0.0 <NEXT-HOP-IP></pre><div class="explain">Matches destinations not present in a more-specific route. A default route should point to the approved upstream / firewall and must not create an unintended loop.</div></div>
+ </div>
+ <div class="sub"><h3>What is a floating static route?</h3><p>A floating static route is a backup static route configured with a higher administrative distance (AD) than the preferred route. It stays out of the routing table while the lower-AD route exists and becomes eligible when the preferred route is withdrawn. Example AD 200 is commonly used as a higher value than many internal routing protocols, but choose AD based on the actual design.</p>
+  <div class="cmd"><div class="cmdhead">CHANGE · PRIMARY + BACKUP EXAMPLE<button class="copy">Copy</button></div><pre>! Primary static route (default AD 1)
+ip route 10.20.30.0 255.255.255.0 192.0.2.1
+
+! Backup / floating route with higher AD
+ip route 10.20.30.0 255.255.255.0 192.0.2.5 200
+
+! Verify
+show ip route 10.20.30.0</pre><div class="explain">The backup activates only when the preferred route is removed from the RIB. A static route may remain installed if the next-hop interface stays up but the remote path is broken. Use IP SLA / tracking when the design requires end-to-end path health.</div></div>
+  <div class="callout warn">Rollback: remove only the exact route you added using <code>no ip route &lt;network&gt; &lt;mask&gt; &lt;next-hop&gt; [AD]</code>. Re-check the routing table and traffic path.</div>
+ </div>
+</section>
+
+<section class="section" id="bgp" data-search="BGP neighbor states Idle Connect Active OpenSent OpenConfirm Established inbound outbound traffic local preference MED AS path prepend communities route map prefix list weight">
+ <div class="section-head"><div><div class="num">05 / ROUTING POLICY</div><h2>BGP operations</h2><p>BGP exchanges reachability between autonomous systems and applies routing policy to choose preferred paths.</p></div></div>
+ <div class="sub"><h3>BGP neighbour states</h3>
+  <div class="tablewrap"><table><thead><tr><th>State</th><th>Meaning</th><th>First checks</th></tr></thead><tbody>
+   <tr><td>Idle</td><td>Process is waiting / restarting; may be administratively stopped or retrying.</td><td>Neighbor config, shutdown state, route to peer, logs.</td></tr>
+   <tr><td>Connect</td><td>TCP connection attempt to peer (TCP 179) is in progress.</td><td>Reachability, TCP 179, ACL/firewall, source interface.</td></tr>
+   <tr><td>Active</td><td>TCP session not established; router retries connection.</td><td>Remote AS, peer IP, return route, MD5/authentication, TCP 179.</td></tr>
+   <tr><td>OpenSent</td><td>TCP up; OPEN message sent, waiting for peer OPEN.</td><td>AS number, BGP identifier, capability negotiation, logs.</td></tr>
+   <tr><td>OpenConfirm</td><td>OPEN messages accepted; waiting for KEEPALIVE.</td><td>Keepalive/notification, peer stability, packet loss.</td></tr>
+   <tr><td>Established</td><td>Neighbour relationship is up and UPDATE messages can exchange routes.</td><td>Check received/advertised prefixes and policy; established does not guarantee expected routes.</td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="sub"><h3>How to manipulate inbound and outbound traffic</h3>
+  <div class="grid2"><div class="info"><h4>Influence traffic leaving your AS (outbound)</h4><p><b>Local Preference</b> (higher preferred) is common within iBGP. Cisco Weight is local to one router. Choose preferred egress by setting local preference on routes learned from the desired ISP.</p></div><div class="info"><h4>Influence traffic entering your AS (inbound)</h4><p><b>AS-path prepend</b> makes one advertised path appear longer. MED can suggest a preferred entry to a neighbouring AS. Communities can request provider-side routing policy. The upstream AS may ignore these hints.</p></div></div>
+  <p><b>Prefix filtering:</b> use prefix lists / route maps to control which prefixes are accepted and advertised. Never use a broad permit-all as a quick fix. Validate exact prefix, prefix length, direction and peer policy.</p>
+  <div class="cmd"><div class="cmdhead">READ ONLY · CISCO IOS / IOS-XE<button class="copy">Copy</button></div><pre>show ip bgp summary
+show ip bgp
+show ip bgp <prefix>
+show ip bgp neighbors <peer-IP>
+show ip bgp neighbors <peer-IP> received-routes
+show ip bgp neighbors <peer-IP> advertised-routes
+show ip route bgp
+show ip prefix-list
+show route-map
+show ip protocols</pre><div class="explain">Check state/PfxRcd, uptime, remote AS, update source, received and advertised routes, route maps, prefix lists and routes installed.</div></div>
+  <div class="callout warn"><b>Change workflow:</b> snapshot current neighbor and policy; confirm direction (in/out), exact prefixes and desired traffic path; stage route-map/prefix-list carefully; attach policy to the intended neighbor direction; soft clear only if supported/approved; verify received/advertised routes and end-to-end path. Avoid hard reset unless required.</div>
+ </div>
+</section>
+
+<section class="section" id="intervlan" data-search="inter VLAN routing VLAN 10 VLAN 20 same subnet overlapping IP duplicate subnet gateway router on a stick SVI trunk">
+ <div class="section-head"><div><div class="num">06 / VLAN ROUTING</div><h2>Inter-VLAN communication</h2><p>Hosts in different VLANs need Layer-3 routing. Addressing and gateway design must be correct.</p></div></div>
+ <div class="sub"><h3>Example: VLAN 10 — 192.168.10.20; VLAN 20 — 192.168.10.21</h3><p>They should <b>not</b> be configured this way for separate routed VLANs. Both addresses fall in the same IPv4 subnet if a /24 mask is used. Each host will believe the other is local and ARP directly instead of sending traffic to its default gateway. VLAN separation prevents the ARP/broadcast domain from crossing between them. This causes communication failure unless a special design such as bridging/proxy ARP is deliberately configured. Do not assume it is supported.</p>
+  <div class="grid2"><div class="info"><h4>Example correct addressing</h4><p>VLAN 10: 192.168.10.20/24, gateway 192.168.10.1</p><p>VLAN 20: 192.168.20.21/24, gateway 192.168.20.1</p></div><div class="info"><h4>What enables communication?</h4><p>SVIs or a router with an interface/subinterface in each VLAN, correct VLAN trunks, routes and ACL/firewall policy permitting the traffic.</p></div></div>
+ </div>
+ <div class="sub"><h3>Layer-3 switch SVI example</h3>
+  <div class="cmd"><div class="cmdhead">CHANGE · EXAMPLE ONLY<button class="copy">Copy</button></div><pre>vlan 10
+vlan 20
+interface vlan 10
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+interface vlan 20
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ip routing</pre><div class="explain">Requires approved VLAN/gateway plan and active Layer-2 VLANs. User access ports and trunks must carry the correct VLANs. Apply ACLs only as required by the security design.</div></div>
+  <div class="cmd"><div class="cmdhead">READ ONLY · VALIDATION<button class="copy">Copy</button></div><pre>show vlan brief
+show interfaces trunk
+show ip interface brief
+show ip route connected
+show ip arp
+show mac address-table vlan <VLAN>
+show access-lists</pre><div class="explain">Confirm VLAN membership, trunk carriage, SVI up/up, connected routes, ARP, MAC learning and any ACL blocks.</div></div>
+ </div>
+</section>
+
+<section class="section" id="wireless" data-search="wireless access point onboarding AP WLC CAPWAP DHCP option 43 DNS controller discovery join certificate firmware country code VLAN SSID">
+ <div class="section-head"><div><div class="num">07 / WIRELESS</div><h2>AP onboarding to a Wireless LAN Controller</h2><p>Use this process for new APs, AP replacement and APs stuck in discovery/join.</p></div></div>
+ <ol class="steps">
+  <li><strong>Physical and switch-port checks.</strong><span>Confirm AP model/region supported by controller, correct access/trunk mode per design, management VLAN, PoE budget, cable and link speed.</span></li>
+  <li><strong>DHCP and management reachability.</strong><span>AP receives expected IP, mask, gateway and DNS. Confirm DHCP scope, relay/helper, Option 43 or DNS discovery records as used by the environment.</span></li>
+  <li><strong>Controller discovery.</strong><span>AP discovers controller using configured discovery methods (often DHCP Option 43, DNS name such as Cisco CAPWAP discovery, or previously stored controller IP).</span></li>
+  <li><strong>CAPWAP join and trust.</strong><span>Verify network path for CAPWAP (commonly UDP 5246 control and 5247 data), controller/AP compatibility, certificate trust and time validity.</span></li>
+  <li><strong>Provision and configure.</strong><span>Assign AP name, site/tag/policy tag/RF tag or AP group according to controller generation, country/regulatory domain, WLAN/SSID mapping and VLAN policy.</span></li>
+  <li><strong>Validate service.</strong><span>Confirm AP joined and operational, radios enabled, clients associate/authenticate, DHCP works, DNS/internet/application tests pass and roaming behaves as expected.</span></li>
+ </ol>
+ <div class="cmd"><div class="cmdhead">READ ONLY · CISCO WLC / IOS-XE EXAMPLES<button class="copy">Copy</button></div><pre>show ap summary
+show ap name <AP-NAME> config general
+show ap name <AP-NAME> config 802.11a
+show wireless stats ap join summary
+show wireless stats ap history
+show wireless tag policy summary
+show wlan summary
+show wireless client summary
+show logging</pre><div class="explain">Exact commands depend on AireOS vs Catalyst 9800 IOS-XE and release. In the GUI, inspect AP join state, last failure reason, site/tag assignment, RF state, WLAN policy and client troubleshooting.</div></div>
+ <h3>Common AP onboarding issues</h3><ul><li>Wrong VLAN or DHCP scope; AP receives no IP or wrong gateway.</li><li>Option 43/DNS discovery missing or incorrect.</li><li>CAPWAP blocked along path or routing missing to controller.</li><li>Unsupported AP model/software, regulatory domain mismatch or AP image issue.</li><li>Certificate/time trust problem; stale AP/controller configuration.</li><li>PoE budget, cable fault, port security or 802.1X rejection.</li></ul>
+</section>
+
+<section class="section" id="dnac" data-search="Cisco DNA Center Catalyst Center switch onboarding discovery inventory device credentials SNMP SSH NETCONF telemetry site hierarchy IP pools">
+ <div class="section-head"><div><div class="num">08 / CAMPUS MANAGEMENT</div><h2>Switch onboarding in Cisco DNA Center / Catalyst Center</h2><p>Discovery, inventory and assurance depend on management reachability and valid device credentials.</p></div></div>
+ <ol class="steps">
+  <li><strong>Prepare the device.</strong><span>Confirm supported hardware/software, management IP, routing, DNS/NTP, SSH and required management protocols. Confirm the device is reachable from Catalyst Center.</span></li>
+  <li><strong>Prepare credentials.</strong><span>Use approved CLI (SSH) credentials and SNMPv3 or approved SNMP credentials; include NETCONF/telemetry settings where required by platform and workflow. Avoid shared default credentials.</span></li>
+  <li><strong>Set site and IP pools.</strong><span>Build site hierarchy, floor/building context and IP pools before assigning devices where required.</span></li>
+  <li><strong>Run discovery.</strong><span>Use seed IP/range, CDP discovery or supported method. Apply credentials and protocol settings; avoid overly broad ranges.</span></li>
+  <li><strong>Add to inventory.</strong><span>Review discovered device, reachability, hardware/software and credential status; assign site and tags.</span></li>
+  <li><strong>Provision and validate.</strong><span>Use approved templates / automation only after checking rendered config and change approval. Verify inventory, configuration status, telemetry and assurance.</span></li>
+ </ol>
+ <div class="callout warn">Failed discovery usually points to management-path reachability, incorrect credentials, ACL/SSH/SNMP/NETCONF restrictions, unsupported software or missing device prerequisites. Capture the discovery job's exact failure reason before making changes.</div>
+ <div class="cmd"><div class="cmdhead">READ ONLY · SWITCH CHECKS<button class="copy">Copy</button></div><pre>show ip interface brief
+show ip route
+show cdp neighbors detail
+show lldp neighbors detail
+show version
+show inventory
+show running-config | section line vty
+show snmp user
+show logging</pre><div class="explain">Confirm management interface, route to controller, discovery adjacency, supported software, SSH/VTY access, SNMP user and logs. Do not expose SNMP communities or passwords in ticket notes.</div></div>
+</section>
+
+<section class="section" id="zscaler" data-search="Zscaler ZIA ZPA internet access private access URL whitelist allowlist policy cloud proxy application segment access policy app connector">
+ <div class="section-head"><div><div class="num">09 / SECURITY SERVICE EDGE</div><h2>Zscaler: ZIA and ZPA</h2><p>Zscaler complements network firewalls by applying user, identity, device, application and cloud security controls.</p></div></div>
+ <div class="grid2"><div class="info"><h4>ZIA — Zscaler Internet Access</h4><p>Cloud security service for internet/SaaS traffic. Enforces web access, URL filtering, threat protection, SSL inspection and cloud firewall policy, depending on licensed features and tenant configuration.</p></div><div class="info"><h4>ZPA — Zscaler Private Access</h4><p>Zero-trust access to private/internal applications. Grants application-specific access based on user/device/posture and policy, without exposing the full internal network.</p></div></div>
+ <div class="sub"><h3>Why use Zscaler when FortiGate already exists?</h3><ul><li>FortiGate protects network boundaries, segments, branches and SD-WAN flows.</li><li>ZIA provides cloud-delivered internet security closer to users, including remote users.</li><li>ZPA provides identity-aware private application access rather than broad VPN network access.</li><li>They can be complementary; routing and policy design must avoid unintended proxy bypass or double inspection.</li></ul></div>
+ <div class="sub"><h3>Allowlist / whitelist a URL in ZIA</h3>
+  <ol class="steps"><li><strong>Collect exact URL details.</strong><span>Full URL, domain/subdomain, scheme, destination category, user/group, location, business reason, owner, expiry and failure timestamp. Clarify if only a domain or a specific path is required.</span></li><li><strong>Check current transaction.</strong><span>Use ZIA logs / web insights to identify block reason, policy rule, URL category, SSL inspection action and user identity.</span></li><li><strong>Choose narrow policy object.</strong><span>Use an approved URL category / custom URL category or exact URL allow rule. Prefer exact host/path scope over wildcard domain patterns.</span></li><li><strong>Apply in the correct order.</strong><span>Add to the appropriate allow policy for the intended users/location; check rule precedence and any threat/security policy that may still block malicious content.</span></li><li><strong>Activate and test.</strong><span>Save/activate changes using tenant workflow. Test with affected user and capture transaction/log confirming the expected policy matched.</span></li><li><strong>Review and expire.</strong><span>Document approval and expiry date; remove temporary exceptions when no longer required.</span></li></ol>
+  <div class="callout warn">Do not allow an entire top-level domain or disable SSL inspection/threat checks to fix one URL unless risk owners explicitly approve it.</div>
+ </div>
+ <div class="sub"><h3>Allow access to an application in ZPA</h3>
+  <ol class="steps"><li><strong>Identify the private app.</strong><span>FQDN/IP, TCP/UDP ports, environment, application owner, user groups, DNS behavior and expected source segment.</span></li><li><strong>Check App Connector health.</strong><span>Confirm the correct App Connector Group has healthy connectors and can resolve/reach the application server and target ports.</span></li><li><strong>Create/verify Application Segment.</strong><span>Define exact FQDN/IP and ports, choose the intended App Connector Group and confirm DNS/routing requirements.</span></li><li><strong>Create Access Policy.</strong><span>Grant only the required user/group/device posture to the application segment. Keep the policy narrow and ordered correctly.</span></li><li><strong>Activate and test.</strong><span>Activate policy changes, test as a permitted user and confirm ZPA logs show the expected policy and connector path.</span></li></ol>
+  <div class="callout">A user may authenticate successfully to ZPA but still fail to reach the app if DNS, connector health, segment FQDN/port, server listener, return route or app ACL is wrong.</div>
+ </div>
+ <div class="sub"><h3>Zscaler support evidence</h3><ul><li>User ID / email, device name, Zscaler Client Connector status/version and location.</li><li>Exact FQDN/URL, source IP, destination/port and timestamp with timezone.</li><li>Screenshot/error, transaction/log ID, matched policy and block reason.</li><li>For ZPA: Application Segment, Access Policy, App Connector Group and connector health.</li></ul></div>
+</section>
+
+<section class="section" id="fortigate" data-search="FortiGate Fortinet SD WAN internet path health check member status routing firewall policy session diagnose sniffer packet debug flow">
+ <div class="section-head"><div><div class="num">10 / EDGE & SD-WAN</div><h2>FortiGate SD-WAN troubleshooting</h2><p>Confirm the route, SD-WAN decision, firewall policy, NAT, session and return path.</p></div></div>
+ <div class="sub"><h3>Read-only FortiGate CLI examples</h3>
+  <div class="cmd"><div class="cmdhead">READ ONLY · FORTIOS (SYNTAX VARIES BY RELEASE)<button class="copy">Copy</button></div><pre>get system status
+get router info routing-table all
+get router info routing-table details <DESTINATION-IP>
+diagnose sys sdwan health-check
+diagnose sys sdwan service
+diagnose sys sdwan member
+diagnose firewall proute list
+diagnose sys session filter clear
+diagnose sys session list
+execute ping <DESTINATION-IP>
+execute traceroute <DESTINATION-IP></pre><div class="explain">Check FortiOS version, route lookup, SD-WAN health-check/SLA, selected service/member, policy routes and session details. Confirm command availability on the target FortiOS release before use.</div></div>
+  <div class="cmd"><div class="cmdhead">CAUTION · TRAFFIC CAPTURE<button class="copy">Copy</button></div><pre>diagnose sniffer packet any 'host <IP> and port <PORT>' 4 20 l</pre><div class="explain">Use a narrow filter and a short capture duration. Packet capture may expose sensitive payload metadata; follow company privacy and production controls.</div></div>
+ </div>
+ <div class="sub"><h3>Path troubleshooting sequence</h3><ol class="steps"><li><strong>Check route lookup.</strong><span>Confirm destination route, next hop, interface and whether route comes from static/dynamic/SD-WAN steering.</span></li><li><strong>Check SD-WAN SLA.</strong><span>Review member health, latency, jitter/loss thresholds, service rule and selected egress member.</span></li><li><strong>Check firewall policy.</strong><span>Confirm source/destination objects, service, schedule, interface pair, policy order, user identity, security profiles and NAT.</span></li><li><strong>Check session and logs.</strong><span>Look at policy ID, action, byte counters, NAT translation, session state and deny/timeout reason.</span></li><li><strong>Check return path.</strong><span>Confirm remote route returns to NAT/source subnet and server firewall permits the traffic.</span></li><li><strong>Coordinate with Zscaler.</strong><span>Confirm whether traffic is expected to traverse ZIA/ZPA, explicit proxy, tunnel or local internet breakout; verify bypass and PAC/client policy carefully.</span></li></ol>
+ </div>
+ <div class="callout warn">Debug flow can generate high log volume and expose information. Use only with approved narrow filters, a short window, and exact stop/disable procedure for the target FortiOS version.</div>
+</section>
+
+<section class="section" id="rdp" data-search="RDP remote desktop TCP 3389 firewall allowed service TermService listener NLA DNS route local firewall user rights GPO VPN RDP failure">
+ <div class="section-head"><div><div class="num">11 / INCIDENT PLAYBOOK</div><h2>RDP connection fails although firewall allows traffic</h2><p>Check each point on the end-to-end TCP path; firewall allow is not the same as service availability.</p></div></div>
+ <ol class="steps"><li><strong>Confirm target and port.</strong><span>Verify FQDN resolves to correct IP, port is correct (default TCP 3389; UDP may also be used), and user is connecting to the expected host.</span></li><li><strong>Test TCP from client.</strong><span>Run <code>Test-NetConnection &lt;server&gt; -Port 3389</code>. Capture source IP and timestamp.</span></li><li><strong>Check server listener and service.</strong><span>On server, confirm Remote Desktop is enabled, TermService running, and TCP listener exists.</span></li><li><strong>Check endpoint/server firewall.</strong><span>Verify Windows Defender Firewall profile and inbound Remote Desktop rules; check EDR/host security controls.</span></li><li><strong>Check identity and policy.</strong><span>Confirm user is allowed Remote Desktop logon, member of approved group, not denied by GPO, NLA and domain trust work.</span></li><li><strong>Check route and security chain.</strong><span>Check VPN/ZPA, source NAT, ACL, FortiGate session, return route, proxy policy and target server subnet ACL.</span></li><li><strong>Review server logs.</strong><span>Check TerminalServices, RemoteConnectionManager, LocalSessionManager and Security logs around the exact timestamp.</span></li></ol>
+ <div class="cmd"><div class="cmdhead">CLIENT / SERVER CHECKS<button class="copy">Copy</button></div><pre># Client
+Resolve-DnsName <server-FQDN>
+Test-NetConnection <server-FQDN> -Port 3389
+tracert -d <server-IP>
+
+# Server (PowerShell)
+Get-Service TermService
+Get-NetTCPConnection -LocalPort 3389 -State Listen
+Get-NetFirewallRule -DisplayGroup "Remote Desktop" |
+  Select-Object DisplayName,Enabled,Profile,Direction,Action</pre><div class="explain">If TCP test fails: investigate listener, host firewall, upstream path, NAT, route and security policy. If TCP succeeds but login fails: investigate NLA, credentials, rights, GPO, domain/DNS and RDP session capacity.</div></div>
+ <h3>Common reasons</h3><ul><li>RDP service stopped or server not listening on expected port.</li><li>RDP disabled, NLA requirement mismatch, user not in allowed group or logon-right policy denies.</li><li>DNS points to old/wrong server IP or client uses wrong address.</li><li>Endpoint firewall, EDR, server firewall or network ACL blocks traffic.</li><li>Asymmetric route, missing return route, NAT mismatch, VPN/ZPA path issue.</li><li>Server resource exhaustion, session limit or TermService failure.</li></ul>
+</section>
+
+<section class="section" id="wifi" data-search="WiFi wireless slowness slow speed signal RSSI SNR channel interference airtime roaming AP client DHCP DNS gateway RF channel utilization packet loss">
+ <div class="section-head"><div><div class="num">12 / INCIDENT PLAYBOOK</div><h2>Wi-Fi users experiencing slowness</h2><p>Separate RF/client issues from DHCP, DNS, LAN, WAN and application problems.</p></div></div>
+ <ol class="steps"><li><strong>Scope the problem.</strong><span>One user or many? One AP, floor, SSID, band or site? Compare wired and wireless, near and far AP, 2.4/5/6 GHz, and affected/unaffected users.</span></li><li><strong>Record client telemetry.</strong><span>Client MAC, IP, SSID, AP/BSSID, band, channel, RSSI, SNR, PHY rate, roaming history, retry rate and disconnect reason.</span></li><li><strong>Check RF health.</strong><span>Review channel utilisation, co-channel/adjacent-channel interference, noise, DFS events, transmit power, channel width and airtime contention.</span></li><li><strong>Check AP/controller state.</strong><span>AP uptime, radio state, PoE, client load, AP neighbours, controller alarms, software and AP join history.</span></li><li><strong>Check wired path.</strong><span>AP uplink errors/drops, switch speed/duplex, trunk/native VLAN, PoE, uplink congestion, gateway and DHCP scope.</span></li><li><strong>Test user experience.</strong><span>Compare DNS lookup, gateway latency, intranet and internet throughput, packet loss and a known application test.</span></li><li><strong>Apply controlled remediation.</strong><span>Correct channel/power only based on RF plan; avoid broad channel width/power changes. Validate roaming and capacity after change.</span></li></ol>
+ <div class="callout">A single speed-test result does not prove Wi-Fi is faulty. Test local gateway latency and a wired client first to separate RF problems from WAN or application performance.</div>
+</section>
+
+<section class="section" id="internet" data-search="internet access issue Zscaler ZIA FortiGate SD-WAN switch VLAN DNS DHCP default gateway routing NAT packet flow">
+ <div class="section-head"><div><div class="num">13 / INCIDENT PLAYBOOK</div><h2>Internet access issue — Zscaler, FortiGate SD-WAN and switch</h2><p>Follow the actual forwarding path for the affected user or subnet.</p></div></div>
+ <ol class="steps"><li><strong>Endpoint.</strong><span>Run <code>ipconfig /all</code>, check address/mask/gateway/DNS, proxy configuration, Zscaler Client Connector status and whether other sites/apps work.</span></li><li><strong>Switch.</strong><span>Check access VLAN, port state/errors, MAC learning, trunk allowed VLANs, gateway SVI and DHCP relay/scope.</span></li><li><strong>Gateway / routing.</strong><span>Ping gateway, inspect route to internet destination, default route and return path. Verify no ACL/policy-route issue.</span></li><li><strong>FortiGate SD-WAN.</strong><span>Check member health, SLA, service rule, route lookup, policy ID, NAT, session and traffic logs.</span></li><li><strong>Zscaler ZIA.</strong><span>Check Client Connector tunnel/forwarding mode, user identity, location, PAC/forwarding profile, transaction logs, URL category and policy action.</span></li><li><strong>Destination.</strong><span>Check DNS response, remote service availability, destination geo/IP changes, TLS and application status.</span></li><li><strong>Compare a known-good path.</strong><span>Test unaffected user/device, wired alternative, another approved site or controlled destination. Do not bypass security controls as an unapproved test.</span></li></ol>
+ <div class="grid2"><div class="info"><h4>Switch evidence</h4><p>Port/VLAN, MAC address, errors, trunk, SVI, DHCP relay, gateway ARP and interface counters.</p></div><div class="info"><h4>Security evidence</h4><p>ZIA transaction ID/policy action, ZCC state, FortiGate policy/session/member/route and timestamp.</p></div></div>
+</section>
+
+<section class="section" id="slow" data-search="intermittent network slowness packet loss latency jitter congestion duplex errors CRC drops QoS CPU memory WAN ISP DNS monitoring">
+ <div class="section-head"><div><div class="num">14 / INCIDENT PLAYBOOK</div><h2>Intermittent network slowness</h2><p>Correlate user reports with device counters, path measurements and time-based telemetry.</p></div></div>
+ <ol class="steps"><li><strong>Get exact time windows.</strong><span>Ask when it happens, duration, sites/users/apps affected, wired or Wi-Fi, and whether it recovers without action.</span></li><li><strong>Collect repeated tests.</strong><span>Run timestamped ping to gateway and approved destination; compare DNS lookup, TCP connection and traceroute during good and bad periods.</span></li><li><strong>Inspect interfaces.</strong><span>Check CRC/input errors, output drops, discards, overruns, speed/duplex mismatch, flaps, link renegotiation and utilisation.</span></li><li><strong>Check resource pressure.</strong><span>Switch/router CPU, memory, control-plane, routing adjacency churn, STP topology changes and queue/QoS drops.</span></li><li><strong>Check WAN/SD-WAN.</strong><span>Latency, jitter, packet loss, circuit utilisation, BGP/OSPF changes, SLA state and failover events.</span></li><li><strong>Check DNS and security services.</strong><span>DNS response-time spikes, Zscaler tunnel changes, policy errors, FortiGate session/CPU and proxy reachability.</span></li><li><strong>Correlate and escalate.</strong><span>Use NMS/NetFlow/AP telemetry and ISP timestamps. Escalate with evidence, not just “network is slow”.</span></li></ol>
+ <div class="cmd"><div class="cmdhead">READ ONLY · CISCO PERFORMANCE CHECKS<button class="copy">Copy</button></div><pre>show interfaces counters errors
+show interfaces <interface>
+show processes cpu sorted
+show processes memory sorted
+show logging
+show interfaces <interface> | include rate|drop|error
+show spanning-tree detail
+show ip ospf neighbor
+show ip bgp summary</pre><div class="explain">Compare counters at two times. Increasing errors/drops are more useful than a single total. Use platform-specific queue/QoS commands for detailed congestion analysis.</div></div>
+</section>
+
+<section class="section" id="firewall" data-search="firewall access request collect source destination IP FQDN port protocol direction NAT application user group location timestamp business reason firewall">
+ <div class="section-head"><div><div class="num">15 / INCIDENT INTAKE</div><h2>Information to collect before checking / allowing firewall traffic</h2><p>Collect the minimum details needed to locate logs and define a narrow, auditable rule.</p></div></div>
+ <div class="checks">
+  <label><input type="checkbox"> Requester name, team, contact and business/application owner.</label>
+  <label><input type="checkbox"> Source hostname, user, source IP/subnet, VLAN/site/location and whether source is static or DHCP.</label>
+  <label><input type="checkbox"> Destination FQDN, IP, subnet, cloud/service name and environment (prod/test/dev).</label>
+  <label><input type="checkbox"> Protocol and port (TCP/UDP/ICMP), direction and whether traffic is initiated or return traffic.</label>
+  <label><input type="checkbox"> Exact timestamp with timezone, error text, screenshot and test performed.</label>
+  <label><input type="checkbox"> Application purpose, business justification, data sensitivity, required users/groups and number of users.</label>
+  <label><input type="checkbox"> Required start/end date, expiry date, change ticket, approver and application owner.</label>
+  <label><input type="checkbox"> Whether ZIA/ZPA, VPN, proxy, NAT, SD-WAN or third-party route is in the path.</label>
+ </div>
+ <div class="callout warn">Do not approve a request that only says “open internet” or “allow all ports”. Ask for exact source, destination, service, direction, business justification and expiry. Prefer least privilege.</div>
+</section>
+
+<section class="section" id="incident" data-search="incident worksheet intake ticket user hostname source destination port time symptom troubleshooting evidence action handoff copy export">
+ <div class="section-head"><div><div class="num">16 / WORKSHEET</div><h2>Incident worksheet</h2><p>Fill this during a live troubleshooting call. The content is saved in this browser only.</p></div></div>
+ <div class="formgrid">
+  <div class="field"><label>Incident / change ID</label><input data-note="ticket" placeholder="INC / CHG number"></div>
+  <div class="field"><label>Reported by / contact</label><input data-note="reporter" placeholder="Name / team / callback"></div>
+  <div class="field"><label>Hostname / username</label><input data-note="host" placeholder="PC name / user"></div>
+  <div class="field"><label>Source IP / VLAN / site</label><input data-note="source" placeholder="Source details"></div>
+  <div class="field"><label>Destination / application</label><input data-note="destination" placeholder="FQDN / IP / app"></div>
+  <div class="field"><label>Protocol / port</label><input data-note="service" placeholder="TCP 443, TCP 3389..."></div>
+  <div class="field"><label>First noticed (date/time + timezone)</label><input data-note="time" placeholder="YYYY-MM-DD HH:MM IST"></div>
+  <div class="field"><label>Scope / impact</label><input data-note="impact" placeholder="One user / site / all users"></div>
+  <div class="field full"><label>Symptoms / exact error</label><textarea data-note="symptom" placeholder="What the user sees; include screenshot or log reference"></textarea></div>
+  <div class="field full"><label>Commands / results / evidence</label><textarea data-note="evidence" placeholder="Command, timestamp, full result, device/log ID"></textarea></div>
+  <div class="field full"><label>Actions / changes / approvals / rollback</label><textarea data-note="actions" placeholder="Pre-check, CHG approval, exact change, validation, rollback plan"></textarea></div>
+  <div class="field full"><label>Current diagnosis / next owner / handover</label><textarea data-note="handover" placeholder="Confirmed cause or hypothesis, pending work, next owner"></textarea></div>
+ </div>
+ <div class="actions" style="margin-top:12px"><button class="btn primary" id="copyIncident" type="button">Copy incident notes</button><button class="btn" id="downloadIncident" type="button">Download TXT</button><button class="btn" id="clearIncident" type="button">Clear worksheet</button></div><p class="status" id="saveStatus" aria-live="polite"></p>
+</section>
+
+<section class="section" id="common" data-search="common issues troubleshooting checklist no IP DHCP DNS duplicate IP gateway VLAN trunk STP port channel OSPF BGP AP zscaler RDP internet">
+ <div class="section-head"><div><div class="num">17 / QUICK TROUBLESHOOTING</div><h2>Common issues — first checks</h2><p>Use this table to decide where to start; confirm with evidence before declaring root cause.</p></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Symptom</th><th>Likely causes</th><th>First checks</th></tr></thead><tbody>
+  <tr><td>No IP / APIPA 169.254.x.x</td><td>DHCP scope exhausted, VLAN mismatch, relay/helper, DHCP server path.</td><td>ipconfig /all; switch VLAN/port; DHCP scope and relay logs.</td></tr>
+  <tr><td>IP address present, no network</td><td>Wrong mask/gateway, duplicate IP, ARP, SVI down, route missing.</td><td>ping gateway; arp -a; show ip int brief; show ip route; MAC table.</td></tr>
+  <tr><td>IP works, names fail</td><td>DNS server/reachability, suffix, record issue, split DNS.</td><td>nslookup; Resolve-DnsName; test DNS TCP/UDP 53 path.</td></tr>
+  <tr><td>Only one VLAN affected</td><td>Access VLAN, trunk allowed list, SVI, DHCP relay, ACL.</td><td>show vlan brief; show int trunk; show ip int brief; ACL counters.</td></tr>
+  <tr><td>EtherChannel member suspended</td><td>Mode, speed/duplex, trunk/native VLAN, key or protocol mismatch.</td><td>show etherchannel summary; channel-group / port-channel configs both ends.</td></tr>
+  <tr><td>OSPF stuck / flapping</td><td>Area, timers, MTU, auth, network type, duplicate router ID, packet loss.</td><td>show ip ospf neighbor detail; interface; logs; route and LSDB.</td></tr>
+  <tr><td>BGP Idle / Active</td><td>TCP 179, peer IP/AS, route, ACL, source, auth/password.</td><td>show ip bgp summary; neighbor detail; TCP test and routing.</td></tr>
+  <tr><td>AP fails to join</td><td>PoE, DHCP, discovery, CAPWAP path, certificate, software compatibility.</td><td>Switch port/PoE, DHCP, AP join history, controller reachability.</td></tr>
+  <tr><td>ZIA URL blocked</td><td>URL category, policy order, user/location mapping, SSL/security policy.</td><td>Transaction log, user identity, matched rule and block reason.</td></tr>
+  <tr><td>ZPA app unavailable</td><td>Segment FQDN/port, connector health, DNS, user policy, server listener.</td><td>Connector status, app segment, access policy log, backend test.</td></tr>
+  <tr><td>RDP TCP succeeds, login fails</td><td>NLA, credentials, GPO, rights, domain/DNS, session limits.</td><td>Server TerminalServices/Security events, group membership, policy.</td></tr>
+  <tr><td>Intermittent slowness</td><td>Loss, congestion, duplex/CRC errors, RF interference, WAN failover, DNS.</td><td>Timestamped repeated ping/TCP, interface counters, SD-WAN/AP metrics.</td></tr>
+ </tbody></table></div>
+</section>
+
+<section class="section" id="references" data-search="Cisco official documentation STP OSPF BGP Catalyst Center WLC Fortinet FortiOS Zscaler ZIA ZPA official guide">
+ <div class="section-head"><div><div class="num">18 / REFERENCES</div><h2>Vendor documentation</h2><p>Use the documentation matching the exact hardware, software and tenant version in production.</p></div></div>
+ <ul>
+  <li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/10556-16.html" target="_blank" rel="noopener">Cisco — Spanning Tree Protocol</a></li>
+  <li><a href="https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/7039-1.html" target="_blank" rel="noopener">Cisco — OSPF configuration and troubleshooting</a></li>
+  <li><a href="https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/26634-bgp-troubleshooting.html" target="_blank" rel="noopener">Cisco — BGP troubleshooting</a></li>
+  <li><a href="https://www.cisco.com/c/en/us/support/cloud-systems-management/dna-center/series.html" target="_blank" rel="noopener">Cisco — Catalyst Center documentation</a></li>
+  <li><a href="https://docs.fortinet.com/product/fortigate" target="_blank" rel="noopener">Fortinet — FortiGate documentation</a></li>
+  <li><a href="https://help.zscaler.com/zia" target="_blank" rel="noopener">Zscaler — Internet Access (ZIA) help</a></li>
+  <li><a href="https://help.zscaler.com/zpa" target="_blank" rel="noopener">Zscaler — Private Access (ZPA) help</a></li>
+ </ul>
+ <div class="callout">This page is an operational aid, not a substitute for your organisation's approved network standards, vendor support guidance, security review or change-management process.</div>
+</section>
+
+</main>
+</div>
+<footer class="footer">Network Operations SOP · Created by Mahendran Selvaraj · PTTG Toolkit<br>Offline-friendly operational reference · Keep evidence and customer data within approved systems.</footer>
+<script>
+(function(){
+ const root=document.documentElement, themeBtn=document.getElementById('themeBtn'), search=document.getElementById('search');
+ const saved=localStorage.getItem('netops-theme');
+ root.dataset.theme=saved==='light'?'light':'dark';
+ function syncTheme(){themeBtn.textContent=root.dataset.theme==='dark'?'☀ Light mode':'☾ Dark mode';}
+ syncTheme();
+ themeBtn.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('netops-theme',root.dataset.theme);syncTheme();});
+ document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',async function(){const pre=btn.closest('.cmd').querySelector('pre');try{await navigator.clipboard.writeText(pre.innerText);btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy';},1200);}catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Select text';}});});
+ search.addEventListener('input',function(){const q=search.value.trim().toLowerCase();document.querySelectorAll('main .section').forEach(function(sec){const hay=(sec.innerText+' '+(sec.dataset.search||'')).toLowerCase();sec.classList.toggle('hidden',q!==''&&!hay.includes(q));});});
+ document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');});});
+ const fields=[...document.querySelectorAll('[data-note]')], status=document.getElementById('saveStatus');
+ function loadNotes(){fields.forEach(function(f){const k='netops-note-'+f.dataset.note;const v=localStorage.getItem(k);if(v!==null)f.value=v;});}
+ fields.forEach(function(f){f.addEventListener('input',function(){localStorage.setItem('netops-note-'+f.dataset.note,f.value);status.textContent='Saved in this browser.';});});
+ function incidentText(){return fields.map(function(f){const label=f.closest('.field').querySelector('label').innerText;return label+':\\n'+(f.value.trim()||'—');}).join('\\n\\n');}
+ document.getElementById('copyIncident').addEventListener('click',async function(){try{await navigator.clipboard.writeText('NETWORK INCIDENT WORKSHEET\\n\\n'+incidentText());status.textContent='Incident notes copied.';}catch(e){status.textContent='Clipboard unavailable. Select the fields and copy manually.';}});
+ document.getElementById('downloadIncident').addEventListener('click',function(){const blob=new Blob(['NETWORK INCIDENT WORKSHEET\\n\\n'+incidentText()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='network-incident-notes.txt';a.click();URL.revokeObjectURL(url);status.textContent='TXT export created.';});
+ document.getElementById('clearIncident').addEventListener('click',function(){if(!confirm('Clear the incident worksheet saved in this browser?'))return;fields.forEach(function(f){f.value='';localStorage.removeItem('netops-note-'+f.dataset.note);});status.textContent='Worksheet cleared.';});
+ loadNotes();
+})();
+</script>
+</body>
+</html>
