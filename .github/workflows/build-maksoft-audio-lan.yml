@@ -1,0 +1,45 @@
+name: Build MakSoft Audio LAN (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/maksoft-audio-lan
+    paths:
+      - "MakSoftAudioLAN/**"
+      - ".github/workflows/build-maksoft-audio-lan.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build MakSoft Audio LAN v0.5 (Windows x64)
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S MakSoftAudioLAN -B build -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --parallel
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $exe = "build/Release/MakSoftAudioLAN.exe"
+          if (!(Test-Path $exe)) {
+            throw "Expected executable was not produced: $exe"
+          }
+          Get-Item $exe | Format-List FullName, Length, LastWriteTime
+
+      - name: Upload Windows x64 executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: MakSoftAudioLAN-v0.5-windows-x64
+          path: build/Release/MakSoftAudioLAN.exe
+          if-no-files-found: error
+          retention-days: 14
