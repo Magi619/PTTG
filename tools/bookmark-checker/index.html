@@ -166,7 +166,7 @@ body[data-maksoft-tool="bookmark-checker"] > .topbar{
 <body>
 <header class="topbar"><div class="shell topbar-inner">
 <a class="brand" href="../../index.html" aria-label="Maksoft tools home"><span class="brand-mark">M+</span><span class="brand-name">MAKSOFT<small>PTTG TOOL COLLECTION</small></span></a>
-<div class="top-actions"><a class="home-link" href="../../index.html"><span>←</span> All tools</a><button class="theme-button" id="themeToggle" aria-label="Toggle colour theme" title="Toggle colour theme">☾</button></div>
+<div class="top-actions"><a class="home-link" href="../../index.html"><span>←</span> All tools</a><button class="theme-button" id="themeToggle" aria-label="Use automatic theme" title="Follow Windows/browser theme" style="width:auto;padding:0 12px;font-size:10px;font-weight:800">AUTO</button></div>
 </div></header>
 <main class="shell">
 <section class="hero">
@@ -276,15 +276,12 @@ async function checkAll(){
 $('search').addEventListener('input',render);
 $('filters').addEventListener('click',function(event){var button=event.target.closest('[data-category]');if(button)setCategory(button.getAttribute('data-category'))});
 $('checkAll').addEventListener('click',checkAll);
-var savedTheme=null;
-try{savedTheme=localStorage.getItem('maksoft:theme')}catch(e){}
-if(savedTheme==='dark')document.documentElement.dataset.theme='dark';
-function syncThemeButton(){$('themeToggle').textContent=document.documentElement.dataset.theme==='dark'?'☀':'☾'}
+function syncThemeButton(){$('themeToggle').textContent='AUTO';$('themeToggle').setAttribute('aria-label','Follow Windows/browser theme');$('themeToggle').title='Follow Windows/browser theme'}
 $('themeToggle').addEventListener('click',function(){
- var next=document.documentElement.dataset.theme==='dark'?'light':'dark';
- document.documentElement.dataset.theme=next;
- try{localStorage.setItem('maksoft:theme',next)}catch(e){}
+ try{localStorage.removeItem('maksoft:theme')}catch(e){}
+ if(window.MaksoftTheme&&typeof window.MaksoftTheme.sync==='function')window.MaksoftTheme.sync();
  syncThemeButton();
+ toast('Automatic theme enabled');
 });
 syncThemeButton();
 render();
