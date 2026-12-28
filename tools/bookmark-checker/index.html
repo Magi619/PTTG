@@ -154,6 +154,12 @@ h1 span{color:var(--accent)}
  .filters{gap:5px}
 }
 
+
+/* Remove the legacy page header: the shared Maksoft navigation replaces it. */
+body[data-maksoft-tool="bookmark-checker"] > .topbar{
+  display:none !important;
+}
+
 </style>
 <link rel="stylesheet" href="../../assets/maksoft-theme.css?v=2">
 </head>
