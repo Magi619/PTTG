@@ -102,7 +102,7 @@ h1 span{color:var(--accent)}
 <main class="shell">
 <section class="hero">
 <div><div class="eyebrow">Your personal web space</div><h1>Your bookmarks.<br><span>One click away.</span></h1><p class="intro">A calmer home for the websites you use every day. Search, filter and open your favourite places from one simple grid.</p></div>
-<div class="hero-side"><div class="saved-count"><span class="count-dot"></span><strong id="savedCount">8</strong> saved shortcuts</div><button class="primary-button" id="checkAll">↻ Check all links</button></div>
+<div class="hero-side"><div class="saved-count"><span class="count-dot"></span><strong id="savedCount">17</strong> saved shortcuts</div><button class="primary-button" id="checkAll">↻ Check all links</button></div>
 </section>
 <div class="check-progress" id="checkProgress"><div style="display:flex;justify-content:space-between;gap:10px"><span id="progressText">Checking links…</span><strong id="progressPercent">0%</strong></div><div class="progress-line"><div class="progress-fill" id="progressFill"></div></div></div>
 <div class="toolbar">
@@ -114,9 +114,11 @@ h1 span{color:var(--accent)}
 <button class="filter" data-category="Video">Video</button>
 <button class="filter" data-category="Social">Social</button>
 <button class="filter" data-category="Shopping">Shopping</button>
+<button class="filter" data-category="Entertainment">Entertainment</button>
+<button class="filter" data-category="Services">Services</button>
 </div>
 </div>
-<div class="section-head"><div class="section-title">All bookmarks <span style="color:var(--muted);font-weight:600" id="visibleCount">· 8</span></div><div class="section-sub">Curated shortcuts · Opens in a new tab</div></div>
+<div class="section-head"><div class="section-title">All bookmarks <span style="color:var(--muted);font-weight:600" id="visibleCount">· 17</span></div><div class="section-sub">Curated shortcuts · Opens in a new tab</div></div>
 <section class="bookmark-grid" id="bookmarkGrid" aria-label="Bookmark grid"></section>
 <div class="empty" id="empty"><strong>No bookmarks found</strong>Try another search or category.</div>
 <div class="privacy-note"><strong>Link check privacy:</strong> When you run a health check, each public URL is sent to a third-party checking relay so the browser can read its response. No browser cookies or login details are sent. A blocked or timed-out request is shown as unknown, not automatically labelled broken.</div>
@@ -136,7 +138,14 @@ var BOOKMARKS = [
  {id:'amazon',name:'Amazon India',url:'https://www.amazon.in/',domain:'amazon.in',category:'Shopping',description:'Shop products, electronics and essentials.',icon:'https://www.google.com/s2/favicons?domain=www.amazon.in&sz=128',color:'#d88924',soft:'#fff6e9'},
  {id:'flipkart',name:'Flipkart',url:'https://www.flipkart.com/',domain:'flipkart.com',category:'Shopping',description:'Explore deals, gadgets and everyday shopping.',icon:'https://www.google.com/s2/favicons?domain=www.flipkart.com&sz=128',color:'#2874df',soft:'#edf4ff'},
  {id:'claude',name:'Claude',url:'https://claude.ai/new',domain:'claude.ai',category:'Productivity',description:'AI assistant for writing, analysis and coding.',icon:'https://www.google.com/s2/favicons?domain=claude.ai&sz=128',color:'#bd7650',soft:'#fbf0e9'},
- {id:'youtube-studio',name:'YouTube Studio',url:'https://studio.youtube.com/channel/UCKyLlDkf2Dv3Bdml6I4qzvQ',domain:'studio.youtube.com',category:'Video',description:'Manage your PTTG channel, videos and analytics.',icon:'https://www.google.com/s2/favicons?domain=studio.youtube.com&sz=128',color:'#e62135',soft:'#fff0f1'}
+ {id:'youtube-studio',name:'YouTube Studio',url:'https://studio.youtube.com/channel/UCKyLlDkf2Dv3Bdml6I4qzvQ',domain:'studio.youtube.com',category:'Video',description:'Manage your PTTG channel, videos and analytics.',icon:'https://www.google.com/s2/favicons?domain=studio.youtube.com&sz=128',color:'#e62135',soft:'#fff0f1'},
+ {id:'zepto',name:'Zepto',url:'https://www.zepto.com/',domain:'zepto.com',category:'Shopping',description:'Quick grocery and daily essentials delivery.',icon:'https://www.google.com/s2/favicons?domain=www.zepto.com&sz=128',color:'#6e42bd',soft:'#f2edff'},
+ {id:'blinkit',name:'Blinkit',url:'https://blinkit.com/',domain:'blinkit.com',category:'Shopping',description:'Order groceries and everyday essentials.',icon:'https://www.google.com/s2/favicons?domain=blinkit.com&sz=128',color:'#e6c600',soft:'#fffbe5'},
+ {id:'discord',name:'Discord',url:'https://discord.com/app',domain:'discord.com',category:'Social',description:'Chat, voice and communities with your servers.',icon:'https://www.google.com/s2/favicons?domain=discord.com&sz=128',color:'#5865F2',soft:'#eef0ff'},
+ {id:'pvr-cinemas',name:'PVR Cinemas',url:'https://www.pvrcinemas.com/',domain:'pvrcinemas.com',category:'Entertainment',description:'Browse movies, showtimes and book cinema tickets.',icon:'https://www.google.com/s2/favicons?domain=www.pvrcinemas.com&sz=128',color:'#e4a52d',soft:'#fff7e7'},
+ {id:'urban-company',name:'Urban Company',url:'https://www.urbancompany.com/',domain:'urbancompany.com',category:'Services',description:'Book home services and professional assistance.',icon:'https://www.google.com/s2/favicons?domain=www.urbancompany.com&sz=128',color:'#4a8c78',soft:'#edf8f3'},
+ {id:'medplus',name:'MedPlus',url:'https://www.medplusmart.com/',domain:'medplusmart.com',category:'Shopping',description:'Shop medicines and healthcare essentials online.',icon:'https://www.google.com/s2/favicons?domain=www.medplusmart.com&sz=128',color:'#159b63',soft:'#eaf8f0'},
+ {id:'souled-store',name:'The Souled Store',url:'https://www.thesouledstore.com/',domain:'thesouledstore.com',category:'Shopping',description:'Shop graphic tees, apparel and pop-culture merchandise.',icon:'https://www.google.com/s2/favicons?domain=www.thesouledstore.com&sz=128',color:'#242424',soft:'#f1f1f1'}
 ];
 var statuses = {};
 var activeCategory='All';
