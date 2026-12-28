@@ -296,6 +296,326 @@ h1 span{background:linear-gradient(100deg,#7196ff,#a98bff 58%,#55c9b0);-webkit-b
 
 </style>
 <link rel="stylesheet" href="../../assets/maksoft-theme.css?v=2">
+
+<style id="bookmark-checker-v31">
+/* Maksoft Bookmark Checker — v3.1 visual system */
+:root{
+  --bm-accent:#6f8fff;
+  --bm-accent-2:#49c3ad;
+}
+html[data-theme="dark"]{
+  --bg:#0d131d;
+  --surface:#151e2b;
+  --surface-2:#1c2938;
+  --text:#edf3fb;
+  --muted:#9aa9bc;
+  --line:#2b3a4d;
+  --accent:#86a0ff;
+  --accent-soft:rgba(134,160,255,.13);
+  --shadow:0 10px 28px rgba(0,0,0,.20);
+  --shadow-hover:0 18px 36px rgba(0,0,0,.30);
+}
+html[data-theme="light"]{
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --surface-2:#f6f8fc;
+  --text:#182538;
+  --muted:#718096;
+  --line:#e3e9f1;
+  --accent:#4169e1;
+  --accent-soft:rgba(65,105,225,.09);
+  --shadow:0 8px 24px rgba(30,50,80,.06);
+  --shadow-hover:0 14px 30px rgba(30,50,80,.11);
+}
+body[data-maksoft-tool="bookmark-checker"]{
+  background:
+    radial-gradient(700px 400px at 92% -10%,rgba(108,137,255,.09),transparent 68%),
+    var(--bg)!important;
+}
+body[data-maksoft-tool="bookmark-checker"] main.shell{
+  width:min(1280px,calc(100% - 48px));
+  max-width:1280px;
+  padding-top:34px;
+  padding-bottom:56px;
+}
+body[data-maksoft-tool="bookmark-checker"] .hero{
+  align-items:center;
+  gap:28px;
+  padding:4px 0 2px;
+}
+body[data-maksoft-tool="bookmark-checker"] .hero > div:first-child{max-width:700px}
+body[data-maksoft-tool="bookmark-checker"] .eyebrow{
+  font-size:10px;
+  letter-spacing:.19em;
+}
+body[data-maksoft-tool="bookmark-checker"] h1{
+  margin:13px 0 10px;
+  font-size:clamp(39px,4.2vw,55px);
+  line-height:1.04;
+  letter-spacing:-.065em;
+}
+body[data-maksoft-tool="bookmark-checker"] h1 span{
+  background:linear-gradient(100deg,#82a0ff 0%,#8c8df0 52%,#54c9b0 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+body[data-maksoft-tool="bookmark-checker"] .intro{
+  max-width:590px;
+  font-size:13px;
+  line-height:1.75;
+}
+body[data-maksoft-tool="bookmark-checker"] .hero-side{
+  gap:9px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+body[data-maksoft-tool="bookmark-checker"] .saved-count{
+  min-height:40px;
+  padding:0 13px;
+  border-radius:12px;
+}
+body[data-maksoft-tool="bookmark-checker"] .primary-button{
+  min-height:40px;
+  border-radius:12px;
+  padding:0 14px;
+}
+body[data-maksoft-tool="bookmark-checker"] .auto-theme-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  transition:border-color .18s ease,color .18s ease,transform .18s ease;
+}
+body[data-maksoft-tool="bookmark-checker"] .auto-theme-button:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+  transform:translateY(-1px);
+}
+body[data-maksoft-tool="bookmark-checker"] .toolbar{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:28px 0 21px;
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--surface);
+  box-shadow:var(--shadow);
+}
+body[data-maksoft-tool="bookmark-checker"] .search-wrap{
+  flex:0 1 340px;
+  max-width:340px;
+}
+body[data-maksoft-tool="bookmark-checker"] .search{
+  height:42px;
+  border-radius:11px;
+  background:var(--surface-2);
+  box-shadow:none;
+}
+body[data-maksoft-tool="bookmark-checker"] .filters{
+  flex:1 1 auto;
+  justify-content:flex-end;
+  gap:6px;
+}
+body[data-maksoft-tool="bookmark-checker"] .filter{
+  min-height:32px;
+  padding:0 11px;
+  border-radius:10px;
+  font-size:10px;
+}
+body[data-maksoft-tool="bookmark-checker"] .filter.active{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+body[data-maksoft-tool="bookmark-checker"] .section-head{
+  margin:24px 2px 13px;
+}
+body[data-maksoft-tool="bookmark-checker"] .section-title{font-size:13px}
+body[data-maksoft-tool="bookmark-checker"] .section-sub{font-size:10px}
+body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+body[data-maksoft-tool="bookmark-checker"] .bookmark-card{
+  display:grid!important;
+  grid-template-columns:50px minmax(0,1fr) max-content;
+  grid-template-rows:auto minmax(35px,1fr) auto;
+  align-items:center;
+  column-gap:12px;
+  row-gap:6px;
+  min-height:156px!important;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 92%,var(--brand-soft)),var(--surface) 72%)!important;
+  color:var(--text);
+  text-align:left!important;
+  box-shadow:var(--shadow);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+body[data-maksoft-tool="bookmark-checker"] .bookmark-card:before{display:none!important}
+body[data-maksoft-tool="bookmark-checker"] .bookmark-card:after{
+  content:"";
+  position:absolute;
+  left:0;top:16px;bottom:16px;
+  width:2px;
+  border-radius:0 3px 3px 0;
+  background:var(--brand);
+  opacity:.78;
+  transform:none;
+}
+body[data-maksoft-tool="bookmark-checker"] .bookmark-card:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--brand) 45%,var(--line));
+  box-shadow:var(--shadow-hover);
+}
+body[data-maksoft-tool="bookmark-checker"] .card-top{display:contents!important}
+body[data-maksoft-tool="bookmark-checker"] .logo-tile{
+  grid-column:1;
+  grid-row:1/4;
+  justify-self:center;
+  align-self:center;
+  width:46px;
+  height:46px;
+  border-radius:14px;
+  box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 13%,transparent);
+}
+body[data-maksoft-tool="bookmark-checker"] .logo-tile img{
+  width:27px;
+  height:27px;
+  object-fit:contain;
+}
+body[data-maksoft-tool="bookmark-checker"] .logo-fallback{
+  color:var(--brand);
+  font-size:17px;
+  font-weight:900;
+}
+body[data-maksoft-tool="bookmark-checker"] .logo-tile.fallback .logo-fallback{display:grid}
+body[data-maksoft-tool="bookmark-checker"] .category{
+  grid-column:2/4;
+  grid-row:1;
+  justify-self:start;
+  align-self:end;
+  padding:4px 7px;
+  border-radius:6px;
+  font-size:8px;
+  letter-spacing:.09em;
+}
+body[data-maksoft-tool="bookmark-checker"] .card-copy{
+  grid-column:2/4;
+  grid-row:2;
+  align-self:center;
+  min-width:0;
+  margin:0;
+  text-align:left!important;
+}
+body[data-maksoft-tool="bookmark-checker"] .card-copy h2{
+  overflow:hidden;
+  margin:0;
+  font-size:16px;
+  line-height:1.25;
+  letter-spacing:-.035em;
+  text-align:left!important;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body[data-maksoft-tool="bookmark-checker"] .card-copy p{
+  display:-webkit-box;
+  overflow:hidden;
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  text-align:left!important;
+}
+body[data-maksoft-tool="bookmark-checker"] .card-bottom{
+  grid-column:2;
+  grid-row:3;
+  align-self:center;
+  justify-self:start;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  gap:8px;
+  margin:0;
+  padding:0;
+}
+body[data-maksoft-tool="bookmark-checker"] .domain{
+  overflow:hidden;
+  max-width:135px;
+  font-size:9px;
+  text-overflow:ellipsis;
+}
+body[data-maksoft-tool="bookmark-checker"] .open-label{font-size:9px}
+body[data-maksoft-tool="bookmark-checker"] .health{
+  grid-column:3;
+  grid-row:3;
+  align-self:center;
+  justify-self:end;
+  overflow:hidden;
+  max-width:118px;
+  margin:0!important;
+  padding:0!important;
+  font-size:8px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+body[data-maksoft-tool="bookmark-checker"] .health-dot{flex:0 0 6px}
+body[data-maksoft-tool="bookmark-checker"] .check-progress{
+  margin-top:14px;
+  border-radius:13px;
+}
+body[data-maksoft-tool="bookmark-checker"] .privacy-note{
+  margin-top:22px;
+  padding:12px 15px;
+  border-radius:13px;
+  font-size:10px;
+}
+body[data-maksoft-tool="bookmark-checker"] .footer{margin-top:32px}
+body[data-maksoft-tool="bookmark-checker"] #mk-season-canvas,
+body[data-maksoft-tool="bookmark-checker"] .mk-seasonal-toggle{
+  display:none!important;
+}
+@media(max-width:1180px){
+  body[data-maksoft-tool="bookmark-checker"] main.shell{width:calc(100% - 40px)}
+  body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-maksoft-tool="bookmark-checker"] .toolbar{align-items:flex-start}
+  body[data-maksoft-tool="bookmark-checker"] .filters{justify-content:flex-start}
+}
+@media(max-width:800px){
+  body[data-maksoft-tool="bookmark-checker"] main.shell{width:calc(100% - 30px);padding-top:30px}
+  body[data-maksoft-tool="bookmark-checker"] .hero{align-items:flex-start;gap:18px}
+  body[data-maksoft-tool="bookmark-checker"] .hero-side{justify-content:flex-start}
+  body[data-maksoft-tool="bookmark-checker"] .toolbar{flex-wrap:wrap;margin-top:23px}
+  body[data-maksoft-tool="bookmark-checker"] .search-wrap{flex:1 1 100%;max-width:none}
+  body[data-maksoft-tool="bookmark-checker"] .filters{gap:6px}
+  body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  body[data-maksoft-tool="bookmark-checker"] main.shell{width:calc(100% - 24px);padding-top:24px}
+  body[data-maksoft-tool="bookmark-checker"] h1{font-size:39px}
+  body[data-maksoft-tool="bookmark-checker"] .intro{font-size:12px}
+  body[data-maksoft-tool="bookmark-checker"] .hero-side{gap:7px}
+  body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{grid-template-columns:1fr;gap:9px}
+  body[data-maksoft-tool="bookmark-checker"] .bookmark-card{min-height:142px!important;padding:13px}
+  body[data-maksoft-tool="bookmark-checker"] .logo-tile{width:42px;height:42px}
+  body[data-maksoft-tool="bookmark-checker"] .section-sub{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-maksoft-tool="bookmark-checker"] .bookmark-card,
+  body[data-maksoft-tool="bookmark-checker"] .auto-theme-button{transition:none}
+}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="shell topbar-inner">
@@ -305,11 +625,11 @@ h1 span{background:linear-gradient(100deg,#7196ff,#a98bff 58%,#55c9b0);-webkit-b
 <main class="shell">
 <section class="hero">
 <div><div class="eyebrow">Your personal web space</div><h1>Your bookmarks.<br><span>One click away.</span></h1><p class="intro">A calmer home for the websites you use every day. Search, filter and open your favourite places from one simple grid.</p></div>
-<div class="hero-side"><div class="saved-count"><span class="count-dot"></span><strong id="savedCount">17</strong> saved shortcuts</div><button class="primary-button" id="checkAll">↻ Check all links</button></div>
+<div class="hero-side"><div class="saved-count"><span class="count-dot"></span><strong id="savedCount">17</strong> saved shortcuts</div><button class="auto-theme-button" id="autoTheme" type="button" title="Follow Windows or browser appearance">◐ Auto theme</button><button class="primary-button" id="checkAll">↻ Check all links</button></div>
 </section>
 <div class="check-progress" id="checkProgress"><div style="display:flex;justify-content:space-between;gap:10px"><span id="progressText">Checking links…</span><strong id="progressPercent">0%</strong></div><div class="progress-line"><div class="progress-fill" id="progressFill"></div></div></div>
 <div class="toolbar">
-<div class="search-wrap"><span class="search-icon">⌕</span><input class="search" id="search" type="search" placeholder="Find a website..." autocomplete="off" aria-label="Search bookmarks"></div>
+<div class="search-wrap"><span class="search-icon">⌕</span><input class="search" id="search" type="search" placeholder="Find a website...  ·  Ctrl + K" autocomplete="off" aria-label="Search bookmarks"></div>
 <div class="filters" id="filters">
 <button class="filter active" data-category="All">All links</button>
 <button class="filter" data-category="Productivity">Productivity</button>
@@ -325,18 +645,18 @@ h1 span{background:linear-gradient(100deg,#7196ff,#a98bff 58%,#55c9b0);-webkit-b
 <section class="bookmark-grid" id="bookmarkGrid" aria-label="Bookmark grid"></section>
 <div class="empty" id="empty"><strong>No bookmarks found</strong>Try another search or category.</div>
 <div class="privacy-note"><strong>Link check privacy:</strong> When you run a health check, each public URL is sent to a third-party checking relay so the browser can read its response. No browser cookies or login details are sent. A blocked or timed-out request is shown as unknown, not automatically labelled broken.</div>
-<footer class="footer"><span>MAKSOFT · BOOKMARK DASHBOARD · v2.0.0</span><span>Send new links in chat and they can be added to this grid.</span></footer>
+<footer class="footer"><span>MAKSOFT · BOOKMARK DASHBOARD · v3.1.0</span><span>Send new links in chat and they can be added to this grid.</span></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 'use strict';
 var BOOKMARKS = [
- {id:'google',name:'Google',url:'https://www.google.com/',domain:'google.com',category:'Productivity',description:'Search the web and find what you need.',icon:'https://cdn.simpleicons.org/google/4285F4',color:'#4285F4',soft:'#edf3ff'},
- {id:'steam',name:'Steam',url:'https://store.steampowered.com/',domain:'store.steampowered.com',category:'Gaming',description:'Your games, library, community and store.',icon:'https://cdn.simpleicons.org/steam/171A21',color:'#27364a',soft:'#edf1f6'},
- {id:'youtube',name:'YouTube',url:'https://www.youtube.com/',domain:'youtube.com',category:'Video',description:'Watch videos, streams and creator content.',icon:'https://cdn.simpleicons.org/youtube/FF0033',color:'#e62135',soft:'#fff0f1'},
- {id:'instagram',name:'Instagram',url:'https://www.instagram.com/',domain:'instagram.com',category:'Social',description:'Photos, reels, stories and messages.',icon:'https://cdn.simpleicons.org/instagram/E4405F',color:'#d94d83',soft:'#fff0f5'},
- {id:'twitch',name:'Twitch',url:'https://www.twitch.tv/',domain:'twitch.tv',category:'Video',description:'Live gaming streams and communities.',icon:'https://cdn.simpleicons.org/twitch/9146FF',color:'#8752df',soft:'#f3efff'},
+ {id:'google',name:'Google',url:'https://www.google.com/',domain:'google.com',category:'Productivity',description:'Search the web and find what you need.',icon:'https://www.google.com/s2/favicons?domain=google.com&sz=128',color:'#4285F4',soft:'#edf3ff'},
+ {id:'steam',name:'Steam',url:'https://store.steampowered.com/',domain:'store.steampowered.com',category:'Gaming',description:'Your games, library, community and store.',icon:'https://www.google.com/s2/favicons?domain=store.steampowered.com&sz=128',color:'#27364a',soft:'#edf1f6'},
+ {id:'youtube',name:'YouTube',url:'https://www.youtube.com/',domain:'youtube.com',category:'Video',description:'Watch videos, streams and creator content.',icon:'https://www.google.com/s2/favicons?domain=youtube.com&sz=128',color:'#e62135',soft:'#fff0f1'},
+ {id:'instagram',name:'Instagram',url:'https://www.instagram.com/',domain:'instagram.com',category:'Social',description:'Photos, reels, stories and messages.',icon:'https://www.google.com/s2/favicons?domain=instagram.com&sz=128',color:'#d94d83',soft:'#fff0f5'},
+ {id:'twitch',name:'Twitch',url:'https://www.twitch.tv/',domain:'twitch.tv',category:'Video',description:'Live gaming streams and communities.',icon:'https://www.google.com/s2/favicons?domain=twitch.tv&sz=128',color:'#8752df',soft:'#f3efff'},
  {id:'chatgpt',name:'ChatGPT',url:'https://chatgpt.com/',domain:'chatgpt.com',category:'Productivity',description:'Your AI assistant for ideas and work.',icon:'https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128',color:'#159b7c',soft:'#eaf8f4'},
  {id:'amazon',name:'Amazon India',url:'https://www.amazon.in/',domain:'amazon.in',category:'Shopping',description:'Shop products, electronics and essentials.',icon:'https://www.google.com/s2/favicons?domain=www.amazon.in&sz=128',color:'#d88924',soft:'#fff6e9'},
  {id:'flipkart',name:'Flipkart',url:'https://www.flipkart.com/',domain:'flipkart.com',category:'Shopping',description:'Explore deals, gadgets and everyday shopping.',icon:'https://www.google.com/s2/favicons?domain=www.flipkart.com&sz=128',color:'#2874df',soft:'#edf4ff'},
@@ -363,7 +683,7 @@ function render(){
   var state=statuses[item.id]||{kind:'unchecked',label:'Not checked'};
   var healthClass=state.kind==='online'?'online':state.kind==='issue'?'issue':'';
   return '<a class="bookmark-card" style="--brand:'+item.color+';--brand-soft:'+item.soft+'" href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(item.name)+' in a new tab">'+
-   '<div class="card-top"><span class="logo-tile"><span class="logo-fallback">'+escapeHtml(item.name.charAt(0))+'</span><img src="'+escapeHtml(item.icon)+'" alt="" loading="lazy" onerror="this.remove();this.parentNode.classList.add(\'fallback\')"></span><span class="category">'+escapeHtml(item.category)+'</span></div>'+
+   '<div class="card-top"><span class="logo-tile"><span class="logo-fallback">'+escapeHtml(item.name.charAt(0))+'</span><img src="'+escapeHtml(item.icon)+'" alt="" loading="lazy" onerror="var tile=this.parentNode;this.remove();tile.classList.add(\'fallback\')"></span><span class="category">'+escapeHtml(item.category)+'</span></div>'+
    '<div class="card-copy"><h2>'+escapeHtml(item.name)+'</h2><p>'+escapeHtml(item.description)+'</p></div>'+
    '<div class="card-bottom"><span class="domain">'+escapeHtml(item.domain)+'</span><span class="open-label">Open ↗</span></div>'+
    '<div class="health '+healthClass+'" style="margin-top:9px"><span class="health-dot"></span>'+escapeHtml(state.label)+'</div></a>';
@@ -408,16 +728,14 @@ async function checkAll(){
  toast(online+' of '+BOOKMARKS.length+' sites responded');
 }
 $('search').addEventListener('input',render);
+document.addEventListener('keydown',function(event){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('search').focus();$('search').select()}else if(event.key==='Escape'&&document.activeElement===$('search')){$('search').value='';render()}});
 $('filters').addEventListener('click',function(event){var button=event.target.closest('[data-category]');if(button)setCategory(button.getAttribute('data-category'))});
 $('checkAll').addEventListener('click',checkAll);
-function syncThemeButton(){$('themeToggle').textContent='AUTO';$('themeToggle').setAttribute('aria-label','Follow Windows/browser theme');$('themeToggle').title='Follow Windows/browser theme'}
-$('themeToggle').addEventListener('click',function(){
+$('autoTheme').addEventListener('click',function(){
  try{localStorage.removeItem('maksoft:theme')}catch(e){}
  if(window.MaksoftTheme&&typeof window.MaksoftTheme.sync==='function')window.MaksoftTheme.sync();
- syncThemeButton();
- toast('Automatic theme enabled');
+ toast('Following Windows/browser theme');
 });
-syncThemeButton();
 render();
 })();
 </script>
