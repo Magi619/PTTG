@@ -151,6 +151,12 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .fan b{font-size:17px;font-stretch:110%}.fan small{color:var(--dim);font-size:11px;margin-left:4px}
 .fan.stopped b{color:var(--dim)}
 .fans .empty{padding:0}
+/* processor and graphics fans sit to the right of the load figure */
+.load-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.load-row>.big{flex:none}
+.load-row>.fans{flex:1 1 110px;justify-content:flex-end;gap:6px 18px;margin:0;padding:0;border:0}
+.load-row .fan{min-width:104px}
+.load-row .empty{max-width:230px;font-size:11.5px;text-align:right}
 
 /* expandable sensors */
 .advanced{margin-top:auto;padding-top:10px}
@@ -202,14 +208,27 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .hot-title{flex:none}
 .hot-title h2{white-space:nowrap}
 .hot-title span{display:block;color:var(--dim);font-size:12px}
-.hot-list{flex:1;min-width:0;display:flex;gap:8px;min-height:48px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a404a transparent}
-.hot-item{flex:none;display:grid;grid-template-columns:auto auto;align-content:center;align-items:center;column-gap:10px;padding:5px 14px 5px 10px;border-left:3px solid var(--heat);background:color-mix(in srgb,var(--heat) 11%,var(--well))}
+.hot-list{flex:1;min-width:0;display:flex;align-items:flex-start;gap:8px;height:60px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#3a404a transparent}
+.hot-item{flex:none;height:48px;display:grid;grid-template-columns:auto auto;align-content:center;align-items:center;column-gap:10px;padding:5px 14px 5px 10px;border-left:3px solid var(--heat);background:color-mix(in srgb,var(--heat) 11%,var(--well))}
 .hot-item .value{grid-row:1/3;color:var(--heat);font-size:22px;line-height:1;font-weight:750;font-stretch:118%;white-space:nowrap}
 .hot-item .source{color:var(--muted);font-size:11px;line-height:1.3}
 .hot-item .name{grid-column:2;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.3}
 .hot-item.crit{background:var(--rog-fill);border-left-color:#fff}
 .hot-item.crit .value,.hot-item.crit .source,.hot-item.crit .name{color:#fff}
-.hot-empty{align-self:center;color:var(--muted)}
+.hot-empty{display:flex;align-items:center;height:48px;color:var(--muted)}
+/* the list is 12px taller than its tiles, so the scroll bar has its own room and the row never changes height */
+.hotbar{padding-bottom:2px}.hot-title,.heat-alert{margin-bottom:12px}
+
+/* the heat alert sits at the end of that row */
+.hotbar{flex-wrap:wrap;row-gap:8px}
+.hot-list{flex-basis:360px}
+.heat-alert{display:flex;flex-direction:row-reverse;align-items:center;gap:10px;margin-left:auto}
+.heat-alert .action{flex:none;padding:7px 11px}
+.heat-alert p{max-width:230px;color:var(--dim);font-size:11.5px;line-height:1.35;text-align:right}
+.heat-alert p:empty{display:none}
+#alertBtn[aria-pressed="true"]{background:var(--rog-fill);border-color:var(--rog-fill);color:#fff}
+.hotbar.alarm{background:var(--crit)}.hotbar.alarm::before{background:#2a0c12}
+.hotbar.alarm .heat-alert p{color:#ffd3da;font-size:12.5px;font-weight:700}
 
 .footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:14px;color:var(--dim);font-size:11.5px}
 
@@ -234,6 +253,9 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .field label{display:block;margin-bottom:5px;color:var(--muted);font-size:12px}
 .field input:not([type=checkbox]),.field select{width:100%;padding:9px 11px;border:1px solid var(--edge);border-radius:2px;background:var(--well)}
 .help{margin-top:5px;color:var(--dim);font-size:11.5px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.pair+.help{margin:-6px 0 10px}
+#testSoundBtn{display:block}
 .note{margin-bottom:12px;padding:10px 12px;background:var(--well);color:var(--muted);font-size:12px}
 .modal-error{display:none;margin-top:12px;color:#ffd3da;font-size:12px}.modal-error.show{display:block}
 .modal-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -242,7 +264,7 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 @container (max-width:480px){.package.stack{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.row-chips,.row-platform{grid-template-columns:minmax(0,1fr)}.row-live{grid-template-columns:repeat(2,minmax(0,1fr))}.row-live>:last-child{grid-column:1/-1}}
 @media(max-width:1180px){.netgroup{order:5;flex-basis:100%;margin-left:0}.netstat{flex:1}.netstat canvas{flex:1;width:0;min-width:0}.topmeta{margin-left:auto}}
-@media(max-width:640px){.shell{width:calc(100% - 20px)}.statusbar-in{width:calc(100% - 20px);gap:10px}.netgroup{gap:12px;padding:0 10px}.netstat{gap:5px}.netstat b{min-width:66px;font-size:13px}.topbar{gap:6px 8px}.brand{gap:9px}.brand svg{width:34px;height:34px}.brand h1{font-size:16px}.brand p{max-width:200px}.topmeta{gap:6px}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--edge);border-radius:2px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live{grid-template-columns:minmax(0,1fr)}.row-live>:last-child{grid-column:auto}.panel{--cut:12px;padding:12px}.hotbar{flex-direction:column;align-items:stretch;gap:8px}.hot-title{display:flex;align-items:baseline;gap:8px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:repeat(var(--bank),minmax(0,1fr)) 12px repeat(var(--bank),minmax(0,1fr));gap:4px}.cores.dense .core b{font-size:11px}#popBtn{display:none}.banner.show{flex-direction:column;align-items:flex-start}}
+@media(max-width:640px){.shell{width:calc(100% - 20px)}.statusbar-in{width:calc(100% - 20px);gap:10px}.netgroup{gap:12px;padding:0 10px}.netstat{gap:5px}.netstat b{min-width:66px;font-size:13px}.topbar{gap:6px 8px}.brand{gap:9px}.brand svg{width:34px;height:34px}.brand h1{font-size:16px}.brand p{max-width:200px}.topmeta{gap:6px}.home-link{order:-1;width:100%;padding:0}.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:var(--gap)}.jump a{flex:none;padding:7px 12px;border:1px solid var(--edge);border-radius:2px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:12px}.row-live{grid-template-columns:minmax(0,1fr)}.row-live>:last-child{grid-column:auto}.panel{--cut:12px;padding:12px}.hotbar{flex-direction:column;align-items:stretch;gap:8px}.hot-title{display:flex;align-items:baseline;gap:8px}.package{padding:12px;gap:7px}.ccd{padding:6px}.cores{grid-template-columns:repeat(var(--bank),minmax(0,1fr)) 12px repeat(var(--bank),minmax(0,1fr));gap:4px}.cores.dense .core b{font-size:11px}#popBtn{display:none}.banner.show{flex-direction:column;align-items:flex-start}.hotbar{flex-wrap:nowrap}.hot-list{flex:none}.heat-alert{flex-direction:row;margin-left:0}.heat-alert p{max-width:none;text-align:left}.hot-title,.heat-alert{margin-bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}.rotor g{animation:none!important}}
 </style>
 </head>
@@ -272,12 +294,13 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 </header>
 
 <div class="banner" id="errorBanner" role="status"><p id="errorText"></p><div class="banner-actions"><button class="action" id="bannerTest">Test address</button><button class="action" id="bannerSettings">Open settings</button></div></div>
-<nav class="jump" aria-label="Jump to section"><a href="#cpuCard">Processor</a><a href="#gpuCard">Graphics</a><a href="#hotTempsPanel">Above 70 °C</a><a href="#ramCard">Memory</a><a href="#boardCard">Motherboard</a></nav>
+<nav class="jump" aria-label="Jump to section"><a href="#cpuCard">Processor</a><a href="#gpuCard">Graphics</a><a href="#hotTempsPanel" id="hotJump">Above 70 °C</a><a href="#ramCard">Memory</a><a href="#boardCard">Motherboard</a></nav>
 
 <main class="board">
   <section class="panel hotbar" id="hotTempsPanel" aria-label="Temperatures above 70 °C">
-    <div class="hot-title"><h2>Above 70 °C</h2><span id="hotTempCount">0 readings</span></div>
+    <div class="hot-title"><h2 id="hotTitle">Above 70 °C</h2><span id="hotTempCount">0 readings</span></div>
     <div class="hot-list" id="hotTempStrip" tabindex="0"><div class="hot-empty">Waiting for temperature sensors.</div></div>
+    <div class="heat-alert"><button class="action" type="button" id="alertBtn" aria-pressed="false">Turn on heat alert</button><p id="alertNote" role="status"></p></div>
   </section>
 
   <div class="row row-chips">
@@ -289,7 +312,10 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
           <figcaption class="chip-note" id="coreNote">Waiting for per-core load.</figcaption>
         </figure>
         <div>
-          <div class="big"><strong class="idle" id="cpuUsage">No data</strong><span>load</span></div>
+          <div class="load-row">
+            <div class="big"><strong class="idle" id="cpuUsage">No data</strong><span>load</span></div>
+            <div class="fans" id="cpuFans"><div class="empty">Waiting for processor fan speed.</div></div>
+          </div>
           <canvas id="cpuSpark" class="spark" role="img" aria-label="CPU load history"></canvas>
           <dl class="facts">
             <div><dt>Temperature</dt><dd id="cpuTemp">—</dd></div>
@@ -299,13 +325,15 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
           </dl>
         </div>
       </div>
-      <div class="fans" id="cpuFans"><div class="empty">Waiting for processor fan speed.</div></div>
       <details class="advanced"><summary>All processor sensors <span id="cpuAdvancedCount"></span></summary><div class="advanced-content"><div class="quick-grid"><div class="quick-stat"><span>Die average</span><strong id="cpuDie">—</strong></div><div class="quick-stat"><span>CCD temperatures</span><strong id="cpuCcds">—</strong></div><div class="quick-stat"><span>PPT</span><strong id="cpuPpt">—</strong></div><div class="quick-stat"><span>TDC</span><strong id="cpuTdc">—</strong></div><div class="quick-stat"><span>EDC</span><strong id="cpuEdc">—</strong></div><div class="quick-stat"><span>PPT limit</span><strong id="cpuPptLimit">—</strong></div><div class="quick-stat"><span>TDC limit</span><strong id="cpuTdcLimit">—</strong></div><div class="quick-stat"><span>EDC limit</span><strong id="cpuEdcLimit">—</strong></div></div><div class="sensor-list" id="cpuSensorList"></div></div></details>
     </section>
 
     <section class="panel" id="gpuCard" aria-label="Graphics card">
       <div class="panel-head"><h2 id="gpuName">Graphics card</h2><span id="gpuSpec"></span></div>
-      <div class="big"><strong class="idle" id="gpuUsage">No data</strong><span>load</span></div>
+      <div class="load-row">
+        <div class="big"><strong class="idle" id="gpuUsage">No data</strong><span>load</span></div>
+        <div class="fans" id="gpuFans"><div class="empty">Waiting for graphics fan speed.</div></div>
+      </div>
       <canvas id="gpuSpark" class="spark" role="img" aria-label="GPU load history"></canvas>
       <div class="therms">
         <div class="therm"><span>Edge</span><div class="track"><i id="gpuTempBar"></i></div><b id="gpuTemp">—</b></div>
@@ -317,7 +345,6 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
         <div><dt>Memory clock</dt><dd id="gpuMemoryClock">—</dd></div>
         <div><dt>Power</dt><dd id="gpuPower">—</dd></div>
       </dl>
-      <div class="fans" id="gpuFans"><div class="empty">Waiting for graphics fan speed.</div></div>
       <details class="advanced"><summary>All graphics sensors <span id="gpuAdvancedCount"></span></summary><div class="advanced-content"><div class="quick-grid"><div class="quick-stat"><span>Fan PWM</span><strong id="gpuFanPwm">—</strong></div><div class="quick-stat"><span>D3D usage</span><strong id="gpuD3D">—</strong></div><div class="quick-stat"><span>Memory controller</span><strong id="gpuMemController">—</strong></div><div class="quick-stat"><span>PCIe link</span><strong id="pcieSpeed">—</strong></div></div><div class="sensor-list" id="gpuSensorList"></div></div></details>
     </section>
   </div>
@@ -382,6 +409,14 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 <div class="help">Home Assistant must be reachable over HTTPS and allow CORS from <span id="corsOrigin">this page's address</span>. Add that origin under Settings, System, Network, HTTP server, CORS allowed origins.</div>
 <button class="action" type="button" id="testHaPowerBtn">Test power sensor</button>
 </details>
+<h4 class="later">Temperature and heat alert</h4>
+<div class="field"><label id="unitLabel">Temperature unit</label><div class="switch" id="unitDraft" role="group" aria-labelledby="unitLabel"><button type="button" data-unit="C" aria-pressed="false">°C</button><button type="button" data-unit="F" aria-pressed="false">°F</button></div></div>
+<div class="pair">
+<div class="field"><label for="alertCpu">Processor limit (<span class="unit-name">°C</span>)</label><input id="alertCpu" type="number" min="40" max="120" step="1"></div>
+<div class="field"><label for="alertGpu">Graphics limit (<span class="unit-name">°C</span>)</label><input id="alertGpu" type="number" min="40" max="120" step="1"></div>
+</div>
+<div class="help">Graphics uses the hotspot reading when your card has one. Turn the alert on with the Heat alert button beside the hot readings.</div>
+<button class="action" type="button" id="testSoundBtn">Play the alert sound</button>
 <h4 class="later">Names and window</h4>
 <div class="field"><label for="pcName">PC name at the top of the page</label><input id="pcName" type="text" maxlength="40" spellcheck="false" autocomplete="off"><div class="help">Leave blank to show the motherboard name HWiNFO reports.</div></div>
 <div class="field"><label for="vramGb">Graphics memory size (GB)</label><input id="vramGb" type="number" min="1" max="192" step="1"><div class="help">Leave blank to detect it. Fill it in if the graphics panel shows no size or the wrong one.</div></div>
@@ -406,9 +441,17 @@ const history={cpu:[],gpu:[],fps:[],down:[],up:[],power:[]},maxHistory=60;
 let restWatts=get("arc_power_rest")===null?50:Number(get("arc_power_rest")),parts={cpu:null,gpu:null};
 let pcName=get("arc_pc_name")||"",vramGb=Number(get("arc_vram_gb"))||null,seen={},seenKey="",packageKey="",installEvent=null;
 try{seen=JSON.parse(get("arc_hwi_seen"))||{}}catch(e){}
+let alertOn=get("arc_alert_on")==="1",alertCpu=Number(get("arc_alert_cpu"))||85,alertGpu=Number(get("arc_alert_gpu"))||100;
+let audio=null,soundOk=false,soundTimer=null,lastBeep=0,hotNow={cpu:null,gpu:null};
+let tempUnit=get("arc_temp_unit")==="F"?"F":"C",draftUnit=tempUnit;
+const baseTitle=document.title;
 function txt(id,value){const el=$(id);if(el)el.textContent=value}
 function n(v){if(v===null||v===undefined)return null;if(typeof v==="number")return Number.isFinite(v)?v:null;const s=String(v).trim().replace(/,/g,"").replace(/[^0-9.+\-eE]/g,"");if(!s||s==="-"||s==="+")return null;const x=Number(s);return Number.isFinite(x)?x:null}
 function f(v,d){return v===null||v===undefined||!Number.isFinite(v)?"—":v.toFixed(d===undefined?1:d)}
+// readings and limits are kept in °C; the unit setting only changes what is shown
+function inUnit(c,unit){return (unit||tempUnit)==="F"?c*9/5+32:c}
+function toCelsius(v,unit){return (unit||tempUnit)==="F"?(v-32)*5/9:v}
+function degrees(c,d){return c===null||c===undefined||!Number.isFinite(c)?"—":f(inUnit(c),d)+" °"+tempUnit}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function setStatus(kind,label){$("connectionStatus").className="status "+kind;txt("statusText",label)}
 function error(message,info){txt("errorText",message);$("errorBanner").className="banner show"+(info?" info":"");if($("settingsModal").classList.contains("open")){txt("modalError",message);$("modalError").classList.add("show")}}
@@ -477,7 +520,9 @@ function flatten(data){
    if(Object.prototype.hasOwnProperty.call(value,"Value")){
     const type=/^\d+$/.test(key)?Number(key):0,name=path.length?path[path.length-1]:key;
     const p=path.join("/"),unit=unitMap.get(sensor+"|"+p+"|"+type)||fallbackUnit(type);
-    out.push({sensor,name,path:p,type,unit,raw:value.Value,value:n(value.Value),display:String(value.Value)});
+    // HWiNFO can be set to send Fahrenheit
+    const sentF=/^\s*(°\s*f|℉)\s*$/i.test(unit)||(type===1&&/f\s*$/i.test(unit)),v=n(value.Value);
+    out.push({sensor,name,path:p,type,unit:sentF?"°C":unit,raw:value.Value,value:sentF&&v!==null?(v-32)*5/9:v,display:String(value.Value)});
    }else if(/^\d+$/.test(key))walk(value,sensor,path);else walk(value,sensor,path.concat(key));
   }
  }
@@ -490,7 +535,7 @@ function pick(patterns,opts){
  for(const r of rows){if(r.value===null)continue;const t=label(r);if(opts.scope&&!opts.scope.test(r.sensor))continue;if(opts.where&&!opts.where(r))continue;if(opts.exclude&&opts.exclude.test(t))continue;let score=0;for(let i=0;i<patterns.length;i++)if(patterns[i].test(t))score=Math.max(score,patterns.length-i+10);if(opts.prefer&&opts.prefer.test(r.sensor))score+=3;if(score>scoreBest){scoreBest=score;best=r}}
  return scoreBest>0?best:null;
 }
-function display(r,defaultUnit){if(!r)return "—";const u=r.unit||defaultUnit||"";return f(r.value,u==="%"||u==="MHz"||u==="RPM"?0:u==="V"?3:1)+(u?" "+u:"")}
+function display(r,defaultUnit){if(!r)return "—";if(isTemp(r))return degrees(r.value,1);const u=r.unit||defaultUnit||"";return f(r.value,u==="%"||u==="MHz"||u==="RPM"?0:u==="V"?3:1)+(u?" "+u:"")}
 function kbps(r){if(!r||r.value===null)return null;const u=(r.unit||"KB/s").toLowerCase();return u.startsWith("g")?r.value*1048576:u.startsWith("m")?r.value*1024:u.startsWith("b")?r.value/1024:r.value}
 function rate(v){return v===null?"—":v>=1024?f(v/1024,1)+" MB/s":f(v,v<10?1:0)+" KB/s"}
 function gb(r){if(!r||r.value===null)return null;const u=(r.unit||"").toLowerCase();if(u==="gb"||u==="gib")return r.value;if(u==="mb"||u==="mib")return r.value/1024;if(u==="kb"||u==="kib")return r.value/1048576;if(u==="b"||u==="bytes")return r.value/1073741824;return null}
@@ -796,10 +841,15 @@ function render(data){
  meter("ramBar",ramGB,total);
  txt("ramClock",display(m.rclk,"MHz"));txt("dramRead",display(m.dramRead,"GB/s"));txt("dramWrite",display(m.dramWrite,"GB/s"));
  const timings=rows.filter(r=>/^(tcas|trcd|trp|tras|trc|trfc|command rate)$/i.test(r.name));list("ramSensorList",[m.rclk,m.fclk,m.uclk,m.dramRead,m.dramWrite,...timings,...rows.filter(r=>DIMM_GROUP.test(r.sensor)&&isTemp(r))].filter(Boolean),20);
- const dedicatedGB=gb(m.vd),dynamicGB=gb(m.vdyn),vramGB=dedicatedGB!==null||dynamicGB!==null?(dedicatedGB||0)+(dynamicGB||0):gb(m.vu);
+ // only the card's own memory counts against its size; on an add-in card "dynamic" is system RAM it has borrowed.
+ // Built-in graphics have no memory of their own, so there the two are added.
+ const builtIn=!!hw.card&&INTEGRATED.test(hw.card.name),ownGB=gb(m.vd),sharedGB=gb(m.vdyn);
+ const vramGB=builtIn&&(ownGB!==null||sharedGB!==null)?(ownGB||0)+(sharedGB||0):ownGB!==null?ownGB:gb(m.vu);
+ const borrowed=!builtIn&&sharedGB!==null&&sharedGB>=.1?f(sharedGB)+" GB more is borrowed from system RAM.":"";
  const vmax=seen.vram;
  txt("vramUsed",vramGB===null?(vmax?"— / "+vmax+" GB":"—"):f(vramGB)+(vmax?" / "+vmax+" GB":" GB"));
- txt("vramPercent",vramGB===null?"Waiting for VRAM sensor":vmax?f(vramGB/vmax*100,0)+"% allocated":"Add the card's size in Settings to see a bar.");meter("vramBar",vramGB,vmax);
+ const vramNote=vramGB===null?"Waiting for VRAM sensor":vmax?f(vramGB/vmax*100,0)+"% allocated":"Add the card's size in Settings to see a bar.";
+ txt("vramPercent",vramGB!==null&&borrowed?vramNote.replace(/\.$/,"")+". "+borrowed:vramNote);meter("vramBar",vramGB,vmax);
  list("vramSensorList",[m.vd,m.vdyn,m.vu,m.gmemClock].filter(Boolean),12);
  const br=rows.filter(r=>isBoardGroup(r.sensor)||(/chipset|\bvrm\b|\bmos\b|pch/i.test(r.path+" "+r.name)&&!hw.cpu.test(r.sensor)&&!GPU_GROUP.test(r.sensor))).sort((a,b)=>a.path.localeCompare(b.path));list("boardSensorList",br,40);
  $("boardTemps").innerHTML=rows.filter(r=>r.value!==null&&isTemp(r)&&isBoardGroup(r.sensor)).slice(0,4).map(r=>'<div class="sensor-row"><span>'+esc(r.name)+'</span><b>'+esc(display(r))+'</b></div>').join("");
@@ -813,29 +863,87 @@ function render(data){
  }
  $("hotTempStrip").innerHTML=hotTemps.length?hotTemps.map(r=>{
   const source=r.hotGroup==="cpu"?"Processor":r.hotGroup==="gpu"?"Graphics":r.hotGroup==="board"?"Motherboard":r.hotGroup==="storage"?"Drive":r.hotGroup==="memory"?"Memory":"System";
-  return '<div class="hot-item '+severity(r.value)+'" title="'+esc(r.sensor+" / "+r.path)+'"><strong class="value">'+f(r.value,1)+'°</strong><span class="source">'+source+'</span><span class="name">'+esc(r.hotName)+'</span></div>';
- }).join(""):'<div class="hot-empty">Everything is at 70 °C or below.</div>';
+  return '<div class="hot-item '+severity(r.value)+'" title="'+esc(r.sensor+" / "+r.path)+'"><strong class="value">'+f(inUnit(r.value),1)+'°</strong><span class="source">'+source+'</span><span class="name">'+esc(r.hotName)+'</span></div>';
+ }).join(""):'<div class="hot-empty">Everything is at '+degrees(70,0)+' or below.</div>';
  txt("hotTempCount",hotTemps.length+(hotTemps.length===1?" reading":" readings"));
  const driveTemps=rows.filter(r=>r.value!==null&&isTemp(r)&&/nvme|ssd|storage|drive|s\.m\.a\.r\.t/i.test(r.sensor+" "+r.path+" "+r.name)&&!isBoardGroup(r.sensor)&&!GPU_GROUP.test(r.sensor)&&!DIMM_GROUP.test(r.sensor)),driveMap=new Map();
  driveTemps.forEach(r=>{const k=r.sensor;if(!driveMap.has(k)||r.value>driveMap.get(k).value)driveMap.set(k,r)});
  txt("driveCount",driveMap.size+(driveMap.size===1?" drive":" drives"));
- $("storageList").innerHTML=driveMap.size?[...driveMap.values()].map(r=>{const d=driveName(r.sensor);return '<div class="drive '+severity(r.value)+'" title="'+esc(r.sensor+" / "+r.name)+'"><div class="drive-top"><strong class="temp">'+f(r.value,1)+'°C</strong><span class="letter">'+esc(d.letter)+'</span></div><div class="name">'+esc(d.model)+'</div><div class="track"><i style="width:'+share(r.value,30,110)+'%"></i></div></div>'}).join(""):'<div class="empty">No drive temperature sensor detected.</div>';
+ $("storageList").innerHTML=driveMap.size?[...driveMap.values()].map(r=>{const d=driveName(r.sensor);return '<div class="drive '+severity(r.value)+'" title="'+esc(r.sensor+" / "+r.name)+'"><div class="drive-top"><strong class="temp">'+f(inUnit(r.value),1)+'°'+tempUnit+'</strong><span class="letter">'+esc(d.letter)+'</span></div><div class="name">'+esc(d.model)+'</div><div class="track"><i style="width:'+share(r.value,30,110)+'%"></i></div></div>'}).join(""):'<div class="empty">No drive temperature sensor detected.</div>';
  const tempCount=rows.filter(r=>r.value!==null&&(r.type===1||/°c|celsius/i.test(r.unit))).length;
  txt("temperatureReadingCount",tempCount+" temperature readings");txt("sensorCount",String(rows.length));txt("lastUpdate",new Date().toLocaleTimeString());
  addHist("cpu",m.cu&&m.cu.value);addHist("gpu",m.gu&&m.gu.value);drawHistory();
+ watchHeat(m.ct?m.ct.value:null,m.gh?m.gh.value:m.gt?m.gt.value:null);
 }
+// ---- heat alert ----
+// browsers let a page make sound only after a click or key press; the sound device is released between beeps
+function idleSound(){clearTimeout(soundTimer);soundTimer=setTimeout(()=>audio.suspend(),1500)}
+function unlockSound(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return Promise.reject(new Error("No sound support"));
+ if(!audio)audio=new Ctx();
+ return audio.resume().then(()=>{soundOk=true;idleSound();showAlert()});
+}
+function beep(){
+ if(!soundOk)return false;
+ clearTimeout(soundTimer);
+ audio.resume().then(()=>{
+  const start=audio.currentTime+.05;
+  [988,1319,988,1319].forEach((hz,i)=>{const tone=audio.createOscillator(),level=audio.createGain(),t=start+i*.2;tone.type="triangle";tone.frequency.value=hz;level.gain.setValueAtTime(0,t);level.gain.linearRampToValueAtTime(.6,t+.01);level.gain.setValueAtTime(.6,t+.13);level.gain.linearRampToValueAtTime(0,t+.17);tone.connect(level);level.connect(audio.destination);tone.start(t);tone.stop(t+.18)});
+  idleSound();
+ });
+ return true;
+}
+const playSound=()=>unlockSound().then(beep).catch(()=>error("This browser can't play the alert sound.",true));
+function showAlert(){
+ const button=$("alertBtn"),alarm=alertOn&&(hotNow.cpu!==null||hotNow.gpu!==null),muted=alertOn&&!soundOk;
+ button.setAttribute("aria-pressed",String(alertOn));button.textContent=alertOn?"Heat alert on":"Turn on heat alert";
+ const now=[hotNow.cpu===null?"":"processor "+degrees(hotNow.cpu,0),hotNow.gpu===null?"":"graphics "+degrees(hotNow.gpu,0)].filter(Boolean).join(", ");
+ txt("alertNote",alarm?"Too hot now: "+now+(muted?". Click anywhere to hear the alert.":""):muted?"Click anywhere so the alert can make sound.":alertOn?"At "+degrees(alertCpu,0)+" processor, "+degrees(alertGpu,0)+" graphics":"");
+ $("hotTempsPanel").classList.toggle("alarm",alarm);
+ document.title=(alarm?"⚠ Too hot! ":"")+baseTitle;
+}
+// an alarm starts when a reading reaches its limit and ends 3 degrees below it, so a wobble doesn't chatter
+function watchHeat(cpu,gpu){
+ let fresh=false;
+ for(const [key,value,limit] of [["cpu",cpu,alertCpu],["gpu",gpu,alertGpu]]){
+  const was=hotNow[key]!==null,is=value!==null&&(value>=limit||(was&&value>limit-3));
+  if(is&&!was)fresh=true;hotNow[key]=is?value:null;
+ }
+ showAlert();
+ if(alertOn&&(hotNow.cpu!==null||hotNow.gpu!==null)&&Date.now()-lastBeep>=(fresh?10000:30000)&&beep())lastBeep=Date.now();
+}
+function quietHeat(){hotNow={cpu:null,gpu:null};showAlert()}
+// ---- polling ----
+// a worker's timer keeps its pace when the window is minimised or behind a game; a page timer can slow to once a minute
+let beat=null,polling=false;
+try{
+ beat=new Worker(URL.createObjectURL(new Blob(["let t;onmessage=e=>{clearInterval(t);if(e.data)t=setInterval(()=>postMessage(0),e.data)}"],{type:"text/javascript"})));
+ beat.onmessage=()=>{if(polling)poll()};beat.onerror=()=>{beat=null;if(polling)pollTimer=setInterval(poll,pollMs)};
+}catch(e){}
+function startPolling(){polling=true;if(beat)beat.postMessage(pollMs);else pollTimer=setInterval(poll,pollMs)}
+function stopPolling(){polling=false;clearTimeout(pollTimer);clearInterval(pollTimer);if(beat)beat.postMessage(0)}
 async function connect(retry){
- const run=++connectRun;clearTimeout(pollTimer);clearInterval(pollTimer);setStatus("busy","Connecting");txt("activeHost","—");if(retry!==true)clearError();
+ const run=++connectRun;stopPolling();setStatus("busy","Connecting");txt("activeHost","—");if(retry!==true)clearError();
  try{
   const found=await findServer(run);if(run!==connectRun)return;baseUrl=found;
   try{const sdb=await jsonAt(baseUrl,"/api/sensors/sdb",4000);if(sdb.Version===1)makeUnitMap(sdb)}catch(e){}
   const data=await jsonAt(baseUrl,"/api/sensors/read",5000);if(run!==connectRun)return;
   render(data);await refreshHomeAssistantPower();if(run!==connectRun)return;
   clearError();setStatus("live","Live");txt("activeHost",new URL(baseUrl).hostname);
-  pollTimer=setInterval(poll,pollMs);txt("refreshRate",pollMs/1000+" s");
- }catch(e){if(run!==connectRun)return;setStatus("error","Offline");error(e.message);pollTimer=setTimeout(()=>connect(true),10000)}
+  startPolling();txt("refreshRate",pollMs/1000+" s");
+ }catch(e){if(run!==connectRun)return;quietHeat();setStatus("error","Offline");error(e.message);pollTimer=setTimeout(()=>connect(true),10000)}
 }
-async function poll(){if(inFlight||paused)return;const run=connectRun;inFlight=true;try{const data=await jsonAt(baseUrl,"/api/sensors/read",5000);if(run!==connectRun)return;render(data);await refreshHomeAssistantPower();if(run!==connectRun)return;setStatus("live","Live");clearError()}catch(e){if(run!==connectRun)return;setStatus("error","Read error");error("Sensor read failed: "+e.message)}finally{inFlight=false}}
+async function poll(){if(inFlight||paused)return;const run=connectRun;inFlight=true;try{const data=await jsonAt(baseUrl,"/api/sensors/read",5000);if(run!==connectRun)return;render(data);await refreshHomeAssistantPower();if(run!==connectRun)return;setStatus("live","Live");clearError()}catch(e){if(run!==connectRun)return;quietHeat();setStatus("error","Read error");error("Sensor read failed: "+e.message)}finally{inFlight=false}}
+function showUnit(){
+ const above="Above "+degrees(70,0);
+ txt("hotTitle",above);txt("hotJump",above);$("hotTempsPanel").setAttribute("aria-label","Temperatures above "+degrees(70,0));
+}
+// switching the unit in the form also converts what is typed in the limit boxes
+function draftTemp(unit){
+ for(const id of ["alertCpu","alertGpu"]){const box=$(id),v=box.value.trim();box.min=Math.round(inUnit(40,unit));box.max=Math.round(inUnit(120,unit));if(v!=="")box.value=Math.round(inUnit(toCelsius(Number(v),draftUnit),unit))}
+ draftUnit=unit;for(const b of $("unitDraft").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.unit===unit));
+ for(const el of document.querySelectorAll(".unit-name"))el.textContent="°"+unit;
+}
 function showMode(id,mode){for(const b of $(id).querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode))}
 function draft(mode){draftMode=mode;showMode("modeDraft",mode);txt("modeHelp",mode==="local"?"For the browser on the gaming PC itself. Tries 127.0.0.1 first, then the LAN IP.":"For phones, tablets and other computers on the same network.")}
 function testAddress(mode,host,port){window.open((location.protocol==="https:"?"https://":"http://")+(mode==="local"?"127.0.0.1":host)+":"+port+"/api/ping","_blank","noopener")}
@@ -843,6 +951,7 @@ function openSettings(){
  draft(connMode);$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);$("restWatts").value=restWatts;
  $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;$("haPowerToken").value="";
  $("pcName").value=pcName;$("pcName").placeholder=servedName()||seen.board||"Name of this PC";$("vramGb").value=vramGb||"";$("vramGb").placeholder=seen.vram?"Detected: "+seen.vram:"Not detected";
+ draftUnit=tempUnit;$("alertCpu").value=Math.round(inUnit(alertCpu));$("alertGpu").value=Math.round(inUnit(alertGpu));draftTemp(tempUnit);
  $("meterSetup").open=!!(haPowerUrl||haPowerEntity);
  $("haPowerToken").placeholder=haPowerToken?"Saved for this browser tab · leave blank to keep":"Long-Lived Access Token";
  $("modalError").classList.remove("show");$("settingsModal").classList.add("open");$("closeSettings").focus();
@@ -863,6 +972,11 @@ $("saveSettings").addEventListener("click",()=>{
  if($("restWatts").value===""||!(rest>=0&&rest<=500)){error("Enter 0 to 500 watts for motherboard and other parts.",true);return}
  const size=$("vramGb").value.trim();
  if(size!==""&&!(Number(size)>=1&&Number(size)<=192)){error("Enter a graphics memory size from 1 to 192 GB, or leave it blank.",true);return}
+ const limits=[$("alertCpu").value.trim(),$("alertGpu").value.trim()];
+ const inC=limits.map(v=>v===""?null:+toCelsius(Number(v),draftUnit).toFixed(2));
+ if(inC.some(c=>c!==null&&!(c>=40&&c<=120))){error("Enter heat alert limits from "+Math.round(inUnit(40,draftUnit))+" to "+Math.round(inUnit(120,draftUnit))+" °"+draftUnit+", or leave them blank.",true);return}
+ alertCpu=inC[0]===null?85:inC[0];alertGpu=inC[1]===null?100:inC[1];put("arc_alert_cpu",inC[0]===null?"":String(inC[0]));put("arc_alert_gpu",inC[1]===null?"":String(inC[1]));
+ tempUnit=draftUnit;put("arc_temp_unit",tempUnit);showUnit();quietHeat();
  pcName=$("pcName").value.trim();vramGb=Number(size)||null;put("arc_pc_name",pcName);put("arc_vram_gb",size);
  seen.vram=vramGb||seen.vram;seenKey="";showProfile(seen);
  pollMs=Number($("pollMs").value)||2000;restWatts=rest;put("arc_power_rest",String(restWatts));
@@ -877,9 +991,14 @@ $("saveSettings").addEventListener("click",()=>{
  put("arc_power_ha_url",haPowerUrl);put("arc_power_ha_entity",haPowerEntity);closeSettings();connect();refreshHomeAssistantPower();
 });
 $("testHaPowerBtn").addEventListener("click",testHomeAssistantPower);
+// when "on" is remembered but sound is still locked, a click on the button wakes it instead of switching off
+$("alertBtn").addEventListener("click",()=>{if(alertOn&&!soundOk&&(window.AudioContext||window.webkitAudioContext)){playSound();return}alertOn=!alertOn;put("arc_alert_on",alertOn?"1":"0");lastBeep=Date.now();showAlert();if(alertOn)playSound()});
+$("testSoundBtn").addEventListener("click",playSound);
+for(const type of ["pointerdown","keydown"])document.addEventListener(type,e=>{if(alertOn&&!soundOk&&e.target!==$("alertBtn"))unlockSound().catch(()=>{})},true);
 $("openApiBtn").addEventListener("click",()=>{const host=cleanHost($("lanHost").value)||lanHost;testAddress(draftMode,host,Number($("apiPort").value)||apiPort)});
 $("bannerTest").addEventListener("click",()=>testAddress(connMode,lanHost,apiPort));
 $("modeDraft").addEventListener("click",e=>{if(e.target.dataset.mode)draft(e.target.dataset.mode)});
+$("unitDraft").addEventListener("click",e=>{if(e.target.dataset.unit)draftTemp(e.target.dataset.unit)});
 $("refreshBtn").addEventListener("click",()=>connect());document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSettings()});
 window.addEventListener("resize",drawHistory);$("bannerSettings").addEventListener("click",openSettings);
 // its own window: a pop-up from here, or installed as an app; either stays open after the browser window is closed
@@ -892,6 +1011,7 @@ $("popBtn").addEventListener("click",()=>{
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",()=>{if(!installEvent)return;installEvent.prompt();installEvent=null;$("installBtn").hidden=true});
 const tickClock=()=>txt("clock",new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));tickClock();setInterval(tickClock,1000);
+showUnit();showAlert();if(alertOn)unlockSound().catch(()=>{});
 showProfile(seen);if(location.origin!=="null")txt("corsOrigin",location.origin);
 draft(connMode);$("restWatts").value=restWatts;$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
 $("haPowerUrl").value=haPowerUrl;$("haPowerEntity").value=haPowerEntity;
