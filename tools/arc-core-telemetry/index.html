@@ -179,6 +179,9 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
 .sub b{color:var(--text)}
 .parts{margin-top:8px}.parts div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #262a31aa;font-size:12px}.parts dt{color:var(--muted)}.parts dd{font-weight:600;white-space:nowrap}
 .meter-state{margin-top:8px;color:var(--dim);font-size:11.5px}
+.energy{margin-left:auto;text-align:right;white-space:nowrap}
+.energy .name{color:var(--muted);font-size:11.5px}
+.energy b{font-size:clamp(22px,2vw,28px);font-weight:700;font-stretch:125%}.energy small{color:var(--dim);font-size:11px;margin-left:4px}
 .mem{margin-bottom:12px}
 .mem-line{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 8px}
 .mem-line span{color:var(--muted);font-size:12px}
@@ -358,10 +361,14 @@ dd.warm,dd.hot,dd.crit{color:var(--heat)}
     </section>
     <section class="panel" id="powerCard">
       <div class="panel-head"><h2>Total power</h2></div>
-      <div class="big"><strong class="idle" id="totalPower">No data</strong><span>W</span></div>
+      <div class="load-row">
+        <div class="big"><strong class="idle" id="totalPower">No data</strong><span>W</span></div>
+        <div class="energy" title="1 unit is 1 kWh"><div class="name">Units today</div><b id="unitsToday">0.00</b><small>kWh</small></div>
+      </div>
       <canvas id="powerSpark" class="spark" role="img" aria-label="Total power history"></canvas>
       <dl class="parts" id="powerParts"><div><dt>Processor</dt><dd id="partCpu">—</dd></div><div><dt>Graphics</dt><dd id="partGpu">—</dd></div><div><dt>Motherboard and other</dt><dd id="partRest">—</dd></div></dl>
       <p class="meter-state" id="powerMeterStatus">Waiting for readings from HWiNFO.</p>
+      <p class="meter-state">Units are counted only while the dashboard is open.</p>
     </section>
     <section class="panel" id="ramCard">
       <div class="panel-head"><h2>Memory</h2><span id="ramSpec"></span></div>
@@ -787,7 +794,17 @@ function wattsFromReading(r){
  if(!r||r.value===null)return null;const u=(r.unit||"W").toLowerCase().replace(/\s/g,"");
  if(["w","watt","watts",""].includes(u))return r.value;if(["kw","kilowatt","kilowatts"].includes(u))return r.value*1000;if(u==="mw")return r.value/1000;return null;
 }
-function recordPower(watts){if(watts===null)return;addHist("power",watts);spark("powerSpark",history.power,"#c6ced8")}
+// electricity units (1 unit = 1 kWh) used today. A long gap (PC asleep, page closed) is left out,
+// and the time of the last count is shared, so a second window doesn't count the same seconds twice
+function today(){return new Date().toLocaleDateString("en-CA")}
+function energyRecord(){try{const u=JSON.parse(get("arc_energy"));if(u&&u.day===today()&&Number.isFinite(u.wh)&&Number.isFinite(u.at))return u}catch(e){}return null}
+function showEnergy(){const u=energyRecord();txt("unitsToday",f(u?u.wh/1000:0,2))}
+function countEnergy(watts){
+ const now=Date.now(),u=energyRecord()||{day:today(),wh:0,at:now},gap=now-u.at;
+ if(gap>0&&gap<=Math.max(15000,pollMs*3))u.wh+=watts*gap/3600000;
+ u.at=now;put("arc_energy",JSON.stringify(u));showEnergy();
+}
+function recordPower(watts){if(watts===null)return;countEnergy(watts);addHist("power",watts);spark("powerSpark",history.power,"#c6ced8")}
 function showMeasured(watts,status){big("totalPower",f(watts,0));$("powerParts").hidden=true;txt("powerMeterStatus",status)}
 function showEstimate(note){
  const {cpu,gpu}=parts,total=cpu===null||gpu===null?null:cpu+gpu+restWatts,watts=v=>v===null?"—":f(v,0)+" W";
@@ -1010,7 +1027,7 @@ $("popBtn").addEventListener("click",()=>{
 });
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvent=e;$("installBtn").hidden=false});
 $("installBtn").addEventListener("click",()=>{if(!installEvent)return;installEvent.prompt();installEvent=null;$("installBtn").hidden=true});
-const tickClock=()=>txt("clock",new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));tickClock();setInterval(tickClock,1000);
+const tickClock=()=>{txt("clock",new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}));showEnergy()};tickClock();setInterval(tickClock,1000);
 showUnit();showAlert();if(alertOn)unlockSound().catch(()=>{});
 showProfile(seen);if(location.origin!=="null")txt("corsOrigin",location.origin);
 draft(connMode);$("restWatts").value=restWatts;$("lanHost").value=lanHost;$("apiPort").value=apiPort;$("pollMs").value=String(pollMs);
