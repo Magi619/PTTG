@@ -1,746 +1,316 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="icon" type="image/svg+xml" href="https://magi619.github.io/PTTG/assets/maksoft-favicon.svg?v=1">
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f7fb">
-<meta name="description" content="A clean, searchable grid for your favourite websites.">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="description" content="Everyday websites, grouped and searchable. Type a name and press Enter to open it.">
 <title>Bookmarks | Maksoft</title>
+<link rel="icon" type="image/svg+xml" href="../../assets/maksoft-favicon.svg?v=1">
 <script src="../../assets/maksoft-theme.js?v=2"></script>
-<style>
-:root{color-scheme:light;--bg:#f5f7fb;--surface:#fff;--surface-2:#f8faff;--text:#182235;--muted:#778196;--line:#e6eaf1;--accent:#4263eb;--accent-soft:#edf1ff;--shadow:0 12px 34px rgba(32,52,89,.065);--shadow-hover:0 18px 42px rgba(32,52,89,.12);--radius:21px}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#11151d;--surface:#191f2b;--surface-2:#202838;--text:#edf2fa;--muted:#9aa7ba;--line:#303b4d;--accent:#91a8ff;--accent-soft:#283653;--shadow:0 12px 34px rgba(0,0,0,.16);--shadow-hover:0 18px 42px rgba(0,0,0,.28)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:radial-gradient(780px 420px at 92% -10%,rgba(106,145,255,.12),transparent 65%),radial-gradient(650px 400px at -9% 18%,rgba(181,160,255,.10),transparent 65%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}
-button,input{font:inherit}
-button{cursor:pointer}
-a{color:inherit}
-.shell{width:min(1180px,calc(100% - 44px));margin:0 auto}
-.topbar{height:72px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(16px);position:sticky;top:0;z-index:5}
-.topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
-.brand-mark{width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#c8f09f,#8bd65d);color:#20351b;font-size:18px;font-weight:950;box-shadow:0 5px 15px rgba(137,203,91,.22)}
-.brand-name{font-weight:850;font-size:13px;letter-spacing:-.02em}
-.brand-name small{display:block;color:var(--muted);font-size:9px;letter-spacing:.15em;font-weight:750}
-.top-actions{display:flex;align-items:center;gap:9px}
-.home-link,.theme-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:11px;font-weight:750;transition:.18s}
-.home-link:hover,.theme-button:hover{color:var(--accent);border-color:var(--accent)}
-.theme-button{width:39px;padding:0;font-size:16px}
-main{padding:57px 0 75px}
-.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.17em;text-transform:uppercase}
-.eyebrow:before{content:"";width:18px;height:2px;border-radius:2px;background:var(--accent)}
-h1{margin:13px 0 10px;font-size:clamp(38px,5.2vw,59px);line-height:1.01;letter-spacing:-.065em;font-weight:820}
-h1 span{color:var(--accent)}
-.intro{max-width:650px;margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.hero-side{display:flex;align-items:center;gap:10px;padding-bottom:3px}
-.saved-count{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);font-size:11px;font-weight:700}
-.count-dot{width:7px;height:7px;border-radius:50%;background:#38b982;box-shadow:0 0 0 4px rgba(56,185,130,.12)}
-.primary-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid var(--accent);border-radius:13px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;box-shadow:0 6px 15px rgba(66,99,235,.18);transition:.18s}
-.primary-button:hover{transform:translateY(-1px);filter:brightness(1.04)}
-.primary-button:disabled{opacity:.55;cursor:wait;transform:none}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:37px 0 22px}
-.search-wrap{position:relative;flex:1 1 310px;max-width:410px}
-.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;pointer-events:none}
-.search{width:100%;height:45px;padding:0 15px 0 42px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);outline:none;box-shadow:0 3px 10px rgba(25,45,78,.025);transition:.18s}
-.search::placeholder{color:#a0a9b8}
-.search:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
-.filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.filter{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:10px;font-weight:750;transition:.18s}
-.filter:hover{border-color:var(--accent);color:var(--accent)}
-.filter.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px}
-.section-title{font-size:13px;font-weight:850;letter-spacing:-.01em}
-.section-sub{color:var(--muted);font-size:10px}
-.bookmark-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.bookmark-card{--brand:#4263eb;--brand-soft:#edf1ff;position:relative;display:flex;min-height:202px;flex-direction:column;overflow:hidden;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);text-decoration:none;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
-.bookmark-card:before{content:"";position:absolute;right:-54px;top:-64px;width:116px;height:116px;border-radius:50%;background:var(--brand-soft);opacity:.13;transition:transform .25s,opacity .25s}
-.bookmark-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--brand) 42%,var(--line));box-shadow:var(--shadow-hover)}
-.bookmark-card:hover:before{transform:scale(1.12);opacity:.22}
-.bookmark-card:focus{outline:none}
-.bookmark-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.card-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:9px}
-.logo-tile{position:relative;width:51px;height:51px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--brand) 12%,var(--line));border-radius:16px;background:var(--brand-soft);color:var(--brand);font-size:18px;font-weight:900}
-.logo-tile img{position:relative;z-index:1;width:27px;height:27px;object-fit:contain}.logo-fallback{display:none}.logo-tile.fallback .logo-fallback{display:grid}
-.logo-fallback{position:absolute;inset:0;display:none;place-items:center;font-size:18px;font-weight:900}.logo-tile.fallback .logo-fallback{display:grid}
-.category{padding:5px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
-.card-copy{position:relative;z-index:1;margin-top:18px}
-.card-copy h2{margin:0;font-size:18px;line-height:1.2;letter-spacing:-.035em;font-weight:820}
-.card-copy p{margin:6px 0 0;color:var(--muted);font-size:10px;line-height:1.55}
-.card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:15px}
-.domain{overflow:hidden;color:var(--muted);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
-.open-label{display:inline-flex;align-items:center;gap:5px;color:var(--brand);font-size:10px;font-weight:850;white-space:nowrap}
-.health{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:9px}
-.health-dot{width:6px;height:6px;border-radius:50%;background:#a5adbb}
-.health.online{color:#239969}.health.online .health-dot{background:#31b980;box-shadow:0 0 0 3px rgba(49,185,128,.13)}
-.health.issue{color:#c47727}.health.issue .health-dot{background:#e5a242}
-.empty{display:none;padding:45px 15px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center;background:var(--surface)}
-.empty strong{display:block;margin-bottom:4px;color:var(--text);font-size:14px}
-.check-progress{display:none;margin-top:15px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);font-size:10px}
-.check-progress.show{display:block}
-.progress-line{height:5px;margin-top:8px;overflow:hidden;border-radius:99px;background:var(--surface-2)}
-.progress-fill{width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#7394ff,#46c3a0);transition:width .2s}
-.privacy-note{margin-top:24px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--surface) 78%,transparent);color:var(--muted);font-size:10px;line-height:1.7}
-.privacy-note strong{color:var(--text)}
-.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:42px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:9px}
-.toast{position:fixed;bottom:22px;left:50%;z-index:10;transform:translate(-50%,14px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-hover);font-size:11px;font-weight:750;transition:.2s}
-.toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:1050px){.bookmark-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:760px){.shell{width:min(calc(100% - 30px),680px)}main{padding-top:38px}.bookmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-side{width:100%;justify-content:space-between}.toolbar{margin-top:28px}.search-wrap{max-width:none;flex-basis:100%}}
-@media(max-width:480px){.shell{width:calc(100% - 24px)}.topbar{height:62px}.home-link{font-size:0;width:38px;padding:0}.home-link span{font-size:16px}.brand-name{font-size:12px}h1{font-size:39px}.intro{font-size:12px}.bookmark-grid{grid-template-columns:1fr 1fr;gap:9px}.bookmark-card{min-height:178px;padding:13px;border-radius:17px}.logo-tile{width:43px;height:43px;border-radius:13px}.logo-tile img{width:23px;height:23px}.card-copy{margin-top:14px}.card-copy h2{font-size:15px}.card-copy p{font-size:9px}.card-bottom{gap:5px}.domain{font-size:8px}.open-label{font-size:9px}.category{font-size:7px;padding:4px 6px}.filter{padding:0 10px}.filters{gap:5px}}
-
-/* Responsive layout: wide landscape cards on desktop, portrait cards on mobile */
-@media(min-width:1100px){
- .shell{width:min(1900px,calc(100% - 48px));max-width:none}
- main{padding:42px 0 58px}
- .bookmark-grid{grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
- .bookmark-card{
-  display:grid;
-  grid-template-columns:58px minmax(0,1fr) auto;
-  grid-template-rows:minmax(0,1fr) auto;
-  align-items:center;
-  min-height:142px;
-  padding:16px;
-  column-gap:13px;
- }
- .card-top{
-  grid-column:1;
-  grid-row:1 / 3;
-  height:100%;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
- }
- .logo-tile{width:49px;height:49px}
- .category{max-width:100%;padding:4px 6px;font-size:7px;line-height:1.35;text-align:center;white-space:normal}
- .card-copy{grid-column:2 / 4;grid-row:1;align-self:end;min-width:0;margin:0}
- .card-copy h2{font-size:17px}
- .card-copy p{margin-top:5px}
- .card-bottom{grid-column:2;grid-row:2;align-self:center;min-width:0;gap:7px;margin:0;padding-top:9px}
- .domain{font-size:9px}
- .open-label{font-size:9px}
- .health{grid-column:3;grid-row:2;align-self:center;justify-self:end;margin-top:0!important;padding-top:9px;font-size:8px;white-space:nowrap}
-}
-@media(min-width:761px) and (max-width:1099px){
- .shell{width:calc(100% - 36px)}
- .bookmark-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
- .bookmark-card{min-height:205px}
-}
-@media(max-width:760px){
- .bookmark-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
- .bookmark-card{min-height:210px;padding:14px;border-radius:17px}
- .card-copy h2{font-size:16px}
- .card-copy p{font-size:9px}
-}
-@media(max-width:480px){
- .bookmark-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .bookmark-card{min-height:216px;padding:13px;border-radius:16px}
- .card-top{align-items:center}
- .logo-tile{width:44px;height:44px;border-radius:13px}
- .logo-tile img{width:23px;height:23px}
- .card-copy{margin-top:15px}
- .card-copy h2{font-size:15px}
- .card-copy p{font-size:9px;line-height:1.5}
- .card-bottom{align-items:flex-start;flex-direction:column;gap:5px;padding-top:12px}
- .domain{max-width:100%;font-size:8px}
- .open-label{font-size:9px}
- .health{font-size:8px}
- .category{font-size:7px}
- .filter{padding:0 10px}
- .filters{gap:5px}
-}
-
-
-/* Remove the legacy page header: the shared Maksoft navigation replaces it. */
-body[data-maksoft-tool="bookmark-checker"] > .topbar{
-  display:none !important;
-}
-
-
-/* Bookmark Checker v3.0 — refined dashboard layout */
-:root{
- --accent:#6d8cff;
- --accent-soft:rgba(109,140,255,.13);
- --radius:20px;
-}
-:root[data-theme="dark"]{
- --bg:#0b1018;
- --surface:#141c28;
- --surface-2:#1b2635;
- --line:#293648;
- --text:#eef3fb;
- --muted:#9aa9bd;
- --shadow:0 12px 30px rgba(0,0,0,.18);
- --shadow-hover:0 20px 42px rgba(0,0,0,.3);
-}
-:root[data-theme="light"]{
- --bg:#f4f7fc;
- --surface:#fff;
- --surface-2:#f6f8fc;
- --line:#e3e9f2;
- --text:#172338;
- --muted:#718096;
-}
-body{
- background:
-  radial-gradient(760px 420px at 92% -12%,rgba(109,140,255,.13),transparent 68%),
-  radial-gradient(620px 360px at -12% 18%,rgba(78,190,164,.08),transparent 68%),
-  var(--bg);
-}
-main.shell{width:min(1540px,calc(100% - 64px));padding-top:52px}
-.hero{align-items:center;gap:32px;padding:4px 0 8px}
-.hero > div:first-child{max-width:760px}
-.eyebrow{font-size:10px;letter-spacing:.2em}
-h1{font-size:clamp(42px,4.5vw,64px);line-height:1.02;letter-spacing:-.07em;margin:16px 0 13px}
-h1 span{background:linear-gradient(100deg,#7196ff,#a98bff 58%,#55c9b0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro{max-width:590px;font-size:13px;line-height:1.85}
-.hero-side{gap:10px;align-items:center}
-.saved-count{min-height:43px;padding:0 15px;border-radius:14px}
-.primary-button{min-height:43px;border-radius:14px;padding:0 17px}
-.toolbar{
- position:relative;
- margin:35px 0 24px;
- padding:13px;
- border:1px solid var(--line);
- border-radius:18px;
- background:color-mix(in srgb,var(--surface) 88%,transparent);
- box-shadow:var(--shadow);
-}
-.search-wrap{max-width:390px}
-.search{height:43px;border-radius:12px;background:var(--surface-2);box-shadow:none}
-.filters{gap:6px}
-.filter{min-height:34px;padding:0 13px}
-.filter.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
-.section-head{margin:28px 2px 15px}
-.section-title{font-size:14px}
-.section-sub{font-size:10px}
-.bookmark-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.bookmark-card{
- display:flex;
- min-height:224px;
- padding:19px;
- border-radius:19px;
- background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,var(--brand-soft)),var(--surface) 62%);
- box-shadow:var(--shadow);
-}
-.bookmark-card:before{right:-40px;top:-52px;width:132px;height:132px;opacity:.12}
-.bookmark-card:after{
- content:"";
- position:absolute;
- left:0;top:0;bottom:0;width:3px;
- background:var(--brand);
- opacity:.72;
- transform:scaleY(.25);
- transform-origin:center;
- transition:transform .2s;
-}
-.bookmark-card:hover:after{transform:scaleY(.72)}
-.card-top{align-items:center}
-.logo-tile{
- width:54px;height:54px;border-radius:17px;
- box-shadow:0 5px 14px color-mix(in srgb,var(--brand) 12%,transparent);
-}
-.logo-tile img{width:30px;height:30px}
-.category{padding:6px 9px;font-size:8px;letter-spacing:.1em}
-.card-copy{margin-top:19px}
-.card-copy h2{font-size:19px;letter-spacing:-.04em}
-.card-copy p{font-size:11px;line-height:1.65;max-width:34ch}
-.card-bottom{padding-top:17px}
-.domain{font-size:10px}
-.open-label{font-size:10px}
-.health{font-size:9px}
-.empty{padding:54px 18px}
-.check-progress{margin-top:16px;border-radius:15px}
-.privacy-note{margin-top:26px;border-radius:15px;padding:14px 16px}
-.footer{margin-top:38px;padding-top:18px}
-@media(min-width:1500px){
- main.shell{width:min(1540px,calc(100% - 96px))}
-}
-@media(min-width:761px) and (max-width:1120px){
- main.shell{width:calc(100% - 40px)}
- .bookmark-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .bookmark-card{min-height:218px}
- .toolbar{align-items:flex-start}
- .filters{justify-content:flex-end}
-}
-@media(max-width:760px){
- main.shell{width:calc(100% - 30px);padding-top:36px}
- .hero{align-items:flex-start;gap:22px}
- h1{font-size:clamp(39px,9vw,52px)}
- .hero-side{justify-content:flex-start;flex-wrap:wrap}
- .toolbar{padding:11px;margin-top:27px}
- .search-wrap{max-width:none;flex-basis:100%}
- .filters{justify-content:flex-start}
- .bookmark-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .bookmark-card{min-height:210px;padding:15px}
- .card-copy h2{font-size:16px}
- .card-copy p{font-size:10px}
- .card-bottom{align-items:flex-start;flex-direction:column;gap:6px}
-}
-@media(max-width:430px){
- main.shell{width:calc(100% - 24px)}
- .bookmark-grid{gap:9px}
- .bookmark-card{min-height:205px;padding:13px;border-radius:16px}
- .logo-tile{width:45px;height:45px}
- .logo-tile img{width:25px;height:25px}
- .card-copy{margin-top:15px}
- .card-copy h2{font-size:15px}
- .category{font-size:7px;padding:5px 7px}
- .filter{min-height:32px;padding:0 10px}
- .section-sub{display:none}
-}
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap">
 <link rel="stylesheet" href="../../assets/maksoft-theme.css?v=2">
+<style>
+/* Colour tokens (--bg, --surface, --line, --text, --primary) come from maksoft-theme.css. */
+:root{--bm-muted:#5b6779;--bm-display:Manrope,"DM Sans",system-ui,sans-serif}
+:root[data-theme="dark"]{--bm-muted:#9aa8b9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+#mk-season-canvas,.mk-seasonal-toggle{display:none!important}
+[hidden]{display:none!important}
+.bm{width:min(1180px,calc(100% - 40px));min-height:calc(100vh - 190px);margin:0 auto;padding:40px 0 32px}
+.bm-title{margin:0 0 18px;font:800 30px/1.15 var(--bm-display);letter-spacing:-.03em}
+.bm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-<style id="bookmark-checker-v31">
-/* Maksoft Bookmark Checker — v3.1 visual system */
-:root{
-  --bm-accent:#6f8fff;
-  --bm-accent-2:#49c3ad;
-}
-html[data-theme="dark"]{
-  --bg:#0d131d;
-  --surface:#151e2b;
-  --surface-2:#1c2938;
-  --text:#edf3fb;
-  --muted:#9aa9bc;
-  --line:#2b3a4d;
-  --accent:#86a0ff;
-  --accent-soft:rgba(134,160,255,.13);
-  --shadow:0 10px 28px rgba(0,0,0,.20);
-  --shadow-hover:0 18px 36px rgba(0,0,0,.30);
-}
-html[data-theme="light"]{
-  --bg:#f4f7fb;
-  --surface:#ffffff;
-  --surface-2:#f6f8fc;
-  --text:#182538;
-  --muted:#718096;
-  --line:#e3e9f1;
-  --accent:#4169e1;
-  --accent-soft:rgba(65,105,225,.09);
-  --shadow:0 8px 24px rgba(30,50,80,.06);
-  --shadow-hover:0 14px 30px rgba(30,50,80,.11);
-}
-body[data-maksoft-tool="bookmark-checker"]{
-  background:
-    radial-gradient(700px 400px at 92% -10%,rgba(108,137,255,.09),transparent 68%),
-    var(--bg)!important;
-}
-body[data-maksoft-tool="bookmark-checker"] main.shell{
-  width:min(1280px,calc(100% - 48px));
-  max-width:1280px;
-  padding-top:34px;
-  padding-bottom:56px;
-}
-body[data-maksoft-tool="bookmark-checker"] .hero{
-  align-items:center;
-  gap:28px;
-  padding:4px 0 2px;
-}
-body[data-maksoft-tool="bookmark-checker"] .hero > div:first-child{max-width:700px}
-body[data-maksoft-tool="bookmark-checker"] .eyebrow{
-  font-size:10px;
-  letter-spacing:.19em;
-}
-body[data-maksoft-tool="bookmark-checker"] h1{
-  margin:13px 0 10px;
-  font-size:clamp(39px,4.2vw,55px);
-  line-height:1.04;
-  letter-spacing:-.065em;
-}
-body[data-maksoft-tool="bookmark-checker"] h1 span{
-  background:linear-gradient(100deg,#82a0ff 0%,#8c8df0 52%,#54c9b0 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-body[data-maksoft-tool="bookmark-checker"] .intro{
-  max-width:590px;
-  font-size:13px;
-  line-height:1.75;
-}
-body[data-maksoft-tool="bookmark-checker"] .hero-side{
-  gap:9px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-body[data-maksoft-tool="bookmark-checker"] .saved-count{
-  min-height:40px;
-  padding:0 13px;
-  border-radius:12px;
-}
-body[data-maksoft-tool="bookmark-checker"] .primary-button{
-  min-height:40px;
-  border-radius:12px;
-  padding:0 14px;
-}
-body[data-maksoft-tool="bookmark-checker"] .auto-theme-button{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:40px;
-  padding:0 12px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--surface);
-  color:var(--muted);
-  font-size:10px;
-  font-weight:800;
-  transition:border-color .18s ease,color .18s ease,transform .18s ease;
-}
-body[data-maksoft-tool="bookmark-checker"] .auto-theme-button:hover{
-  border-color:var(--accent);
-  color:var(--accent);
-  transform:translateY(-1px);
-}
-body[data-maksoft-tool="bookmark-checker"] .toolbar{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  margin:28px 0 21px;
-  padding:11px;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:var(--surface);
-  box-shadow:var(--shadow);
-}
-body[data-maksoft-tool="bookmark-checker"] .search-wrap{
-  flex:0 1 340px;
-  max-width:340px;
-}
-body[data-maksoft-tool="bookmark-checker"] .search{
-  height:42px;
-  border-radius:11px;
-  background:var(--surface-2);
-  box-shadow:none;
-}
-body[data-maksoft-tool="bookmark-checker"] .filters{
-  flex:1 1 auto;
-  justify-content:flex-end;
-  gap:6px;
-}
-body[data-maksoft-tool="bookmark-checker"] .filter{
-  min-height:32px;
-  padding:0 11px;
-  border-radius:10px;
-  font-size:10px;
-}
-body[data-maksoft-tool="bookmark-checker"] .filter.active{
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);
-}
-body[data-maksoft-tool="bookmark-checker"] .section-head{
-  margin:24px 2px 13px;
-}
-body[data-maksoft-tool="bookmark-checker"] .section-title{font-size:13px}
-body[data-maksoft-tool="bookmark-checker"] .section-sub{font-size:10px}
-body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
-}
-body[data-maksoft-tool="bookmark-checker"] .bookmark-card{
-  display:grid!important;
-  grid-template-columns:50px minmax(0,1fr) max-content;
-  grid-template-rows:auto minmax(35px,1fr) auto;
-  align-items:center;
-  column-gap:12px;
-  row-gap:6px;
-  min-height:156px!important;
-  padding:15px;
-  border:1px solid var(--line);
-  border-radius:16px;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 92%,var(--brand-soft)),var(--surface) 72%)!important;
-  color:var(--text);
-  text-align:left!important;
-  box-shadow:var(--shadow);
-  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
-}
-body[data-maksoft-tool="bookmark-checker"] .bookmark-card:before{display:none!important}
-body[data-maksoft-tool="bookmark-checker"] .bookmark-card:after{
-  content:"";
-  position:absolute;
-  left:0;top:16px;bottom:16px;
-  width:2px;
-  border-radius:0 3px 3px 0;
-  background:var(--brand);
-  opacity:.78;
-  transform:none;
-}
-body[data-maksoft-tool="bookmark-checker"] .bookmark-card:hover{
-  transform:translateY(-2px);
-  border-color:color-mix(in srgb,var(--brand) 45%,var(--line));
-  box-shadow:var(--shadow-hover);
-}
-body[data-maksoft-tool="bookmark-checker"] .card-top{display:contents!important}
-body[data-maksoft-tool="bookmark-checker"] .logo-tile{
-  grid-column:1;
-  grid-row:1/4;
-  justify-self:center;
-  align-self:center;
-  width:46px;
-  height:46px;
-  border-radius:14px;
-  box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 13%,transparent);
-}
-body[data-maksoft-tool="bookmark-checker"] .logo-tile img{
-  width:27px;
-  height:27px;
-  object-fit:contain;
-}
-body[data-maksoft-tool="bookmark-checker"] .logo-fallback{
-  color:var(--brand);
-  font-size:17px;
-  font-weight:900;
-}
-body[data-maksoft-tool="bookmark-checker"] .logo-tile.fallback .logo-fallback{display:grid}
-body[data-maksoft-tool="bookmark-checker"] .category{
-  grid-column:2/4;
-  grid-row:1;
-  justify-self:start;
-  align-self:end;
-  padding:4px 7px;
-  border-radius:6px;
-  font-size:8px;
-  letter-spacing:.09em;
-}
-body[data-maksoft-tool="bookmark-checker"] .card-copy{
-  grid-column:2/4;
-  grid-row:2;
-  align-self:center;
-  min-width:0;
-  margin:0;
-  text-align:left!important;
-}
-body[data-maksoft-tool="bookmark-checker"] .card-copy h2{
-  overflow:hidden;
-  margin:0;
-  font-size:16px;
-  line-height:1.25;
-  letter-spacing:-.035em;
-  text-align:left!important;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-body[data-maksoft-tool="bookmark-checker"] .card-copy p{
-  display:-webkit-box;
-  overflow:hidden;
-  margin:4px 0 0;
-  color:var(--muted);
-  font-size:10px;
-  line-height:1.5;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
-  text-align:left!important;
-}
-body[data-maksoft-tool="bookmark-checker"] .card-bottom{
-  grid-column:2;
-  grid-row:3;
-  align-self:center;
-  justify-self:start;
-  display:flex;
-  align-items:center;
-  min-width:0;
-  gap:8px;
-  margin:0;
-  padding:0;
-}
-body[data-maksoft-tool="bookmark-checker"] .domain{
-  overflow:hidden;
-  max-width:135px;
-  font-size:9px;
-  text-overflow:ellipsis;
-}
-body[data-maksoft-tool="bookmark-checker"] .open-label{font-size:9px}
-body[data-maksoft-tool="bookmark-checker"] .health{
-  grid-column:3;
-  grid-row:3;
-  align-self:center;
-  justify-self:end;
-  overflow:hidden;
-  max-width:118px;
-  margin:0!important;
-  padding:0!important;
-  font-size:8px;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-body[data-maksoft-tool="bookmark-checker"] .health-dot{flex:0 0 6px}
-body[data-maksoft-tool="bookmark-checker"] .check-progress{
-  margin-top:14px;
-  border-radius:13px;
-}
-body[data-maksoft-tool="bookmark-checker"] .privacy-note{
-  margin-top:22px;
-  padding:12px 15px;
-  border-radius:13px;
-  font-size:10px;
-}
-body[data-maksoft-tool="bookmark-checker"] .footer{margin-top:32px}
-body[data-maksoft-tool="bookmark-checker"] #mk-season-canvas,
-body[data-maksoft-tool="bookmark-checker"] .mk-seasonal-toggle{
-  display:none!important;
-}
-@media(max-width:1180px){
-  body[data-maksoft-tool="bookmark-checker"] main.shell{width:calc(100% - 40px)}
-  body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  body[data-maksoft-tool="bookmark-checker"] .toolbar{align-items:flex-start}
-  body[data-maksoft-tool="bookmark-checker"] .filters{justify-content:flex-start}
-}
-@media(max-width:800px){
-  body[data-maksoft-tool="bookmark-checker"] main.shell{width:calc(100% - 30px);padding-top:30px}
-  body[data-maksoft-tool="bookmark-checker"] .hero{align-items:flex-start;gap:18px}
-  body[data-maksoft-tool="bookmark-checker"] .hero-side{justify-content:flex-start}
-  body[data-maksoft-tool="bookmark-checker"] .toolbar{flex-wrap:wrap;margin-top:23px}
-  body[data-maksoft-tool="bookmark-checker"] .search-wrap{flex:1 1 100%;max-width:none}
-  body[data-maksoft-tool="bookmark-checker"] .filters{gap:6px}
-  body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:540px){
-  body[data-maksoft-tool="bookmark-checker"] main.shell{width:calc(100% - 24px);padding-top:24px}
-  body[data-maksoft-tool="bookmark-checker"] h1{font-size:39px}
-  body[data-maksoft-tool="bookmark-checker"] .intro{font-size:12px}
-  body[data-maksoft-tool="bookmark-checker"] .hero-side{gap:7px}
-  body[data-maksoft-tool="bookmark-checker"] .bookmark-grid{grid-template-columns:1fr;gap:9px}
-  body[data-maksoft-tool="bookmark-checker"] .bookmark-card{min-height:142px!important;padding:13px}
-  body[data-maksoft-tool="bookmark-checker"] .logo-tile{width:42px;height:42px}
-  body[data-maksoft-tool="bookmark-checker"] .section-sub{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  body[data-maksoft-tool="bookmark-checker"] .bookmark-card,
-  body[data-maksoft-tool="bookmark-checker"] .auto-theme-button{transition:none}
+/* Search */
+.bm-search{position:relative;max-width:640px}
+.bm-search svg{position:absolute;left:18px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--bm-muted);pointer-events:none}
+.bm-search input{width:100%;height:56px;padding:0 52px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);font:500 16px "DM Sans",system-ui,sans-serif;outline:none}
+.bm-search input:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 45%,transparent)}
+.bm-search input:not(:placeholder-shown){padding-right:14px}
+.bm-slash{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.bm-search input:focus~.bm-slash,.bm-search input:not(:placeholder-shown)~.bm-slash{display:none}
+kbd{display:inline-block;min-width:24px;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface);color:var(--bm-muted);font:500 12px/18px "DM Sans",system-ui,sans-serif;text-align:center}
+
+/* Group switcher */
+.bm-groups{display:flex;gap:6px;margin:11px -3px 27px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.bm-groups::-webkit-scrollbar{display:none}
+.bm-group-button{flex:0 0 auto;min-height:36px;padding:0 14px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--bm-muted);font:600 14px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.bm-group-button:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.bm-group-button[aria-pressed="true"]{border-color:var(--line);background:var(--surface);color:var(--text)}
+.bm-group-button:focus-visible,.bm-link:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+
+/* Board: one column per group */
+.bm-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px 20px;align-items:start;margin:0 -8px}
+.bm-section h2{margin:0 8px 8px;padding:0 0 9px;border-bottom:1px solid var(--line);font:700 14px/1.3 var(--bm-display)}
+.bm-list{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:0;padding:0;list-style:none}
+.bm-link{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px;border-radius:12px;color:var(--text);text-decoration:none}
+.bm-link:hover,.bm-link.is-active{background:color-mix(in srgb,var(--brand) 11%,transparent)}
+:root[data-theme="dark"] .bm-link:hover,:root[data-theme="dark"] .bm-link.is-active{background:color-mix(in srgb,var(--brand) 24%,var(--surface))}
+.bm:focus-within .bm-link.is-active{box-shadow:inset 0 0 0 2px var(--primary)}
+.bm-icon{position:relative;display:grid;flex:0 0 42px;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#202a39;font:800 18px var(--bm-display)}
+:root[data-theme="dark"] .bm-icon{background:#e8edf5}
+.bm-icon img{position:absolute;inset:0;width:26px;height:26px;margin:auto;object-fit:contain}
+.bm-icon.has-image span{visibility:hidden}
+.bm-icon svg{width:20px;height:20px;color:#2468b4}
+.bm-text{flex:1 1 auto;min-width:0}
+.bm-name,.bm-domain{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bm-name{font:700 14.5px/1.35 var(--bm-display)}
+.bm-domain{color:var(--bm-muted);font-size:12.5px;line-height:1.4}
+.bm-enter{display:none;flex:0 0 auto}
+.bm:focus-within .bm-link.is-active .bm-enter{display:inline-block}
+
+/* One group selected: spread it across the width */
+.bm-board.is-single{grid-template-columns:minmax(0,1fr)}
+.bm-board.is-single .bm-list{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 20px}
+
+/* Search results: one list directly under the search box */
+.bm-results{max-width:640px}
+
+@media(max-width:1060px){.bm-board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.bm-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(pointer:coarse){.bm-search input{padding-right:14px}.bm-slash,.bm:focus-within .bm-link.is-active .bm-enter{display:none}}
+
+/* Phones: home-screen style icon tiles */
+@media(max-width:600px){
+ .bm{width:calc(100% - 28px);padding-top:24px}
+ .bm-title{margin-bottom:14px;font-size:26px}
+ .bm-groups{margin-bottom:19px}
+ .bm-board,.bm-board.is-single{grid-template-columns:minmax(0,1fr);gap:22px;margin:0}
+ .bm-board .bm-list,.bm-board.is-single .bm-list{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .bm-section h2{margin:0 0 8px}
+ .bm-board .bm-link{flex-direction:column;justify-content:flex-start;gap:6px;min-height:96px;padding:8px 2px;text-align:center}
+ .bm-board .bm-icon{flex-basis:auto;width:54px;height:54px;border-radius:16px}
+ .bm-board .bm-icon img{width:30px;height:30px}
+ .bm-board .bm-text{flex:0 0 auto;width:100%}
+ .bm-board .bm-name{display:-webkit-box;white-space:normal;font-size:12px;line-height:1.3;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+ .bm-board .bm-domain{display:none}
 }
 </style>
 </head>
 <body>
-<header class="topbar"><div class="shell topbar-inner">
-<a class="brand" href="../../index.html" aria-label="Maksoft tools home"><span class="brand-mark">M+</span><span class="brand-name">MAKSOFT<small>PTTG TOOL COLLECTION</small></span></a>
-<div class="top-actions"><a class="home-link" href="../../index.html"><span>←</span> All tools</a><button class="theme-button" id="themeToggle" aria-label="Use automatic theme" title="Follow Windows/browser theme" style="width:auto;padding:0 12px;font-size:10px;font-weight:800">AUTO</button></div>
-</div></header>
-<main class="shell">
-<section class="hero">
-<div><div class="eyebrow">Your personal web space</div><h1>Your bookmarks.<br><span>One click away.</span></h1><p class="intro">A calmer home for the websites you use every day. Search, filter and open your favourite places from one simple grid.</p></div>
-<div class="hero-side"><div class="saved-count"><span class="count-dot"></span><strong id="savedCount">17</strong> saved shortcuts</div><button class="auto-theme-button" id="autoTheme" type="button" title="Follow Windows or browser appearance">◐ Auto theme</button><button class="primary-button" id="checkAll">↻ Check all links</button></div>
-</section>
-<div class="check-progress" id="checkProgress"><div style="display:flex;justify-content:space-between;gap:10px"><span id="progressText">Checking links…</span><strong id="progressPercent">0%</strong></div><div class="progress-line"><div class="progress-fill" id="progressFill"></div></div></div>
-<div class="toolbar">
-<div class="search-wrap"><span class="search-icon">⌕</span><input class="search" id="search" type="search" placeholder="Find a website...  ·  Ctrl + K" autocomplete="off" aria-label="Search bookmarks"></div>
-<div class="filters" id="filters">
-<button class="filter active" data-category="All">All links</button>
-<button class="filter" data-category="Productivity">Productivity</button>
-<button class="filter" data-category="Gaming">Gaming</button>
-<button class="filter" data-category="Video">Video</button>
-<button class="filter" data-category="Social">Social</button>
-<button class="filter" data-category="Shopping">Shopping</button>
-<button class="filter" data-category="Entertainment">Entertainment</button>
-<button class="filter" data-category="Services">Services</button>
-</div>
-</div>
-<div class="section-head"><div class="section-title">All bookmarks <span style="color:var(--muted);font-weight:600" id="visibleCount">· 17</span></div><div class="section-sub">Curated shortcuts · Opens in a new tab</div></div>
-<section class="bookmark-grid" id="bookmarkGrid" aria-label="Bookmark grid"></section>
-<div class="empty" id="empty"><strong>No bookmarks found</strong>Try another search or category.</div>
-<div class="privacy-note"><strong>Link check privacy:</strong> When you run a health check, each public URL is sent to a third-party checking relay so the browser can read its response. No browser cookies or login details are sent. A blocked or timed-out request is shown as unknown, not automatically labelled broken.</div>
-<footer class="footer"><span>MAKSOFT · BOOKMARK DASHBOARD · v3.1.0</span><span>Send new links in chat and they can be added to this grid.</span></footer>
+<main class="bm" id="app">
+ <h1 class="bm-title">Bookmarks</h1>
+ <div class="bm-search" role="search">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+  <input id="search" type="search" placeholder="Search bookmarks or the web" autocomplete="off" spellcheck="false" aria-label="Search bookmarks or the web" aria-keyshortcuts="/ Control+K">
+  <kbd class="bm-slash" aria-hidden="true">/</kbd>
+ </div>
+ <div class="bm-groups" id="groups" role="group" aria-label="Show group"></div>
+ <div class="bm-board" id="board"></div>
+ <ul class="bm-list bm-results" id="results" aria-label="Search results" hidden></ul>
+ <p class="bm-sr" id="announce" role="status" aria-live="polite"></p>
+ <noscript><p>Turn on JavaScript to see your bookmarks.</p></noscript>
 </main>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
 'use strict';
+
+/* To add a bookmark: copy a line, then set its group, name, address, search words and colour. */
+var GROUPS = ['Search and AI','Watch and play','Social','Shopping','Daily needs'];
 var BOOKMARKS = [
- {id:'google',name:'Google',url:'https://www.google.com/',domain:'google.com',category:'Productivity',description:'Search the web and find what you need.',icon:'https://www.google.com/s2/favicons?domain=google.com&sz=128',color:'#4285F4',soft:'#edf3ff'},
- {id:'steam',name:'Steam',url:'https://store.steampowered.com/',domain:'store.steampowered.com',category:'Gaming',description:'Your games, library, community and store.',icon:'https://www.google.com/s2/favicons?domain=store.steampowered.com&sz=128',color:'#27364a',soft:'#edf1f6'},
- {id:'youtube',name:'YouTube',url:'https://www.youtube.com/',domain:'youtube.com',category:'Video',description:'Watch videos, streams and creator content.',icon:'https://www.google.com/s2/favicons?domain=youtube.com&sz=128',color:'#e62135',soft:'#fff0f1'},
- {id:'instagram',name:'Instagram',url:'https://www.instagram.com/',domain:'instagram.com',category:'Social',description:'Photos, reels, stories and messages.',icon:'https://www.google.com/s2/favicons?domain=instagram.com&sz=128',color:'#d94d83',soft:'#fff0f5'},
- {id:'twitch',name:'Twitch',url:'https://www.twitch.tv/',domain:'twitch.tv',category:'Video',description:'Live gaming streams and communities.',icon:'https://www.google.com/s2/favicons?domain=twitch.tv&sz=128',color:'#8752df',soft:'#f3efff'},
- {id:'chatgpt',name:'ChatGPT',url:'https://chatgpt.com/',domain:'chatgpt.com',category:'Productivity',description:'Your AI assistant for ideas and work.',icon:'https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128',color:'#159b7c',soft:'#eaf8f4'},
- {id:'amazon',name:'Amazon India',url:'https://www.amazon.in/',domain:'amazon.in',category:'Shopping',description:'Shop products, electronics and essentials.',icon:'https://www.google.com/s2/favicons?domain=www.amazon.in&sz=128',color:'#d88924',soft:'#fff6e9'},
- {id:'flipkart',name:'Flipkart',url:'https://www.flipkart.com/',domain:'flipkart.com',category:'Shopping',description:'Explore deals, gadgets and everyday shopping.',icon:'https://www.google.com/s2/favicons?domain=www.flipkart.com&sz=128',color:'#2874df',soft:'#edf4ff'},
- {id:'claude',name:'Claude',url:'https://claude.ai/new',domain:'claude.ai',category:'Productivity',description:'AI assistant for writing, analysis and coding.',icon:'https://www.google.com/s2/favicons?domain=claude.ai&sz=128',color:'#bd7650',soft:'#fbf0e9'},
- {id:'youtube-studio',name:'YouTube Studio',url:'https://studio.youtube.com/channel/UCKyLlDkf2Dv3Bdml6I4qzvQ',domain:'studio.youtube.com',category:'Video',description:'Manage your PTTG channel, videos and analytics.',icon:'https://www.google.com/s2/favicons?domain=studio.youtube.com&sz=128',color:'#e62135',soft:'#fff0f1'},
- {id:'zepto',name:'Zepto',url:'https://www.zepto.com/',domain:'zepto.com',category:'Shopping',description:'Quick grocery and daily essentials delivery.',icon:'https://www.google.com/s2/favicons?domain=www.zepto.com&sz=128',color:'#6e42bd',soft:'#f2edff'},
- {id:'blinkit',name:'Blinkit',url:'https://blinkit.com/',domain:'blinkit.com',category:'Shopping',description:'Order groceries and everyday essentials.',icon:'https://www.google.com/s2/favicons?domain=blinkit.com&sz=128',color:'#e6c600',soft:'#fffbe5'},
- {id:'discord',name:'Discord',url:'https://discord.com/app',domain:'discord.com',category:'Social',description:'Chat, voice and communities with your servers.',icon:'https://www.google.com/s2/favicons?domain=discord.com&sz=128',color:'#5865F2',soft:'#eef0ff'},
- {id:'pvr-cinemas',name:'PVR Cinemas',url:'https://www.pvrcinemas.com/',domain:'pvrcinemas.com',category:'Entertainment',description:'Browse movies, showtimes and book cinema tickets.',icon:'https://www.google.com/s2/favicons?domain=www.pvrcinemas.com&sz=128',color:'#e4a52d',soft:'#fff7e7'},
- {id:'urban-company',name:'Urban Company',url:'https://www.urbancompany.com/',domain:'urbancompany.com',category:'Services',description:'Book home services and professional assistance.',icon:'https://www.google.com/s2/favicons?domain=www.urbancompany.com&sz=128',color:'#4a8c78',soft:'#edf8f3'},
- {id:'medplus',name:'MedPlus',url:'https://www.medplusmart.com/',domain:'medplusmart.com',category:'Shopping',description:'Shop medicines and healthcare essentials online.',icon:'https://www.google.com/s2/favicons?domain=www.medplusmart.com&sz=128',color:'#159b63',soft:'#eaf8f0'},
- {id:'souled-store',name:'The Souled Store',url:'https://www.thesouledstore.com/',domain:'thesouledstore.com',category:'Shopping',description:'Shop graphic tees, apparel and pop-culture merchandise.',icon:'https://www.google.com/s2/favicons?domain=www.thesouledstore.com&sz=128',color:'#242424',soft:'#f1f1f1'}
-];
-var statuses = {};
-var activeCategory='All';
-var running=false;
-var $=function(id){return document.getElementById(id)};
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function toast(message){var el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(function(){el.classList.remove('show')},2300)}
-function render(){
- var query=$('search').value.trim().toLowerCase();
- var filtered=BOOKMARKS.filter(function(item){var matchesCategory=activeCategory==='All'||item.category===activeCategory;var matchesText=(item.name+' '+item.domain+' '+item.category+' '+item.description).toLowerCase().indexOf(query)!==-1;return matchesCategory&&matchesText});
- $('bookmarkGrid').innerHTML=filtered.map(function(item){
-  var state=statuses[item.id]||{kind:'unchecked',label:'Not checked'};
-  var healthClass=state.kind==='online'?'online':state.kind==='issue'?'issue':'';
-  return '<a class="bookmark-card" style="--brand:'+item.color+';--brand-soft:'+item.soft+'" href="'+escapeHtml(item.url)+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+escapeHtml(item.name)+' in a new tab">'+
-   '<div class="card-top"><span class="logo-tile"><span class="logo-fallback">'+escapeHtml(item.name.charAt(0))+'</span><img src="'+escapeHtml(item.icon)+'" alt="" loading="lazy" onerror="var tile=this.parentNode;this.remove();tile.classList.add(\'fallback\')"></span><span class="category">'+escapeHtml(item.category)+'</span></div>'+
-   '<div class="card-copy"><h2>'+escapeHtml(item.name)+'</h2><p>'+escapeHtml(item.description)+'</p></div>'+
-   '<div class="card-bottom"><span class="domain">'+escapeHtml(item.domain)+'</span><span class="open-label">Open ↗</span></div>'+
-   '<div class="health '+healthClass+'" style="margin-top:9px"><span class="health-dot"></span>'+escapeHtml(state.label)+'</div></a>';
- }).join('');
- $('savedCount').textContent=BOOKMARKS.length;
- $('visibleCount').textContent='· '+filtered.length;
- $('empty').style.display=filtered.length?'none':'block';
- $('bookmarkGrid').style.display=filtered.length?'grid':'none';
-}
-function setCategory(category){activeCategory=category;document.querySelectorAll('.filter').forEach(function(btn){btn.classList.toggle('active',btn.getAttribute('data-category')===category)});render()}
-function statusFromCode(code){
- if(code>=200&&code<400)return {kind:'online',label:'Online · HTTP '+code};
- if(code===401||code===403||code===405||code===429)return {kind:'unknown',label:'Restricted · HTTP '+code};
- if(code>=400)return {kind:'issue',label:'HTTP '+code+' · Check needed'};
- return {kind:'unknown',label:'Response unclear'};
-}
-async function checkOne(item){
- var controller=new AbortController();
- var timer=setTimeout(function(){controller.abort()},12000);
- try{
-  var response=await fetch('https://proxy.cors.dev/'+item.url,{method:'HEAD',mode:'cors',credentials:'omit',cache:'no-store',signal:controller.signal});
-  statuses[item.id]=statusFromCode(response.status);
- }catch(error){
-  statuses[item.id]={kind:'unknown',label:error.name==='AbortError'?'Timed out · Unknown':'Could not verify · Unknown'};
- }finally{clearTimeout(timer);render()}
-}
-async function checkAll(){
- if(running)return;
- running=true;$('checkAll').disabled=true;$('checkAll').textContent='Checking…';
- $('checkProgress').classList.add('show');
- var done=0;
- for(var i=0;i<BOOKMARKS.length;i++){
-  $('progressText').textContent='Checking '+BOOKMARKS[i].name+'…';
-  await checkOne(BOOKMARKS[i]);
-  done++;
-  $('progressPercent').textContent=Math.round(done/BOOKMARKS.length*100)+'%';
-  $('progressFill').style.width=(done/BOOKMARKS.length*100)+'%';
- }
- $('progressText').textContent='Link check finished · '+done+' sites checked';
- $('checkAll').disabled=false;$('checkAll').textContent='↻ Check all links';running=false;
- var online=Object.keys(statuses).filter(function(key){return statuses[key].kind==='online'}).length;
- toast(online+' of '+BOOKMARKS.length+' sites responded');
-}
-$('search').addEventListener('input',render);
-document.addEventListener('keydown',function(event){if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();$('search').focus();$('search').select()}else if(event.key==='Escape'&&document.activeElement===$('search')){$('search').value='';render()}});
-$('filters').addEventListener('click',function(event){var button=event.target.closest('[data-category]');if(button)setCategory(button.getAttribute('data-category'))});
-$('checkAll').addEventListener('click',checkAll);
-$('autoTheme').addEventListener('click',function(){
- try{localStorage.removeItem('maksoft:theme')}catch(e){}
- if(window.MaksoftTheme&&typeof window.MaksoftTheme.sync==='function')window.MaksoftTheme.sync();
- toast('Following Windows/browser theme');
+ ['Search and AI','Google','https://www.google.com/','search web','#4285f4'],
+ ['Search and AI','ChatGPT','https://chatgpt.com/','ai assistant openai','#159b7c'],
+ ['Search and AI','Claude','https://claude.ai/new','ai assistant anthropic writing coding','#bd7650'],
+ ['Watch and play','YouTube','https://www.youtube.com/','video streams','#e62135'],
+ ['Watch and play','YouTube Studio','https://studio.youtube.com/channel/UCKyLlDkf2Dv3Bdml6I4qzvQ','video channel analytics upload creator pttg','#e62135'],
+ ['Watch and play','Twitch','https://www.twitch.tv/','video live streams gaming','#8752df'],
+ ['Watch and play','Steam','https://store.steampowered.com/','games gaming store library','#4a6a92'],
+ ['Watch and play','PVR Cinemas','https://www.pvrcinemas.com/','movies cinema tickets showtimes entertainment','#e4a52d'],
+ ['Social','Instagram','https://www.instagram.com/','photos reels stories messages insta','#d94d83'],
+ ['Social','Discord','https://discord.com/app','chat voice servers','#5865f2'],
+ ['Shopping','Amazon India','https://www.amazon.in/','electronics essentials','#d88924'],
+ ['Shopping','Flipkart','https://www.flipkart.com/','deals gadgets','#2874df'],
+ ['Shopping','The Souled Store','https://www.thesouledstore.com/','apparel tshirts clothes merchandise','#7a7f87'],
+ ['Daily needs','Zepto','https://www.zepto.com/','grocery delivery','#6e42bd'],
+ ['Daily needs','Blinkit','https://blinkit.com/','grocery delivery','#d9b900'],
+ ['Daily needs','MedPlus','https://www.medplusmart.com/','medicine pharmacy healthcare','#159b63'],
+ ['Daily needs','Urban Company','https://www.urbancompany.com/','home services cleaning repair salon','#4a8c78']
+].map(function(row){
+ var host = new URL(row[2]).hostname.replace(/^www\./,'');
+ return {group:row[0], name:row[1], url:row[2], words:row[3], color:row[4], domain:host};
 });
+
+var $ = function(id){return document.getElementById(id)};
+var input = $('search'), board = $('board'), results = $('results'), announce = $('announce');
+var currentGroup = 'All';
+var shown = [];   /* links currently on screen, in keyboard order */
+var active = -1;  /* index in shown that Enter will open */
+
+function el(tag, className, text){
+ var node = document.createElement(tag);
+ if(className) node.className = className;
+ if(text !== undefined) node.textContent = text;
+ return node;
+}
+
+function makeLink(name, detail, url, color){
+ var link = el('a','bm-link');
+ link.href = url;
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+ link.style.setProperty('--brand', color);
+ var icon = el('span','bm-icon');
+ icon.setAttribute('aria-hidden','true');
+ var text = el('span','bm-text');
+ var title = el('span','bm-name', name);
+ var sub = el('span','bm-domain', detail);
+ text.append(title, sub);
+ var enter = el('kbd','bm-enter','Enter');
+ enter.setAttribute('aria-hidden','true');
+ link.append(icon, text, enter);
+ return {link:link, icon:icon, title:title};
+}
+
+/* Build each row once so icons do not reload while typing. */
+BOOKMARKS.forEach(function(item){
+ var made = makeLink(item.name, item.domain, item.url, item.color);
+ made.icon.appendChild(el('span','', item.name.charAt(0)));
+ var image = new Image();
+ image.alt = '';
+ image.onload = function(){made.icon.classList.add('has-image')};
+ image.onerror = function(){image.remove()};
+ image.src = 'https://www.google.com/s2/favicons?domain=' + encodeURIComponent(new URL(item.url).hostname) + '&sz=128';
+ made.icon.appendChild(image);
+ item.row = el('li');
+ item.row.appendChild(made.link);
+});
+
+var web = makeLink('', 'google.com', 'https://www.google.com/', '#4285f4');
+web.icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>';
+var webRow = el('li');
+webRow.appendChild(web.link);
+
+function startsAWord(text, part){
+ return (' ' + text.toLowerCase()).indexOf(' ' + part) !== -1;
+}
+
+/* Lower score ranks higher; -1 means no match. */
+function score(item, query){
+ var name = item.name.toLowerCase();
+ var matches = query.split(/\s+/).every(function(part){
+  return name.indexOf(part) !== -1 || item.domain.indexOf(part) !== -1 ||
+    startsAWord(item.words + ' ' + item.group, part);
+ });
+ if(!matches) return -1;
+ if(name.indexOf(query) === 0) return 0;
+ if(startsAWord(name, query)) return 1;
+ if(name.indexOf(query) !== -1) return 2;
+ if(item.domain.indexOf(query) !== -1) return 3;
+ return 4;
+}
+
+function setActive(index){
+ if(shown[active]) shown[active].classList.remove('is-active');
+ active = index;
+ if(shown[active]){
+  shown[active].classList.add('is-active');
+  shown[active].scrollIntoView({block:'nearest'});
+ }
+}
+
+function nameOf(link){return link.querySelector('.bm-name').textContent}
+
+function render(){
+ var typed = input.value.trim();
+ var query = typed.toLowerCase();
+ setActive(-1);
+ board.textContent = '';
+ results.textContent = '';
+ board.hidden = !!query;
+ results.hidden = !query;
+ $('groups').hidden = !!query;
+
+ if(query){
+  var found = BOOKMARKS.map(function(item){return {item:item, score:score(item, query)}})
+   .filter(function(entry){return entry.score !== -1})
+   .sort(function(a,b){return a.score - b.score});
+  found.forEach(function(entry){results.appendChild(entry.item.row)});
+  web.title.textContent = 'Search Google for “' + typed + '”';
+  web.link.href = 'https://www.google.com/search?q=' + encodeURIComponent(typed);
+  results.appendChild(webRow);
+ }else{
+  board.classList.toggle('is-single', currentGroup !== 'All');
+  GROUPS.forEach(function(group){
+   if(currentGroup !== 'All' && currentGroup !== group) return;
+   var section = el('section','bm-section');
+   var list = el('ul','bm-list');
+   BOOKMARKS.forEach(function(item){if(item.group === group) list.appendChild(item.row)});
+   section.append(el('h2','', group), list);
+   board.appendChild(section);
+  });
+ }
+
+ shown = Array.from((query ? results : board).querySelectorAll('.bm-link'));
+ shown.forEach(function(link){link.classList.remove('is-active')});
+ if(query){
+  setActive(0);
+  var count = shown.length - 1;
+  announce.textContent = (count === 1 ? '1 bookmark' : count + ' bookmarks') + ' found. Enter opens ' +
+    (count ? nameOf(shown[0]) : 'a Google search') + '.';
+ }else{
+  announce.textContent = '';
+ }
+}
+
+['All'].concat(GROUPS).forEach(function(group){
+ var button = el('button','bm-group-button', group);
+ button.type = 'button';
+ button.setAttribute('aria-pressed', String(group === currentGroup));
+ button.addEventListener('click', function(){
+  currentGroup = group;
+  Array.from($('groups').children).forEach(function(other){
+   other.setAttribute('aria-pressed', String(other === button));
+  });
+  render();
+ });
+ $('groups').appendChild(button);
+});
+
+input.addEventListener('input', render);
+
+input.addEventListener('keydown', function(event){
+ if(event.isComposing) return;
+ if(event.key === 'ArrowDown' || event.key === 'ArrowUp'){
+  event.preventDefault();
+  var step = event.key === 'ArrowDown' ? 1 : -1;
+  var next = active === -1 ? (step === 1 ? 0 : shown.length - 1) : (active + step + shown.length) % shown.length;
+  setActive(next);
+  if(shown[next]) announce.textContent = 'Enter opens ' + nameOf(shown[next]);
+ }else if(event.key === 'Enter' && shown[active]){
+  event.preventDefault();
+  shown[active].click();
+ }else if(event.key === 'Escape'){
+  event.preventDefault();
+  if(input.value){input.value = '';render()}else{input.blur()}
+ }
+});
+
+/* After opening a search result, reset so the page is ready for next time. */
+$('app').addEventListener('click', function(event){
+ if(input.value && event.target.closest('.bm-link')){
+  setTimeout(function(){input.value = '';render()}, 0);
+ }
+});
+
+document.addEventListener('keydown', function(event){
+ var shortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+ var slash = event.key === '/' && !event.ctrlKey && !event.metaKey && !/^(INPUT|TEXTAREA)$/.test(event.target.tagName);
+ if(shortcut || slash){
+  event.preventDefault();
+  input.focus();
+  input.select();
+ }
+});
+
 render();
+/* Ready to type on computers; phones are left alone so the keyboard does not pop up. */
+if(window.matchMedia('(pointer:fine)').matches) input.focus({preventScroll:true});
 })();
 </script>
-
-<script src="../../assets/maksoft-meta.js?v=1" data-tool-key="bookmark-checker"></script>
-  <script src="../../assets/maksoft-tool.js?v=10"></script>
+<script src="../../assets/maksoft-meta.js?v=2" data-tool-key="bookmark-checker"></script>
+<script src="../../assets/maksoft-tool.js?v=10"></script>
 </body>
 </html>

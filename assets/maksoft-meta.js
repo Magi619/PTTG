@@ -5,14 +5,15 @@
   const toolKey = script && script.dataset ? script.dataset.toolKey : "";
   const tools = {
     "bookmark-checker": {
-      name: "Advanced Bookmark Checker", version: "1.0", updated: "13 Dec 2026",
-      summary: "Import a browser bookmarks HTML export, inspect saved links, identify duplicates, and export an updated bookmark collection.",
+      name: "Bookmarks", version: "4.0", updated: "31 Dec 2026",
+      summary: "Your everyday websites, grouped and searchable.",
       steps: [
-        "Export bookmarks from your browser as an HTML file, then import that file into the checker.",
-        "Review the bookmark grid and use the available inspection and duplicate-cleanup features.",
-        "Export the cleaned bookmark collection when you are satisfied with the result."
+        "Click a site to open it in a new tab, or pick a group to show only those sites.",
+        "Type part of a name and press Enter to open the highlighted result. Use the arrow keys to choose another.",
+        "Press / or Ctrl + K to jump to search, and Esc to clear it. The last result searches Google for what you typed."
       ],
       patches: [
+        { date: "31 Dec 2026", title: "Bookmarks only", items: ["Removed link checking.", "New grouped layout, keyboard search and phone-friendly icon grid."] },
         { date: "13 Dec 2026", title: "Dashboard redesign", items: ["Redesigned the bookmark checker as a visual grid dashboard."] },
         { date: "13 Dec 2026", title: "Initial tool release", items: ["Added the advanced bookmark checker for importing, inspecting, deduplicating, and exporting bookmarks."] }
       ]
